@@ -1,0 +1,61 @@
+Who reports to whom?
+Unit 5 · 5-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Three coworkers
+An illustrative employee roster contains Zara, whose manager is missing, Maya, whose manager ID is one, and Lee, whose manager ID is one. Zara’s employee ID is one.
+Preview rows: ['ID', 'Name', 'Manager ID']
+1 | Zara | NULL
+2 | Maya | 1
+3 | Lee | 1
+
+[00:00:11.750] Give each role a name
+Maya labels one employees reference e and the other m. She joins the employee’s manager ID to the manager’s employee ID, using left join to preserve top level staff.
+SQL:
+SELECT e.name,m.name AS manager
+FROM employees e LEFT JOIN employees m
+ ON e.manager_id=m.employee_id;
+
+[00:00:23.125] Roster with names
+The output shows Zara with a missing manager, Maya reporting to Zara, and Lee reporting to Zara. A self join has translated relationships between identifiers into names fit for a roster.
+Preview rows: ['Employee', 'Manager']
+Zara | NULL
+Maya | Zara
+Lee | Zara
+
+[00:00:35.750] Analyst walkthrough
+Attach manager information using employee manager ID and manager employee ID, not name. A manager may supervise several employees, so each employee is the report grain. Then trace an item line through the orders and customers relationship, and independently to its product. Check that each intermediate join has the expected match count. If the product table has duplicate IDs, later joins can multiply the output.
+
+[00:01:03.250] Worked query 1 · Show employee-manager pairs
+The same table supplies two roles. Top-level employees remain with a NULL manager name. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT e.employee_id,e.name AS employee_name,m.name AS manager_name FROM employees e LEFT JOIN employees m ON e.manager_id=m.employee_id;
+
+[00:01:17.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.750] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, employee id is 1, and employee name is Nisha, and manager name is NULL. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'employee_name', 'manager_name']
+1 | Nisha | NULL
+2 | Rohan | Nisha
+3 | Tara | Nisha
+4 | Maya | Rohan
+5 | Ali | Tara
+
+[00:01:57.000] Worked query 2 · Trace a line to the customer and product
+The grain is one fully matched order item line, not one row per customer. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.name AS customer_name,o.order_id,p.name AS product_name,i.quantity FROM customers c JOIN orders o ON c.customer_id=o.customer_id JOIN order_items i ON o.order_id=i.order_id JOIN products p ON i.product_id=p.product_id;
+
+[00:02:10.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:31.375] Worked query 2 · actual practice output
+The practice engine returned 30 rows across 4 columns. In one returned row, customer name is Aarav, and order id is 101, and product name is Notebook, and quantity is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_name', 'order_id', 'product_name', 'quantity']
+Aarav | 101 | Notebook | 1
+Aarav | 101 | Keyboard | 1
+Diya | 102 | SQL Handbook | 2
+Aarav | 103 | Headphones | 3
+Aarav | 103 | Coffee | 1

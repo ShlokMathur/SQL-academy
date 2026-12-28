@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.852
+The fictional company has a director, an analyst, and an engineer.
+
+2
+00:00:03.852 --> 00:00:07.768
+Both the analyst and engineer report directly to the director.
+
+3
+00:00:07.768 --> 00:00:09.797
+Neither has a report of their own.
+
+4
+00:00:09.875 --> 00:00:14.964
+Maya assigns the manager side the alias m and reporting staff the alias r.
+
+5
+00:00:14.964 --> 00:00:21.900
+Join a report manager identifier to the manager employee identifier, keeping all left-side employees.
+
+6
+00:00:22.000 --> 00:00:24.252
+The director has two direct reports.
+
+7
+00:00:24.252 --> 00:00:29.235
+The analyst and engineer have zero because their unmatched right-side keys are null.
+
+8
+00:00:29.235 --> 00:00:33.717
+Counting the report identifier, not all rows, preserves this result.
+
+9
+00:00:33.750 --> 00:00:37.538
+The team report shows headcount and mean salary by department.
+
+10
+00:00:37.538 --> 00:00:46.617
+Confirm whether the fictional employee table contains only current employees before treating headcount as active staff in a real context.
+
+11
+00:00:46.617 --> 00:00:51.322
+Payment adoption asks whether each order has at least one successful attempt.
+
+12
+00:00:51.322 --> 00:00:55.771
+EXISTS avoids multiplying orders by their repeated payment records.
+
+13
+00:00:55.771 --> 00:01:01.961
+Compare status groups and explain why total and with-success counts have a consistent population.
+
+14
+00:01:02.000 --> 00:01:06.364
+Headcount includes every employee row; AVG ignores NULL salary.
+
+15
+00:01:06.364 --> 00:01:08.040
+Read the query on the board.
+
+16
+00:01:08.040 --> 00:01:14.827
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:14.875 --> 00:01:20.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:20.370 --> 00:01:22.792
+Create one summary row per grouping key.
+
+19
+00:01:22.792 --> 00:01:26.559
+Check that the metric uses the intended input population.
+
+20
+00:01:26.559 --> 00:01:28.960
+Choose output expressions and their order.
+
+21
+00:01:28.960 --> 00:01:31.788
+Aliases clarify what each expression means.
+
+22
+00:01:31.788 --> 00:01:35.994
+Name the relation or prior query stage supplying input rows.
+
+23
+00:01:36.000 --> 00:01:39.596
+The practice engine returned 5 rows across 3 columns.
+
+24
+00:01:39.596 --> 00:01:49.016
+In one returned row, department is Engineering, and headcount is 3, and mean salary is 81666.67.
+
+25
+00:01:49.016 --> 00:01:52.633
+This panel shows a preview, not necessarily the full result.
+
+26
+00:01:52.633 --> 00:01:58.311
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:01:58.375 --> 00:02:02.590
+EXISTS counts an order once even with many successful payment rows.
+
+28
+00:02:02.590 --> 00:02:04.266
+Read the query on the board.
+
+29
+00:02:04.266 --> 00:02:11.052
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:11.125 --> 00:02:16.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:16.620 --> 00:02:23.266
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+32
+00:02:23.266 --> 00:02:25.689
+Create one summary row per grouping key.
+
+33
+00:02:25.689 --> 00:02:29.456
+Check that the metric uses the intended input population.
+
+34
+00:02:29.456 --> 00:02:34.694
+Check whether any nested row meets the matching predicate, regardless of how many there are.
+
+35
+00:02:34.694 --> 00:02:39.028
+Evaluate the branches in written order, taking the first matching result.
+
+36
+00:02:39.125 --> 00:02:42.678
+The practice engine returned 3 rows across 3 columns.
+
+37
+00:02:42.678 --> 00:02:48.514
+In one returned row, status is cancelled, and total orders is 2, and with success is 0.
+
+38
+00:02:48.514 --> 00:02:52.132
+This panel shows a preview, not necessarily the full result.
+
+39
+00:02:52.132 --> 00:02:57.809
+If the query has no outer ordering clause, the displayed first row is not a promised order.

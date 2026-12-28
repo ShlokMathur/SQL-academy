@@ -1,0 +1,34 @@
+Groups define the grain
+Unit 4 · 4-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, GROUP BY: totals by category. Our learning objectives are: Choose group grain. Produce multiple summary rows. Recognize the risk of bare columns.
+
+[00:00:10.375] From one answer to one per group
+A retail manager asks how much each product category contributes. A single revenue total does not answer this. GROUP BY partitions input rows into piles of equal key values, then runs aggregate functions separately on each pile. One resulting row represents one pile. GROUP BY city gives one row per city; GROUP BY city, signup_date gives one row per distinct pair. The number of output rows depends on the data.
+
+[00:00:37.500] Piles of receipts
+Instead of one sales figure for the entire shop, Maya wants one figure for every status. Grouping is like sorting receipts into separate labelled piles before counting them.
+
+[00:00:47.875] Build a grouped question from words
+Translate the business question into grain plus metric. “How many orders per customer?” means the output identifies customer_id and counts matching order rows. Start with SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id. Add WHERE if a subset is required. Use descriptive aliases like order_count. SQL does not promise any display order unless ORDER BY is specified.
+
+[00:01:13.750] Select the group key
+Group by status creates one output row for each status value. Aggregates then operate separately within each group. Group by two columns creates groups of unique pairs.
+SQL:
+SELECT status,COUNT(*)
+FROM orders
+GROUP BY status;
+
+[00:01:24.250] NULLs and selected columns
+A NULL grouping key is treated as its own group. SQL groups together all rows with a missing city, although NULL = NULL is not true in a WHERE clause. Put every selected non-aggregate field in the GROUP BY (or derive it from grouping expressions). SQLite can accept unmatched bare columns but the selected value might come from an arbitrary group row. More strict engines reject those expressions entirely.
+
+[00:01:50.125] Grain is a decision, not decoration
+If you accidentally group by order_id, you get one row per order rather than one per customer. If you add status to GROUP BY, you get separate counts for each customer and status. Adding a key can only keep or split groups; it cannot combine them. Verify your grain by checking whether the chosen key uniquely identifies each output row, then inspect several groups against the source.
+
+[00:02:13.625] Respect the grain
+A selected field that varies within a group is ambiguous unless aggregated. Keep selected keys consistent with grouping. Ordering is a separate choice and requires an order by clause.
+
+[00:02:25.000] Professional reasoning · avoid common mistakes
+GROUP BY makes one summary row per distinct key in the eligible population. A city group represents a category, not a single customer. NULL group keys generally form a group of missing values, though the key remains NULL. Select the grouping columns and explicitly aggregated expressions. SQLite may permit ambiguous non-grouped columns, but the chosen value is not a reliable representative of the group.

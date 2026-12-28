@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.404
+In this lesson, CREATE TABLE, data types and constraints.
+
+2
+00:00:03.404 --> 00:00:07.427
+Our learning objectives are: Create a table with a specific purpose.
+
+3
+00:00:07.427 --> 00:00:09.401
+Choose data types and constraints.
+
+4
+00:00:09.401 --> 00:00:13.372
+Understand how primary and foreign keys protect relationships.
+
+5
+00:00:13.375 --> 00:00:16.288
+DDL stands for Data Definition Language.
+
+6
+00:00:16.288 --> 00:00:20.290
+CREATE TABLE declares a table with named columns and their types.
+
+7
+00:00:20.290 --> 00:00:24.803
+A table is like a filing cabinet with a prescribed form for each record.
+
+8
+00:00:24.803 --> 00:00:31.898
+When designing an inventory table, ask which fields are essential, which identify a record, and which may be missing.
+
+9
+00:00:31.898 --> 00:00:40.647
+In SQLite, INTEGER represents integers, REAL represents floating-point numbers, TEXT stores strings and BLOB stores binary data.
+
+10
+00:00:40.750 --> 00:00:49.862
+SQLite uses type affinity and ordinary tables do not strictly enforce types in the same way as many enterprise database engines.
+
+11
+00:00:49.875 --> 00:00:54.090
+Zara defines named columns and their types before data arrives.
+
+12
+00:00:54.090 --> 00:00:56.235
+CREATE TABLE declares this structure.
+
+13
+00:00:56.235 --> 00:01:03.918
+Ordinary SQLite tables use type affinity rather than requiring every value to strictly match a declared type.
+
+14
+00:01:04.000 --> 00:01:06.380
+A primary key identifies one row.
+
+15
+00:01:06.380 --> 00:01:14.861
+INTEGER PRIMARY KEY is especially useful in SQLite because it is an alias for the rowid in an ordinary rowid table.
+
+16
+00:01:14.861 --> 00:01:19.439
+UNIQUE enforces uniqueness of a column or combination of columns.
+
+17
+00:01:19.439 --> 00:01:25.168
+A candidate identifier should be stable rather than a mutable field such as a person’s name.
+
+18
+00:01:25.168 --> 00:01:30.163
+Two employees might have exactly the same name, so employee_id is a better key.
+
+19
+00:01:30.250 --> 00:01:38.317
+SQLite generally allows multiple NULL values in a UNIQUE constraint; use NOT NULL too if missing values are invalid.
+
+20
+00:01:38.375 --> 00:01:40.627
+A primary key identifies a row.
+
+21
+00:01:40.627 --> 00:01:43.839
+Names can repeat, so use a stable identifier.
+
+22
+00:01:43.839 --> 00:01:50.348
+UNIQUE rejects duplicate nonmissing values, and NOT NULL requires that a value actually exists.
+
+23
+00:01:50.375 --> 00:01:58.451
+NOT NULL requires a value, CHECK validates an expression and DEFAULT provides a value when a column is omitted during INSERT.
+
+24
+00:01:58.451 --> 00:02:08.490
+CHECK(quantity &gt;= 0) prevents negative stock quantities; if the column must never be missing, add NOT NULL because a CHECK that evaluates to NULL
+
+25
+00:02:08.490 --> 00:02:10.967
+is not a violation in SQLite.
+
+26
+00:02:11.000 --> 00:02:20.996
+A foreign key refers to a parent key, such as orders.customer_id referencing customers.customer_id; enable foreign key enforcement with PRAGMA
+
+27
+00:02:20.996 --> 00:02:23.973
+foreign_keys=ON before a transaction.
+
+28
+00:02:23.973 --> 00:02:27.411
+Do not rely only on application-side validation.
+
+29
+00:02:27.500 --> 00:02:30.669
+DDL can change or delete database structures.
+
+30
+00:02:30.669 --> 00:02:40.367
+In the Academy editor, use a TEMP table for exercises; it exists only in the current database connection and does not alter the original dataset.
+
+31
+00:02:40.367 --> 00:02:48.251
+In real systems, test schema changes in a non-production environment and use migrations reviewed by database maintainers.
+
+32
+00:02:48.251 --> 00:02:51.667
+Always verify the structure and data after a change.
+
+33
+00:02:51.750 --> 00:02:59.433
+Other databases may support different types and syntax, so check the target dialect before porting SQLite statements.
+
+34
+00:02:59.500 --> 00:03:03.459
+CHECK validates conditions; DEFAULT supplies omitted values.
+
+35
+00:03:03.459 --> 00:03:07.247
+Since NULL can pass a CHECK in SQLite, use NOT NULL when needed.
+
+36
+00:03:07.247 --> 00:03:12.455
+Foreign keys express valid relationships and require enforcement enabled.
+
+37
+00:03:12.500 --> 00:03:15.584
+Data definition language establishes structure.
+
+38
+00:03:15.584 --> 00:03:25.153
+A primary key identifies one row, UNIQUE prevents selected duplicate values, NOT NULL rejects missing values, and CHECK enforces a stated
+
+39
+00:03:25.153 --> 00:03:26.147
+condition.
+
+40
+00:03:26.147 --> 00:03:32.132
+NULL and constraints have engine-specific semantics, so explicitly specify required fields.
+
+41
+00:03:32.132 --> 00:03:40.272
+A foreign key requires matching parent records when enforced; SQLite foreign-key enforcement must be considered separately.
+
+42
+00:03:40.272 --> 00:03:45.416
+Use a temporary sandbox to learn structure without modifying shared source data.

@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.127
+In this lesson, SELECT, FROM, aliases and DISTINCT.
+
+2
+00:00:03.127 --> 00:00:06.787
+Our learning objectives are: Choose exact output columns.
+
+3
+00:00:06.787 --> 00:00:08.761
+Rename output with aliases.
+
+4
+00:00:08.761 --> 00:00:11.687
+Remove duplicate combinations with DISTINCT.
+
+5
+00:00:11.750 --> 00:00:14.002
+SELECT chooses what you want to display.
+
+6
+00:00:14.002 --> 00:00:16.489
+FROM tells the database where to retrieve it.
+
+7
+00:00:16.489 --> 00:00:23.733
+The simplest structure is SELECT column1, column2 FROM table_name; separate requested columns with commas.
+
+8
+00:00:23.733 --> 00:00:26.518
+This operation is often called projection.
+
+9
+00:00:26.518 --> 00:00:35.139
+Choosing fewer columns helps readability, reduces unnecessary output and encourages you to think about what question you are answering.
+
+10
+00:00:35.250 --> 00:00:44.085
+For a product report that only shows names and prices, there is no need to include category and product_id in every displayed result.
+
+11
+00:00:44.125 --> 00:00:47.892
+Projection means selecting only the fields needed in the result.
+
+12
+00:00:47.892 --> 00:00:56.065
+Maya chooses product name and price, rather than including extra catalog columns that do not answer Arjun's specific question.
+
+13
+00:00:56.125 --> 00:01:00.126
+An alias renames a selected expression for this result only.
+
+14
+00:01:00.126 --> 00:01:03.082
+Write SELECT price AS selling_price FROM products.
+
+15
+00:01:03.082 --> 00:01:06.081
+The database still stores the original column price.
+
+16
+00:01:06.081 --> 00:01:11.554
+AS is particularly valuable when an expression produces a long or unclear column header.
+
+17
+00:01:11.554 --> 00:01:15.961
+It also helps downstream tools recognize consistent metric names.
+
+18
+00:01:15.961 --> 00:01:22.940
+Use simple descriptive aliases with underscores because they are easy to type and less likely to need quoting.
+
+19
+00:01:23.000 --> 00:01:29.531
+A table alias can also shorten table references; those will be useful when joining several tables.
+
+20
+00:01:29.625 --> 00:01:33.413
+An alias changes a result column's label temporarily.
+
+21
+00:01:33.413 --> 00:01:37.862
+Using AS selling price does not permanently rename the stored price field.
+
+22
+00:01:37.862 --> 00:01:40.830
+It only changes the header produced by this query.
+
+23
+00:01:40.875 --> 00:01:43.212
+Suppose you ask for a list of cities served.
+
+24
+00:01:43.212 --> 00:01:47.342
+The customers table may contain multiple people in the same city.
+
+25
+00:01:47.342 --> 00:01:53.583
+SELECT city FROM customers returns one city value per customer row, even if a city repeats.
+
+26
+00:01:53.583 --> 00:02:01.138
+SELECT DISTINCT city FROM customers returns each distinct city value once, including a single NULL if one exists.
+
+27
+00:02:01.250 --> 00:02:11.374
+DISTINCT applies to the entire selected row, not a single column in isolation; DISTINCT city, signup_date returns distinct combinations of those
+
+28
+00:02:11.374 --> 00:02:12.623
+two attributes.
+
+29
+00:02:12.623 --> 00:02:15.613
+It does not delete duplicates from the database.
+
+30
+00:02:15.625 --> 00:02:23.466
+SQL keywords are commonly written uppercase to make the structure easier to scan, but SQLite accepts lowercase too.
+
+31
+00:02:23.466 --> 00:02:26.913
+Write each major clause on its own line when a query grows.
+
+32
+00:02:26.913 --> 00:02:29.016
+Avoid a trailing comma before FROM.
+
+33
+00:02:29.016 --> 00:02:34.126
+Quote text values with single quotes; identifier quoting has different purposes.
+
+34
+00:02:34.126 --> 00:02:40.849
+Use the exact names in the schema, run small queries before expanding them, and inspect output headers.
+
+35
+00:02:40.875 --> 00:02:46.702
+The following lessons will gradually add filters, calculations, sorting and aggregation.
+
+36
+00:02:46.750 --> 00:02:49.770
+DISTINCT keeps each distinct selected row once.
+
+37
+00:02:49.770 --> 00:02:59.531
+Selecting city alone collapses repeated cities, but selecting city and signup date keeps distinct combinations of both selected fields instead of
+
+38
+00:02:59.531 --> 00:03:00.835
+city alone.
+
+39
+00:03:00.875 --> 00:03:05.090
+SELECT projects the requested columns from the source named in FROM.
+
+40
+00:03:05.090 --> 00:03:11.459
+An alias creates a readable output label for the expression or table; it is not a permanent rename.
+
+41
+00:03:11.459 --> 00:03:20.815
+DISTINCT compares the entire selected tuple, so one city selected alone is a different uniqueness definition from city and signup date selected
+
+42
+00:03:20.815 --> 00:03:21.723
+together.
+
+43
+00:03:21.723 --> 00:03:25.532
+Avoid DISTINCT as a reflex to repair duplicated joins.
+
+44
+00:03:25.532 --> 00:03:29.887
+It can hide a mistake and also remove legitimate repeated values.

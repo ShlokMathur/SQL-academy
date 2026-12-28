@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.996
+Consider two illustrative lists.
+
+2
+00:00:01.996 --> 00:00:04.184
+List A contains one, one and two.
+
+3
+00:00:04.184 --> 00:00:06.009
+List B contains two and three.
+
+4
+00:00:06.009 --> 00:00:12.583
+Each uses a single compatible identifier column, making set operations straightforward to compare.
+
+5
+00:00:12.625 --> 00:00:18.717
+Union all appends list B after list A conceptually and retains five rows, including repeats.
+
+6
+00:00:18.717 --> 00:00:25.034
+Union removes identical selected tuples and retains three IDs, one, two and three.
+
+7
+00:00:25.125 --> 00:00:28.721
+Intersect produces two because it appears in both inputs.
+
+8
+00:00:28.721 --> 00:00:32.786
+Except, with A on the left, returns one because it appears only in A.
+
+9
+00:00:32.786 --> 00:00:36.501
+Except with reversed operands would instead return three.
+
+10
+00:00:36.625 --> 00:00:39.816
+Two compatible inputs flow into a vertical stack.
+
+11
+00:00:39.816 --> 00:00:44.116
+Under UNION ALL every row survives, including identical tuples.
+
+12
+00:00:44.116 --> 00:00:47.264
+Under UNION the stack passes through a uniqueness gate.
+
+13
+00:00:47.264 --> 00:00:53.292
+INTERSECT emits only common tuples, and EXCEPT subtracts those present on the right from the left.
+
+14
+00:00:53.292 --> 00:01:02.745
+A visual pair of sets makes overlap explicit, but SQL set operations compare all selected fields, not only the first identifier.
+
+15
+00:01:02.750 --> 00:01:06.602
+Find customers with pending orders but no completed orders.
+
+16
+00:01:06.602 --> 00:01:10.134
+Read the new requirement and predict how the query must change.
+
+17
+00:01:10.134 --> 00:01:15.939
+EXCEPT subtracts distinct right-side customer identifiers from the distinct left-side set.
+
+18
+00:01:16.000 --> 00:01:21.665
+EXCEPT subtracts distinct right-side customer identifiers from the distinct left-side set.
+
+19
+00:01:21.665 --> 00:01:27.544
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:27.544 --> 00:01:34.203
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:34.250 --> 00:01:39.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:39.745 --> 00:01:46.391
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+23
+00:01:46.391 --> 00:01:52.206
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:01:52.206 --> 00:01:54.607
+Choose output expressions and their order.
+
+25
+00:01:54.607 --> 00:01:57.435
+Aliases clarify what each expression means.
+
+26
+00:01:57.435 --> 00:02:01.641
+Name the relation or prior query stage supplying input rows.
+
+27
+00:02:01.750 --> 00:02:05.197
+The practice engine returned 2 rows across 1 column.
+
+28
+00:02:05.197 --> 00:02:08.025
+In one returned row, customer id is 8.
+
+29
+00:02:08.025 --> 00:02:11.642
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:11.642 --> 00:02:17.319
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:17.375 --> 00:02:20.822
+The practice engine returned 2 rows across 1 column.
+
+32
+00:02:20.822 --> 00:02:23.650
+In one returned row, customer id is 8.
+
+33
+00:02:23.650 --> 00:02:27.267
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:27.267 --> 00:02:32.804
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:32.804 --> 00:02:36.784
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:36.784 --> 00:02:44.126
+Changing the input data may change values and row counts without changing the intended definition of the metric.

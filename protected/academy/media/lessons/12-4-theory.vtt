@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.361
+In this lesson, Preparing for live SQL interviews.
+
+2
+00:00:03.361 --> 00:00:07.363
+Our learning objectives are: Clarify requirements before typing.
+
+3
+00:00:07.363 --> 00:00:10.809
+Solve with progressive CTEs and narrate tradeoffs.
+
+4
+00:00:10.809 --> 00:00:13.415
+Test tricky cases under interview pressure.
+
+5
+00:00:13.500 --> 00:00:22.557
+For example, ‘find the top spenders’ can mean top gross sales, most successful payment dollars, or number of orders; it may include or exclude
+
+6
+00:00:22.557 --> 00:00:23.764
+pending orders.
+
+7
+00:00:23.764 --> 00:00:27.424
+Ask about timeframe, ties, currency and output grain.
+
+8
+00:00:27.424 --> 00:00:32.385
+Repeat the expected columns and rules in your own words before writing the solution.
+
+9
+00:00:32.385 --> 00:00:36.505
+If no rule is given, state a reasonable assumption and proceed.
+
+10
+00:00:36.625 --> 00:00:38.962
+An interviewer says find top spenders.
+
+11
+00:00:38.962 --> 00:00:47.273
+Maya asks whether spending means successful cash payments or completed-order sales, which timeframe applies, and whether ties should produce
+
+12
+00:00:47.273 --> 00:00:49.046
+additional output rows.
+
+13
+00:00:49.125 --> 00:00:58.630
+For a customer revenue ranking, derive completed-order item value, aggregate to customer grain, optionally join registered customers to include
+
+14
+00:00:58.630 --> 00:01:02.845
+nonbuyers, then rank by revenue with a deterministic tie-breaker.
+
+15
+00:01:02.845 --> 00:01:05.865
+At each stage check the grain and sample the result.
+
+16
+00:01:05.865 --> 00:01:14.337
+Explain why the order of transformations matters; doing the join before aggregating can inflate revenue in unexpected ways.
+
+17
+00:01:14.375 --> 00:01:18.867
+Create one intermediate dataset at the appropriate grain before ranking.
+
+18
+00:01:18.867 --> 00:01:24.084
+Check the counts after the first join and explain how the final ordering chooses results.
+
+19
+00:01:24.084 --> 00:01:26.476
+Avoid unnecessary nested queries.
+
+20
+00:01:26.500 --> 00:01:34.021
+SQL optimizers choose the physical plan, so avoid promising a particular join algorithm without evidence.
+
+21
+00:01:34.021 --> 00:01:42.951
+Describe how indexes on filter and join keys may help, how a high-selectivity condition differs from a broad scan, and how an extra sort for a
+
+22
+00:01:42.951 --> 00:01:44.733
+window ranking can cost time.
+
+23
+00:01:44.733 --> 00:01:50.399
+Mention that preaggregating facts both fixes logic and can reduce intermediate rows.
+
+24
+00:01:50.399 --> 00:01:54.092
+SQL correctness comes first, then measure performance.
+
+25
+00:01:54.125 --> 00:02:01.582
+Check NULL behavior, rows with no match, tie handling, duplicate records, date window, rounding and column aliases.
+
+26
+00:02:01.582 --> 00:02:06.053
+Consider what an empty input means and how a zero denominator is shown.
+
+27
+00:02:06.053 --> 00:02:09.372
+Test with two customers sharing identical revenue.
+
+28
+00:02:09.372 --> 00:02:15.293
+If using CTEs, ensure every CTE is necessary, readable and correctly named.
+
+29
+00:02:15.293 --> 00:02:20.864
+If asked for a single result, don't return multiple SELECT statements with unrelated rows.
+
+30
+00:02:20.875 --> 00:02:26.071
+Test inactive customers, duplicate facts, null values, date endpoints and ties.
+
+31
+00:02:26.071 --> 00:02:35.406
+If asked about optimization, explain indexes and sorting tradeoffs while acknowledging that the actual optimizer chooses the physical execution
+
+32
+00:02:35.406 --> 00:02:36.454
+plan.
+
+33
+00:02:36.500 --> 00:02:45.344
+A strong interview answer begins with understanding the requested output grain, tie policy, time window, denominator and missing values.
+
+34
+00:02:45.344 --> 00:02:50.369
+Build in testable stages, narrate assumptions clearly and inspect edge cases.
+
+35
+00:02:50.369 --> 00:02:54.840
+If exact schema or engine is unspecified, ask rather than guessing.
+
+36
+00:02:54.840 --> 00:02:59.716
+Explain complexity and optimization only after establishing correctness.
+
+37
+00:02:59.716 --> 00:03:05.884
+A timed answer should still include a quick independent check of final counts and output ordering.

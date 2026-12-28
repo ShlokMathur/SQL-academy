@@ -1,0 +1,30 @@
+Define your sales KPI
+Unit 10 · 10-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, KPIs, grain and revenue. Our learning objectives are: Define a metric before writing SQL. Distinguish orders, units, and monetary revenue. Avoid revenue inflation across one-to-many joins.
+
+[00:00:13.750] Start with the business question
+Imagine a manager asks, ‘How much did we sell this month?’ You must ask whether sales means orders placed, completed orders, units sold, gross merchandise value, or cash received. An order may contain many products, and may have multiple payment attempts. Each metric uses a different source of truth. Write a one-line metric definition, time window and population before writing SELECT.
+
+[00:00:38.125] One question, many KPIs
+Arjun asks Maya how much the store sold. Before opening SQL, she clarifies whether he means completed orders, units, gross sales value, or successful cash payments.
+
+[00:00:49.250] Understand the grain of the tables
+Grain answers ‘what does one row represent?’ In orders, one row is an order; in order_items, one row is a product line in an order. In payments, one row is a payment attempt. Quantity times unit_price is a line value, not necessarily cash received. Joining all three tables can turn one order with two items and three payment attempts into six rows. This makes neither SUM nor COUNT automatically safe.
+
+[00:01:15.375] One row, one meaning
+In the orders table, one row describes one order. In the items table, an order can have several product lines. Grain tells us exactly what each row represents.
+
+[00:01:25.375] Separate counts from amounts
+COUNT(*) counts rows, whereas COUNT(DISTINCT customer_id) counts unique customers and ignores NULL. SUM(quantity*unit_price) sums the value of order lines. Filter order status if your metric requires completed orders. For actual payment success, work from payments and filter status = 'success'. If a business has refunds or partial payments, further rules are required; our toy schema has neither a refund table nor currency information.
+
+[00:01:55.375] Validate before reporting
+Independently compute the order count from orders, monetary totals from order_items, and successful-payment totals from payments. Compare metrics at the same time window. GROUP BY order_id on item and payment tables separately before joining them. For a KPI report, do not just use DISTINCT on arbitrary monetary amounts: two legitimate orders can have identical values. Use the correct key and grain.
+
+[00:02:21.375] Stop the multiplication
+Joining two item rows and three payment rows produces six combinations. Summing after that join overstates both measures. Aggregate the independent sources to order level first.
+
+[00:02:32.375] Professional reasoning · avoid common mistakes
+A KPI is a defined business measure, not simply a number in a query. Specify numerator, denominator, population, time window, grain and exclusions. Orders placed, completed sales value and cash collected may be different metrics because statuses and payment attempts differ. Count entities using stable keys; sum amounts at the correct grain. Reconcile independently before publishing.

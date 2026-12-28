@@ -1,0 +1,63 @@
+Cumulative shop revenue
+Unit 7 · 7-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Revenue diary
+Arjun checks successful payment revenue for three illustrative recorded dates: one hundred, sixty, and forty. He would like the total collected up to each date, rather than just daily amounts.
+Preview rows: ['Date', 'Revenue']
+Jan 1 | 100
+Jan 2 | 60
+Jan 4 | 40
+
+[00:00:11.875] Two-stage calculation
+Maya groups successful payments by paid date first. She then sums the daily revenues over date order using a cumulative row frame, preserving one result row per date.
+SQL:
+WITH d AS (SELECT paid_date,SUM(amount) r
+ FROM payments WHERE status='success'
+ GROUP BY paid_date)
+SELECT paid_date,r,SUM(r) OVER(ORDER BY
+ paid_date ROWS UNBOUNDED PRECEDING) FROM d;
+
+[00:00:22.375] Read growing revenue
+The cumulative totals are one hundred, one hundred sixty, then two hundred. January third is missing from this result because this query reports observed dates, not a complete calendar.
+Preview rows: ['Date', 'Cumulative']
+Jan 1 | 100
+Jan 2 | 160
+Jan 4 | 200
+
+[00:00:34.000] Analyst walkthrough
+Aggregate successful payments by paid date, giving one row per recorded date. Calculate the cumulative sum over those rows. Verify the second displayed cumulative value by adding the first two daily amounts. For a moving average across the last three recorded payment dates, include fewer rows at the start because earlier dates do not exist. If the manager wants calendar-day averages including zero, generate a calendar first.
+
+[00:01:00.500] Worked query 1 · Daily successful revenue and lifetime total
+The CTE gives one row per actual successful-payment date, and the running sum accumulates in chronological order. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH daily AS (SELECT paid_date,SUM(amount) AS revenue FROM payments WHERE status='success' GROUP BY paid_date) SELECT paid_date,revenue,SUM(revenue) OVER(ORDER BY paid_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_revenue FROM daily ORDER BY paid_date;
+
+[00:01:16.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Specify which ordered records enter the calculation for the current row. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:01:45.375] Worked query 1 · actual practice output
+The practice engine returned 14 rows across 3 columns. In one returned row, paid date is 2026-01-03, and revenue is 3380, and cumulative revenue is 3380. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['paid_date', 'revenue', 'cumulative_revenue']
+2026-01-03 | 3380 | 3380
+2026-01-05 | 5250 | 8630
+2026-01-18 | 1290 | 9920
+2026-01-19 | 420 | 10340
+2026-01-20 | 1860 | 12200
+
+[00:02:10.875] Worked query 2 · Rolling average across three recorded payment dates
+Averages up to 3 observed rows, not necessarily three calendar days. Initial rows use however many dates exist. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH daily AS (SELECT paid_date,SUM(amount) AS revenue FROM payments WHERE status='success' GROUP BY paid_date) SELECT paid_date,revenue,ROUND(AVG(revenue) OVER(ORDER BY paid_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),2) AS moving_avg FROM daily ORDER BY paid_date;
+
+[00:02:26.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Specify which ordered records enter the calculation for the current row. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:02:55.500] Worked query 2 · actual practice output
+The practice engine returned 14 rows across 3 columns. In one returned row, paid date is 2026-01-03, and revenue is 3380, and moving avg is 3380. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['paid_date', 'revenue', 'moving_avg']
+2026-01-03 | 3380 | 3380
+2026-01-05 | 5250 | 4315
+2026-01-18 | 1290 | 3306.67
+2026-01-19 | 420 | 2320
+2026-01-20 | 1860 | 1190

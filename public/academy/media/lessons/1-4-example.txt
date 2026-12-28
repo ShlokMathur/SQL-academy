@@ -1,0 +1,59 @@
+Build a location list
+Unit 1 · 1-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Repeated locations
+Arjun needs a campaign location list rather than a customer list. The fictional sample contains two customers in Delhi and one in Pune, so the report should show two locations.
+Preview rows: ['customer_id', 'city']
+101 | Delhi
+102 | Delhi
+103 | Pune
+
+[00:00:11.000] Select distinct city
+Maya selects DISTINCT city and assigns a descriptive result alias. DISTINCT collapses duplicate selected values, including repeated missing values becoming just one NULL if any are present in the result.
+SQL:
+SELECT DISTINCT city AS customer_city FROM
+customers;
+
+[00:00:24.375] Inspect output
+The fictional data yields two rows containing Delhi and Pune. No customer was deleted, no city was updated, and no particular output order is guaranteed without an ORDER BY clause.
+Preview rows: ['customer_city']
+Delhi
+Pune
+
+[00:00:35.875] Analyst walkthrough
+Make report headers meaningful and preserve stable identifiers. Then inspect the category output. A single category may occur many times in products because it describes a grouping; DISTINCT returns unique category values. If the request changes to distinct category and price combinations, some categories can reappear. Review one representative duplicated value from the raw input to verify the collapse is intentional.
+
+[00:01:02.375] Worked query 1 · Make readable output headers
+These aliases only affect the result headers. The table schema remains unchanged. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT name AS product_name, price AS selling_price FROM products;
+
+[00:01:16.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:31.125] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 2 columns. In one returned row, product name is Notebook, and selling price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_name', 'selling_price']
+Notebook | 120
+SQL Handbook | 550
+Headphones | 1600
+Keyboard | 2200
+T-shirt | 650
+
+[00:01:49.000] Worked query 2 · Unique categories
+Compare this with SELECT category FROM products. DISTINCT collapses repeated category rows. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT DISTINCT category FROM products;
+
+[00:02:03.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Retain one copy of each selected combination, not automatically one record per customer or entity. Name the relation or prior query stage supplying input rows.
+
+[00:02:19.250] Worked query 2 · actual practice output
+The practice engine returned 6 rows across 1 column. In one returned row, category is Stationery. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category']
+Stationery
+Books
+Electronics
+Clothing
+Grocery

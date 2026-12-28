@@ -1,0 +1,57 @@
+Preview a product discount
+Unit 3 · 3-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Arjun's promotion
+Arjun wants to preview a ten percent discount. Maya explains that a product retains ninety percent of its original price, which can be calculated in a new column without an update.
+Preview rows: ['product_id', 'price']
+11 | 500
+12 | 1000
+
+[00:00:10.875] Write the calculation
+Maya multiplies price by zero point ninety and rounds to two decimal places. Showing both the stored price and the calculated discounted price lets the team compare before making changes.
+SQL:
+SELECT product_id, price, ROUND(price *
+0.90,2) AS discounted_price FROM products;
+
+[00:00:23.375] Inspect sample output
+The fictional values five hundred and one thousand become four hundred fifty and nine hundred. The computed amounts appear only in the query result, and the products table is still unchanged.
+Preview rows: ['product_id', 'price', 'discounted_price']
+11 | 500 | 450
+12 | 1000 | 900
+
+[00:00:34.750] Analyst walkthrough
+Start with quantity and unit price as separate source fields. Line value is a new computed column, so verify one row by hand. Prices in the historical line table may differ from today’s product catalog; choose the one appropriate to the business question. The integer-versus-real example shows why a decimal literal can matter. A displayed zero produced by integer division could conceal a nonzero rate.
+
+[00:01:00.000] Analyst walkthrough · continued
+For financial metrics, production systems may use integer minor currency units or exact decimal types.
+
+[00:01:07.125] Worked query 1 · Compute a line amount
+Each row gets its own rounded line total; this does not calculate a complete order total. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, product_id, quantity, unit_price, ROUND(quantity * unit_price, 2) AS line_total FROM order_items;
+
+[00:01:21.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:36.250] Worked query 1 · actual practice output
+The practice engine returned 30 rows across 5 columns. In one returned row, order id is 101, and product id is 1, and quantity is 1, and unit price is 120, and line total is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_id', 'quantity', 'unit_price', 'line_total']
+101 | 1 | 1 | 120 | 120
+101 | 4 | 1 | 2200 | 2200
+102 | 2 | 2 | 530 | 1060
+103 | 3 | 3 | 1600 | 4800
+103 | 6 | 1 | 450 | 450
+
+[00:02:00.500] Worked query 2 · Compare integer and real division
+Run this small query to see why percentages should be calculated using real numbers. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT 1 / 2 AS integer_result, 1.0 / 2 AS decimal_result, ROUND(10.0 / 3, 2) AS rounded_result;
+
+[00:02:14.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:25.375] Worked query 2 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, integer result is 0, and decimal result is 0.5, and rounded result is 3.33.
+Preview rows: ['integer_result', 'decimal_result', 'rounded_result']
+0 | 0.5 | 3.33

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.127
+In this lesson, DISTINCT and conditional aggregates.
+
+2
+00:00:03.127 --> 00:00:07.384
+Our learning objectives are: Distinguish DISTINCT and COUNT(DISTINCT).
+
+3
+00:00:07.384 --> 00:00:08.996
+Build a conditional count.
+
+4
+00:00:08.996 --> 00:00:12.113
+Compute ratios without dividing by zero.
+
+5
+00:00:12.125 --> 00:00:17.129
+Each order can contain multiple items and each customer can place several orders.
+
+6
+00:00:17.129 --> 00:00:23.754
+DISTINCT removes duplicate tuples from the selected result, not duplicate rows throughout the database.
+
+7
+00:00:23.754 --> 00:00:31.318
+SELECT DISTINCT customer_id, status returns unique pairs, so a customer may still appear in several output rows.
+
+8
+00:00:31.318 --> 00:00:37.700
+COUNT(DISTINCT customer_id) counts unique non-null customers and gives one number per group.
+
+9
+00:00:37.750 --> 00:00:40.002
+A customer can appear on many orders.
+
+10
+00:00:40.002 --> 00:00:42.382
+If Maya wants orders, she counts rows.
+
+11
+00:00:42.382 --> 00:00:46.682
+If she wants unique customers, she counts distinct customer IDs.
+
+12
+00:00:46.682 --> 00:00:49.095
+These metrics answer different questions.
+
+13
+00:00:49.125 --> 00:01:00.017
+To compare completed and cancelled orders, the expression SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) assigns each row a numeric flag
+
+14
+00:01:00.017 --> 00:01:01.821
+and adds those flags together.
+
+15
+00:01:01.821 --> 00:01:05.438
+This lets several metrics appear side by side in one query.
+
+16
+00:01:05.438 --> 00:01:12.694
+COUNT(CASE WHEN condition THEN 1 END) also counts matches because the CASE produces NULL when false.
+
+17
+00:01:12.750 --> 00:01:19.473
+COUNT(CASE WHEN condition THEN 1 ELSE 0 END) is wrong for this goal because zero is not NULL.
+
+18
+00:01:19.500 --> 00:01:23.672
+Case can mark a completed order with one and everything else with zero.
+
+19
+00:01:23.672 --> 00:01:25.711
+Sum of those flags counts matches.
+
+20
+00:01:25.711 --> 00:01:30.087
+Count of those same flags counts all rows, because zero is not null.
+
+21
+00:01:30.125 --> 00:01:33.764
+A percentage always needs a numerator and a denominator.
+
+22
+00:01:33.764 --> 00:01:40.474
+Completed order rate is completed order rows divided by all order rows, multiplied by 100.
+
+23
+00:01:40.474 --> 00:01:46.758
+If you group by customer_id, both numerator and denominator must be calculated within each group.
+
+24
+00:01:46.758 --> 00:01:58.525
+Use ROUND(100.0 * numerator / NULLIF(denominator,0),2) so integer math does not truncate and a zero denominator yields NULL.
+
+25
+00:01:58.525 --> 00:02:02.709
+Define whether cancelled orders are included before you publish the number.
+
+26
+00:02:02.750 --> 00:02:10.293
+A useful diagnostic is to compare COUNT(*), COUNT(customer_id) and COUNT(DISTINCT customer_id).
+
+27
+00:02:10.293 --> 00:02:18.838
+If the first two differ, at least one row is missing a customer identifier; if the second exceeds the third, one or more customers appear
+
+28
+00:02:18.838 --> 00:02:19.874
+repeatedly.
+
+29
+00:02:19.874 --> 00:02:25.859
+Conditional counts across mutually exclusive exhaustive statuses should add back to the total.
+
+30
+00:02:25.859 --> 00:02:30.385
+When handling unknowns, decide whether to report them as a separate bucket.
+
+31
+00:02:30.500 --> 00:02:37.637
+A completion percentage divides completed order count by total order count, then multiplies by one hundred.
+
+32
+00:02:37.637 --> 00:02:42.440
+Use a floating point value and null if to safely handle zero denominators.
+
+33
+00:02:42.500 --> 00:02:46.309
+Duplicate records and repeated entities are different concepts.
+
+34
+00:02:46.309 --> 00:02:51.975
+COUNT DISTINCT of a customer identifier counts people once for the selected population.
+
+35
+00:02:51.975 --> 00:02:59.987
+Conditional aggregation combines filtering behavior inside an aggregate expression, allowing several measures from one grouping.
+
+36
+00:02:59.987 --> 00:03:08.191
+A CASE expression can produce one for true and zero for false, or NULL for missing/excluded entries, depending on metric.
+
+37
+00:03:08.191 --> 00:03:14.252
+Distinct counts across overlapping groups cannot usually be summed to a global distinct count.

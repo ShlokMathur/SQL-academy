@@ -1,0 +1,30 @@
+Set operations stack rows
+Unit 6 · 6-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, UNION, UNION ALL, INTERSECT and EXCEPT. Our learning objectives are: Combine result sets vertically. Preserve duplicates only when intended. Align column meaning and position.
+
+[00:00:11.875] Stacking instead of joining
+If one list contains January customers and another contains February customers, you might want to append both vertically. Set operations stack compatible query results; JOIN instead pairs related columns from two row sets horizontally. The input SELECTs must return the same number of columns, in corresponding semantic positions. SELECT customer_id and SELECT employee_id can both be integers, but stacking them without an entity type may produce a misleading list.
+
+[00:00:42.500] Vertical versus horizontal
+Maya has two reports containing the same kinds of columns. Instead of matching related rows side by side with a join, she can stack the rows vertically using set operations.
+
+[00:00:53.250] UNION and UNION ALL
+UNION returns unique complete output tuples, removing repeated rows within and across sources. UNION ALL retains all rows and usually avoids the cost of duplicate elimination. For a combined timeline of different event streams, UNION ALL is often correct because independent events may share identical values. For a list of unique buyers across several conditions, UNION makes sense. You can add a literal source label to identify the origin of a row.
+
+[00:01:22.250] Preserve or remove repeats
+Union returns distinct complete output rows, removing duplicates. Union all keeps duplicates, which is useful when equally valued rows are legitimate separate events and must remain separate in the output.
+
+[00:01:35.500] Common or exclusive rows
+INTERSECT returns the distinct rows found in both results. EXCEPT returns distinct rows present in the left result but absent from the right result. Each compares all selected columns in order, not just the first key. If you want customers with both a pending and completed order, each side should select customer_id only. Including status would produce incompatible tuples and no intersection.
+
+[00:02:00.250] Sorting a compound result
+Apply ORDER BY after the final SELECT of a compound query to sort the combined output. All operands must return an equal column count; related columns should also have compatible data types. SQLite may coerce or accept unexpected mixed types in some circumstances, but a useful report should choose columns intentionally. For operations combining more than two branches, CTEs or parentheses via derived tables clarify which operations happen first.
+
+[00:02:31.125] Intersection and difference
+Intersect finds distinct rows shared by both inputs. Except finds distinct left rows absent on the right. Keep corresponding columns aligned and select only keys if you are comparing entity membership.
+
+[00:02:44.250] Professional reasoning · avoid common mistakes
+Set operations stack compatible query results by column position. UNION eliminates duplicates; UNION ALL preserves all rows. INTERSECT returns common distinct rows and EXCEPT returns rows from the first set not present in the second. Compatible column counts and sensible types are essential. Define the meaning of duplicate using the projected tuple. The overall ORDER BY normally applies to the compound result.

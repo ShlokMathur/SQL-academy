@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.260
+Arjun wants customers from Delhi plus those whose location was never recorded.
+
+2
+00:00:05.260 --> 00:00:12.281
+Maya explains that an unknown location cannot be treated as a known city, so the two conditions must be separate.
+
+3
+00:00:12.375 --> 00:00:15.374
+Maya writes city equals Delhi OR city IS NULL.
+
+4
+00:00:15.374 --> 00:00:20.527
+The equality finds known matches, and the special predicate includes missing city records.
+
+5
+00:00:20.527 --> 00:00:24.028
+Writing equals NULL would not achieve the same result.
+
+6
+00:00:24.125 --> 00:00:31.433
+The fictional result includes customer one hundred one, from Delhi, and customer one hundred two with unknown location.
+
+7
+00:00:31.433 --> 00:00:35.553
+Pune is excluded and the missing city remains NULL in the result.
+
+8
+00:00:35.625 --> 00:00:38.581
+The missing-city check asks about data completeness.
+
+9
+00:00:38.581 --> 00:00:41.772
+A name-contains-letter check asks about text matching.
+
+10
+00:00:41.772 --> 00:00:45.026
+They answer separate questions and use different syntax.
+
+11
+00:00:45.026 --> 00:00:50.158
+Inspect NULL as a value in the result table, not as the characters N U L L.
+
+12
+00:00:50.158 --> 00:00:53.968
+A query using equals NULL would not return the missing value.
+
+13
+00:00:53.968 --> 00:00:59.773
+Test names with the character at the beginning, middle and end to confirm a contains pattern.
+
+14
+00:00:59.875 --> 00:01:03.322
+This is the correct test for unknown recorded locations.
+
+15
+00:01:03.322 --> 00:01:04.998
+Read the query on the board.
+
+16
+00:01:04.998 --> 00:01:11.784
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:11.875 --> 00:01:17.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:17.370 --> 00:01:24.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:24.016 --> 00:01:26.418
+Choose output expressions and their order.
+
+20
+00:01:26.418 --> 00:01:29.246
+Aliases clarify what each expression means.
+
+21
+00:01:29.246 --> 00:01:33.451
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:33.500 --> 00:01:37.032
+The practice engine returned 1 row across 3 columns.
+
+23
+00:01:37.032 --> 00:01:42.283
+In one returned row, customer id is 8, and name is Vihaan, and city is NULL.
+
+24
+00:01:42.375 --> 00:01:47.080
+The two percent wildcards permit any number of characters before and after a.
+
+25
+00:01:47.080 --> 00:01:48.756
+Read the query on the board.
+
+26
+00:01:48.756 --> 00:01:55.543
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:01:55.625 --> 00:02:01.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:01.120 --> 00:02:07.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+29
+00:02:07.766 --> 00:02:10.168
+Choose output expressions and their order.
+
+30
+00:02:10.168 --> 00:02:12.996
+Aliases clarify what each expression means.
+
+31
+00:02:12.996 --> 00:02:17.201
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:17.250 --> 00:02:20.782
+The practice engine returned 6 rows across 2 columns.
+
+33
+00:02:20.782 --> 00:02:25.551
+In one returned row, product id is 2, and name is SQL Handbook.
+
+34
+00:02:25.551 --> 00:02:29.169
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:29.169 --> 00:02:34.846
+If the query has no outer ordering clause, the displayed first row is not a promised order.

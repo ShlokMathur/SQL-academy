@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.527
+An illustrative employee roster contains Zara, whose manager is missing, Maya, whose manager ID is one, and Lee, whose manager ID is one.
+
+2
+00:00:09.527 --> 00:00:11.641
+Zara’s employee ID is one.
+
+3
+00:00:11.750 --> 00:00:15.069
+Maya labels one employees reference e and the other m.
+
+4
+00:00:15.069 --> 00:00:23.050
+She joins the employee’s manager ID to the manager’s employee ID, using left join to preserve top level staff.
+
+5
+00:00:23.125 --> 00:00:29.452
+The output shows Zara with a missing manager, Maya reporting to Zara, and Lee reporting to Zara.
+
+6
+00:00:29.452 --> 00:00:35.662
+A self join has translated relationships between identifiers into names fit for a roster.
+
+7
+00:00:35.750 --> 00:00:42.567
+Attach manager information using employee manager ID and manager employee ID, not name.
+
+8
+00:00:42.567 --> 00:00:47.763
+A manager may supervise several employees, so each employee is the report grain.
+
+9
+00:00:47.763 --> 00:00:53.962
+Then trace an item line through the orders and customers relationship, and independently to its product.
+
+10
+00:00:53.962 --> 00:00:57.835
+Check that each intermediate join has the expected match count.
+
+11
+00:00:57.835 --> 00:01:03.235
+If the product table has duplicate IDs, later joins can multiply the output.
+
+12
+00:01:03.250 --> 00:01:05.395
+The same table supplies two roles.
+
+13
+00:01:05.395 --> 00:01:08.778
+Top-level employees remain with a NULL manager name.
+
+14
+00:01:08.778 --> 00:01:10.454
+Read the query on the board.
+
+15
+00:01:10.454 --> 00:01:17.241
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:17.250 --> 00:01:22.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:22.745 --> 00:01:28.303
+Match qualifying records while retaining each left row even when the right side has no match.
+
+18
+00:01:28.303 --> 00:01:30.705
+Choose output expressions and their order.
+
+19
+00:01:30.705 --> 00:01:33.533
+Aliases clarify what each expression means.
+
+20
+00:01:33.533 --> 00:01:37.738
+Name the relation or prior query stage supplying input rows.
+
+21
+00:01:37.750 --> 00:01:41.239
+The practice engine returned 10 rows across 3 columns.
+
+22
+00:01:41.239 --> 00:01:47.609
+In one returned row, employee id is 1, and employee name is Nisha, and manager name is NULL.
+
+23
+00:01:47.609 --> 00:01:51.226
+This panel shows a preview, not necessarily the full result.
+
+24
+00:01:51.226 --> 00:01:56.903
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+25
+00:01:57.000 --> 00:02:01.641
+The grain is one fully matched order item line, not one row per customer.
+
+26
+00:02:01.641 --> 00:02:03.317
+Read the query on the board.
+
+27
+00:02:03.317 --> 00:02:10.104
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:02:10.125 --> 00:02:15.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:15.620 --> 00:02:19.258
+Match row combinations by the indicated relationship.
+
+30
+00:02:19.258 --> 00:02:21.852
+Test for unexpected row multiplication.
+
+31
+00:02:21.852 --> 00:02:24.253
+Choose output expressions and their order.
+
+32
+00:02:24.253 --> 00:02:27.081
+Aliases clarify what each expression means.
+
+33
+00:02:27.081 --> 00:02:31.286
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:31.375 --> 00:02:34.992
+The practice engine returned 30 rows across 4 columns.
+
+35
+00:02:34.992 --> 00:02:43.367
+In one returned row, customer name is Aarav, and order id is 101, and product name is Notebook, and quantity is 1.
+
+36
+00:02:43.367 --> 00:02:46.984
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:46.984 --> 00:02:52.662
+If the query has no outer ordering clause, the displayed first row is not a promised order.

@@ -1,0 +1,44 @@
+SELECT, alias and DISTINCT
+Unit 1 · 1-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, SELECT, FROM, aliases and DISTINCT. Our learning objectives are: Choose exact output columns. Rename output with aliases. Remove duplicate combinations with DISTINCT.
+
+[00:00:11.750] Projection: choosing columns
+SELECT chooses what you want to display. FROM tells the database where to retrieve it. The simplest structure is SELECT column1, column2 FROM table_name; separate requested columns with commas. This operation is often called projection. Choosing fewer columns helps readability, reduces unnecessary output and encourages you to think about what question you are answering.
+
+[00:00:35.250] Projection: choosing columns · continued
+For a product report that only shows names and prices, there is no need to include category and product_id in every displayed result.
+
+[00:00:44.125] Projection
+Projection means selecting only the fields needed in the result. Maya chooses product name and price, rather than including extra catalog columns that do not answer Arjun's specific question.
+SQL:
+SELECT name, price FROM products;
+
+[00:00:56.125] Aliases are labels, not permanent renames
+An alias renames a selected expression for this result only. Write SELECT price AS selling_price FROM products. The database still stores the original column price. AS is particularly valuable when an expression produces a long or unclear column header. It also helps downstream tools recognize consistent metric names. Use simple descriptive aliases with underscores because they are easy to type and less likely to need quoting.
+
+[00:01:23.000] Aliases are labels, not permanent renames · continued
+A table alias can also shorten table references; those will be useful when joining several tables.
+
+[00:01:29.625] Alias for clarity
+An alias changes a result column's label temporarily. Using AS selling price does not permanently rename the stored price field. It only changes the header produced by this query.
+
+[00:01:40.875] Duplicates: rows versus distinct values
+Suppose you ask for a list of cities served. The customers table may contain multiple people in the same city. SELECT city FROM customers returns one city value per customer row, even if a city repeats. SELECT DISTINCT city FROM customers returns each distinct city value once, including a single NULL if one exists.
+
+[00:02:01.250] Duplicates: rows versus distinct values · continued
+DISTINCT applies to the entire selected row, not a single column in isolation; DISTINCT city, signup_date returns distinct combinations of those two attributes. It does not delete duplicates from the database.
+
+[00:02:15.625] Query-writing habits for beginners
+SQL keywords are commonly written uppercase to make the structure easier to scan, but SQLite accepts lowercase too. Write each major clause on its own line when a query grows. Avoid a trailing comma before FROM. Quote text values with single quotes; identifier quoting has different purposes. Use the exact names in the schema, run small queries before expanding them, and inspect output headers.
+
+[00:02:40.875] Query-writing habits for beginners · continued
+The following lessons will gradually add filters, calculations, sorting and aggregation.
+
+[00:02:46.750] Distinct rows
+DISTINCT keeps each distinct selected row once. Selecting city alone collapses repeated cities, but selecting city and signup date keeps distinct combinations of both selected fields instead of city alone.
+
+[00:03:00.875] Professional reasoning · avoid common mistakes
+SELECT projects the requested columns from the source named in FROM. An alias creates a readable output label for the expression or table; it is not a permanent rename. DISTINCT compares the entire selected tuple, so one city selected alone is a different uniqueness definition from city and signup date selected together. Avoid DISTINCT as a reflex to repair duplicated joins. It can hide a mistake and also remove legitimate repeated values.

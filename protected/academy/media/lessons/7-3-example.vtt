@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.159
+Arjun checks successful payment revenue for three illustrative recorded dates: one hundred, sixty, and forty.
+
+2
+00:00:07.159 --> 00:00:11.812
+He would like the total collected up to each date, rather than just daily amounts.
+
+3
+00:00:11.875 --> 00:00:14.916
+Maya groups successful payments by paid date first.
+
+4
+00:00:14.916 --> 00:00:22.258
+She then sums the daily revenues over date order using a cumulative row frame, preserving one result row per date.
+
+5
+00:00:22.375 --> 00:00:27.016
+The cumulative totals are one hundred, one hundred sixty, then two hundred.
+
+6
+00:00:27.016 --> 00:00:33.995
+January third is missing from this result because this query reports observed dates, not a complete calendar.
+
+7
+00:00:34.000 --> 00:00:38.791
+Aggregate successful payments by paid date, giving one row per recorded date.
+
+8
+00:00:38.791 --> 00:00:41.555
+Calculate the cumulative sum over those rows.
+
+9
+00:00:41.555 --> 00:00:46.857
+Verify the second displayed cumulative value by adding the first two daily amounts.
+
+10
+00:00:46.857 --> 00:00:54.955
+For a moving average across the last three recorded payment dates, include fewer rows at the start because earlier dates do not exist.
+
+11
+00:00:54.955 --> 00:01:00.461
+If the manager wants calendar-day averages including zero, generate a calendar first.
+
+12
+00:01:00.500 --> 00:01:08.107
+The CTE gives one row per actual successful-payment date, and the running sum accumulates in chronological order.
+
+13
+00:01:08.107 --> 00:01:09.783
+Read the query on the board.
+
+14
+00:01:09.783 --> 00:01:16.569
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:16.625 --> 00:01:22.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:22.120 --> 00:01:28.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+17
+00:01:28.766 --> 00:01:31.189
+Create one summary row per grouping key.
+
+18
+00:01:31.189 --> 00:01:34.956
+Check that the metric uses the intended input population.
+
+19
+00:01:34.956 --> 00:01:39.298
+Specify which ordered records enter the calculation for the current row.
+
+20
+00:01:39.298 --> 00:01:45.253
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:45.375 --> 00:01:49.270
+The practice engine returned 14 rows across 3 columns.
+
+22
+00:01:49.270 --> 00:02:01.570
+In one returned row, paid date is 2026-01-03, and revenue is 3380, and cumulative revenue is 3380.
+
+23
+00:02:01.570 --> 00:02:05.187
+This panel shows a preview, not necessarily the full result.
+
+24
+00:02:05.187 --> 00:02:10.864
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+25
+00:02:10.875 --> 00:02:15.516
+Averages up to 3 observed rows, not necessarily three calendar days.
+
+26
+00:02:15.516 --> 00:02:18.195
+Initial rows use however many dates exist.
+
+27
+00:02:18.195 --> 00:02:19.871
+Read the query on the board.
+
+28
+00:02:19.871 --> 00:02:26.658
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:26.750 --> 00:02:32.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:32.245 --> 00:02:38.891
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+31
+00:02:38.891 --> 00:02:41.314
+Create one summary row per grouping key.
+
+32
+00:02:41.314 --> 00:02:45.081
+Check that the metric uses the intended input population.
+
+33
+00:02:45.081 --> 00:02:49.423
+Specify which ordered records enter the calculation for the current row.
+
+34
+00:02:49.423 --> 00:02:55.378
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+35
+00:02:55.500 --> 00:02:59.395
+The practice engine returned 14 rows across 3 columns.
+
+36
+00:02:59.395 --> 00:03:11.609
+In one returned row, paid date is 2026-01-03, and revenue is 3380, and moving avg is 3380.
+
+37
+00:03:11.609 --> 00:03:15.227
+This panel shows a preview, not necessarily the full result.
+
+38
+00:03:15.227 --> 00:03:20.904
+If the query has no outer ordering clause, the displayed first row is not a promised order.

@@ -1,0 +1,1 @@
+window.ACADEMY_FINAL={title:"SQL Professional Capstone",subtitle:"Pro membership required",quiz:[{q:"Locked",options:[],answer:-1}],tasks:[{id:"locked"}]};

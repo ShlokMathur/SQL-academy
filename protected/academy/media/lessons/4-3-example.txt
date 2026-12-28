@@ -1,0 +1,61 @@
+Find repeat buyers
+Unit 4 · 4-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Repeat customers
+Arjun is planning a loyalty campaign. In this illustrative order list, customer one completed two orders, customer two completed one, and customer three has two pending orders only.
+Preview rows: ['Buyer', 'Status']
+1 | completed
+1 | completed
+2 | completed
+3 | pending
+3 | pending
+
+[00:00:11.625] Two conditions
+Maya filters completed rows first, groups the surviving rows by customer, and applies having count at least two. This approach avoids letting pending orders qualify as repeat purchases.
+SQL:
+SELECT customer_id,COUNT(*) AS n
+FROM orders
+WHERE status='completed'
+GROUP BY customer_id
+HAVING COUNT(*)>=2;
+
+[00:00:23.375] Loyalty list
+Only customer one qualifies, with two completed purchases. Customer two has one, and customer three has no completed purchases. Arjun can target the qualifying buyer without overstating actual activity.
+Preview rows: ['Buyer', 'Completed']
+1 | 2
+
+[00:00:36.875] Analyst walkthrough
+First count products in categories and test which groups contain multiple products. A price filter belongs before grouping if it defines eligibility. Then calculate the independent count of completed orders per customer. Only after that count exists can we require repeat buyers. Validate one customer exactly at the cutoff. If you filter the underlying rows too aggressively, the group count no longer answers the same question.
+
+[00:01:03.250] Worked query 1 · Retain categories with multiple products
+GROUP BY constructs category groups; HAVING keeps groups with two or more source products. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT category, COUNT(*) AS products FROM products GROUP BY category HAVING COUNT(*) >= 2;
+
+[00:01:16.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Filter the grouped result using a condition applied after aggregation. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:42.625] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 2 columns. In one returned row, category is Clothing, and products is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'products']
+Clothing | 2
+Electronics | 3
+Home | 2
+
+[00:01:59.250] Worked query 2 · Repeat completed customers
+The status filter operates first, so pending or cancelled orders cannot qualify a buyer. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, COUNT(*) AS completed_orders FROM orders WHERE status='completed' GROUP BY customer_id HAVING COUNT(*) >= 2;
+
+[00:02:13.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Filter the grouped result using a condition applied after aggregation. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:41.750] Worked query 2 · actual practice output
+The practice engine returned 6 rows across 2 columns. In one returned row, customer id is 1, and completed orders is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'completed_orders']
+1 | 4
+2 | 3
+3 | 2
+5 | 2
+6 | 2

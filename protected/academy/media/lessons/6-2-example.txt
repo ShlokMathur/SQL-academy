@@ -1,0 +1,55 @@
+Find unpaid orders
+Unit 6 · 6-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Payment attempts differ
+Arjun sees three illustrative orders. Order one has a successful payment, order two has only a failed attempt, and order three has no payment records. He wants all unpaid orders.
+
+[00:00:11.500] Check for missing success
+Maya writes not exists with a correlated inner query matching order ID and successful payment status. This checks whether each order has any evidence of a successful payment record.
+SQL:
+SELECT o.order_id FROM orders o
+WHERE NOT EXISTS(SELECT 1 FROM payments p
+ WHERE p.order_id=o.order_id
+ AND p.status='success');
+
+[00:00:23.000] The follow-up queue
+The illustration returns orders two and three. Order one is excluded because it is paid; a failed attempt does not establish payment, and the absence of attempts does not either.
+Preview rows: ['Order ID']
+2
+3
+
+[00:00:33.625] Analyst walkthrough
+For a department-average comparison, compute the eligible salary benchmark for the current department. An employee in a different department belongs to a different population. To determine customers with completed orders, EXISTS gives a yes-or-no answer regardless of how many matching orders occur. Test a customer with several completed orders and one with none. A correlated subquery may be optimized by a capable engine; correctness comes first.
+
+[00:01:01.125] Worked query 1 · Employees above their department average
+The inner department predicate refers to the outer employee, so every employee is compared with its own group benchmark. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT e.employee_id,e.name,e.department,e.salary FROM employees e WHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.department=e.department);
+
+[00:01:16.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:38.375] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 4 columns. In one returned row, employee id is 2, and name is Rohan, and department is Sales, and salary is 85000. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'name', 'department', 'salary']
+2 | Rohan | Sales | 85000
+3 | Tara | Engineering | 95000
+8 | Kunal | Finance | 65000
+
+[00:01:59.375] Worked query 2 · Customers with completed orders
+The EXISTS filter keeps a customer once when at least one completed order exists. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.customer_id,c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id AND o.status='completed');
+
+[00:02:12.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Check whether any nested row meets the matching predicate, regardless of how many there are. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:39.750] Worked query 2 · actual practice output
+The practice engine returned 6 rows across 2 columns. In one returned row, customer id is 1, and name is Aarav. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name']
+1 | Aarav
+2 | Diya
+3 | Kabir
+5 | Riya
+6 | Ishaan

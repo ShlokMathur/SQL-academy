@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.487
+A fictional department has three employees.
+
+2
+00:00:02.487 --> 00:00:05.848
+Two earn the same highest salary and the third earns less.
+
+3
+00:00:05.848 --> 00:00:11.483
+The manager requests only the two highest-salaried employees with deterministic ordering.
+
+4
+00:00:11.500 --> 00:00:15.160
+Maya partitions by department and sorts salary descending.
+
+5
+00:00:15.160 --> 00:00:19.119
+Employee identifier ascending resolves equal salaries.
+
+6
+00:00:19.119 --> 00:00:24.711
+She places the resulting row numbers in a common table expression before filtering them.
+
+7
+00:00:24.750 --> 00:00:29.263
+For Sales, employees two and four get positions one and two respectively.
+
+8
+00:00:29.263 --> 00:00:31.259
+Employee seven is excluded.
+
+9
+00:00:31.259 --> 00:00:35.827
+The same logic runs independently for any other departments in the table.
+
+10
+00:00:35.875 --> 00:00:41.583
+The product query ranks within each category ordered by price and stable product ID.
+
+11
+00:00:41.583 --> 00:00:47.952
+Verify that categories with one product return one row and categories with enough products return two.
+
+12
+00:00:47.952 --> 00:00:56.583
+The payment query selects the most recent attempt per order, breaking same-date ties by payment ID according to the demo's convention.
+
+13
+00:00:56.583 --> 00:01:04.074
+If payment ID is not chronological in production, use a meaningful timestamp and stable secondary key instead.
+
+14
+00:01:04.125 --> 00:01:09.086
+Each category is ranked separately and product_id makes ties deterministic.
+
+15
+00:01:09.086 --> 00:01:10.762
+Read the query on the board.
+
+16
+00:01:10.762 --> 00:01:17.549
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:17.625 --> 00:01:23.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:23.120 --> 00:01:29.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:29.766 --> 00:01:33.832
+A separate logical window is maintained for each partition key.
+
+20
+00:01:33.832 --> 00:01:36.873
+The input rows remain individual output rows.
+
+21
+00:01:36.873 --> 00:01:42.688
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:42.688 --> 00:01:48.225
+A common table expression names an intermediate stage for this SQL statement.
+
+23
+00:01:48.225 --> 00:01:50.681
+Check its grain before later references.
+
+24
+00:01:50.750 --> 00:01:54.367
+The practice engine returned 9 rows across 4 columns.
+
+25
+00:01:54.367 --> 00:02:02.657
+In one returned row, category is Books, and product id is 2, and name is SQL Handbook, and price is 550.
+
+26
+00:02:02.657 --> 00:02:06.274
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:06.274 --> 00:02:11.951
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:12.000 --> 00:02:17.303
+The ordering uses a unique tie-breaker, giving one latest record per order with payments.
+
+29
+00:02:17.303 --> 00:02:18.979
+Read the query on the board.
+
+30
+00:02:18.979 --> 00:02:25.765
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+31
+00:02:25.875 --> 00:02:31.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+32
+00:02:31.370 --> 00:02:38.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+33
+00:02:38.016 --> 00:02:42.082
+A separate logical window is maintained for each partition key.
+
+34
+00:02:42.082 --> 00:02:45.123
+The input rows remain individual output rows.
+
+35
+00:02:45.123 --> 00:02:50.938
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+36
+00:02:50.938 --> 00:02:56.475
+A common table expression names an intermediate stage for this SQL statement.
+
+37
+00:02:56.475 --> 00:02:58.931
+Check its grain before later references.
+
+38
+00:02:59.000 --> 00:03:02.831
+The practice engine returned 17 rows across 4 columns.
+
+39
+00:03:02.831 --> 00:03:12.272
+In one returned row, order id is 101, and payment id is 2, and amount is 2320, and status is success.
+
+40
+00:03:12.272 --> 00:03:15.889
+This panel shows a preview, not necessarily the full result.
+
+41
+00:03:15.889 --> 00:03:21.567
+If the query has no outer ordering clause, the displayed first row is not a promised order.

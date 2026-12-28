@@ -1,0 +1,59 @@
+Top three product prices
+Unit 12 · 12-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The catalogue
+Arjun needs the three most expensive products. Two products cost the same highest amount, one is less expensive, and a fourth is cheapest. Product identifiers break the tied prices.
+Preview rows: ['id', 'name', 'price']
+2 | Lamp | 900
+1 | Desk | 900
+4 | Chair | 700
+3 | Pen | 50
+
+[00:00:11.750] SQLite implementation
+Maya sorts products by price descending, then product identifier ascending, and applies LIMIT three. In SQL Server, the same ordering would commonly accompany SELECT TOP three instead.
+SQL:
+SELECT product_id,name,price
+FROM products
+ORDER BY price DESC,product_id ASC
+LIMIT 3;
+
+[00:00:24.125] Top three with ties broken
+Desk appears first because its identifier is smaller than the identifier of Lamp. Lamp appears second and Chair appears third. Without the secondary sort, the tied order might change.
+Preview rows: ['id', 'name', 'price']
+1 | Desk | 900
+2 | Lamp | 900
+4 | Chair | 700
+
+[00:00:34.875] Analyst walkthrough
+The first sample calculates signup month and a day difference in SQLite. Its functions are explicit engine-specific choices. Before porting, verify whether the destination treats dates as native typed dates or strings and how timestamp boundaries behave. The second sample uses broadly recognizable CASE and aggregate logic. Even then, division precision and rounding may vary, so compare expected numeric outputs. Do not assume a syntactic replacement preserves semantics in every edge case.
+
+[00:01:06.250] Worked query 1 · SQLite month and calendar difference
+SQLite's date functions provide the month and elapsed day count; the fixed illustrative date is not today's date. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id,strftime('%Y-%m',signup_date) AS signup_month,CAST(julianday('2026-12-31')-julianday(signup_date) AS INTEGER) AS days_to_cutoff FROM customers;
+
+[00:01:22.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.000] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and signup month is 2026-01, and days to cutoff is 364. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'signup_month', 'days_to_cutoff']
+1 | 2026-01 | 364
+2 | 2026-01 | 363
+3 | 2026-01 | 360
+4 | 2026-01 | 358
+5 | 2026-01 | 353
+
+[00:01:59.750] Worked query 2 · Portable conditional aggregation
+Explicit CASE, decimal multiplication, NULLIF, and ROUND are widely supported, though numeric type semantics vary. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT COUNT(*) AS attempts,SUM(CASE WHEN status='success' THEN 1 ELSE 0 END) AS successes,ROUND(100.0*SUM(CASE WHEN status='success' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS success_rate FROM payments;
+
+[00:02:15.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Evaluate the branches in written order, taking the first matching result. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:35.000] Worked query 2 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, attempts is 21, and successes is 15, and success rate is 71.43.
+Preview rows: ['attempts', 'successes', 'success_rate']
+21 | 15 | 71.43

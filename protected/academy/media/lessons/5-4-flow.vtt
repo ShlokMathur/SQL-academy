@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.812
+Suppose a shop order has item quantities one and two, and three payment attempts.
+
+2
+00:00:04.812 --> 00:00:07.832
+Joining both detail tables yields six rows.
+
+3
+00:00:07.832 --> 00:00:11.205
+Adding quantities over the joined table produces nine.
+
+4
+00:00:11.250 --> 00:00:15.187
+Group the two item rows by order ID to obtain three units.
+
+5
+00:00:15.187 --> 00:00:18.357
+Group payment attempts separately to obtain three attempts.
+
+6
+00:00:18.357 --> 00:00:22.391
+Both intermediate results now contain one row for that order.
+
+7
+00:00:22.500 --> 00:00:27.397
+The final output contains three units and three payment attempts in one order row.
+
+8
+00:00:27.397 --> 00:00:34.504
+Confirm by comparing each measure independently with the original detail table before publishing the report.
+
+9
+00:00:34.625 --> 00:00:38.306
+A parent order splits toward item records and payment records.
+
+10
+00:00:38.306 --> 00:00:45.102
+Joining both raw branches creates a grid of line and payment combinations; an amount on either branch repeats.
+
+11
+00:00:45.102 --> 00:00:49.018
+Collapse each branch with GROUP BY order ID before reconnecting.
+
+12
+00:00:49.018 --> 00:00:52.060
+Each branch now sends one summary row per parent.
+
+13
+00:00:52.060 --> 00:00:56.936
+A left join can fill absent summaries according to a documented convention.
+
+14
+00:00:56.936 --> 00:01:01.717
+The output preserves order grain and avoids accidental multiplication.
+
+15
+00:01:01.750 --> 00:01:05.517
+Attach independent unit-quantity and payment-attempt summaries.
+
+16
+00:01:05.517 --> 00:01:09.049
+Read the new requirement and predict how the query must change.
+
+17
+00:01:09.049 --> 00:01:13.467
+Preaggregate each child before joining, retaining one row per order.
+
+18
+00:01:13.500 --> 00:01:17.779
+Preaggregate each child before joining, retaining one row per order.
+
+19
+00:01:17.779 --> 00:01:23.657
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:23.657 --> 00:01:30.316
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:30.375 --> 00:01:35.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:35.870 --> 00:01:41.428
+Match qualifying records while retaining each left row even when the right side has no match.
+
+23
+00:01:41.428 --> 00:01:43.851
+Create one summary row per grouping key.
+
+24
+00:01:43.851 --> 00:01:47.618
+Check that the metric uses the intended input population.
+
+25
+00:01:47.618 --> 00:01:53.432
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:01:53.432 --> 00:01:58.970
+A common table expression names an intermediate stage for this SQL statement.
+
+27
+00:01:58.970 --> 00:02:01.426
+Check its grain before later references.
+
+28
+00:02:01.500 --> 00:02:05.096
+The practice engine returned 20 rows across 3 columns.
+
+29
+00:02:05.096 --> 00:02:10.868
+In one returned row, order id is 101, and quantity is 2, and attempts is 2.
+
+30
+00:02:10.868 --> 00:02:14.485
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:14.485 --> 00:02:20.163
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:20.250 --> 00:02:24.102
+The practice engine returned 21 rows across 3 columns.
+
+33
+00:02:24.102 --> 00:02:29.874
+In one returned row, order id is 101, and quantity is 2, and attempts is 2.
+
+34
+00:02:29.874 --> 00:02:33.491
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:33.491 --> 00:02:39.029
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+36
+00:02:39.029 --> 00:02:43.009
+This is the same SQL against a second fictional dataset.
+
+37
+00:02:43.009 --> 00:02:50.350
+Changing the input data may change values and row counts without changing the intended definition of the metric.

@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.743
+In this lesson, INSERT, UPDATE and DELETE.
+
+2
+00:00:02.743 --> 00:00:07.000
+Our learning objectives are: Insert, modify and delete records.
+
+3
+00:00:07.000 --> 00:00:08.676
+Use precise WHERE filters.
+
+4
+00:00:08.676 --> 00:00:11.857
+Preview mutation targets and verify results.
+
+5
+00:00:11.875 --> 00:00:15.962
+Data Manipulation Language includes INSERT, UPDATE and DELETE.
+
+6
+00:00:15.962 --> 00:00:17.616
+INSERT creates new rows.
+
+7
+00:00:17.616 --> 00:00:20.167
+UPDATE changes values in existing rows.
+
+8
+00:00:20.167 --> 00:00:22.355
+DELETE removes existing records.
+
+9
+00:00:22.355 --> 00:00:26.036
+In contrast CREATE and ALTER are structural operations.
+
+10
+00:00:26.036 --> 00:00:29.888
+Begin with a simple record-level action in a temporary table.
+
+11
+00:00:29.888 --> 00:00:38.455
+In production, writes are typically protected by permissions, transactions, auditing and application rules, and should be carried out only by
+
+12
+00:00:38.455 --> 00:00:39.951
+authorized users.
+
+13
+00:00:40.000 --> 00:00:45.601
+INSERT adds records, UPDATE changes existing values, and DELETE removes records.
+
+14
+00:00:45.601 --> 00:00:48.344
+These are data manipulation operations.
+
+15
+00:00:48.344 --> 00:00:50.767
+CREATE TABLE instead defines structure.
+
+16
+00:00:50.767 --> 00:00:54.225
+Practice changes in a disposable database first.
+
+17
+00:00:54.250 --> 00:01:02.987
+INSERT INTO table(column1,column2) VALUES(value1,value2) is safer than relying on a table’s implicit column order.
+
+18
+00:01:02.987 --> 00:01:06.306
+A missing column uses its default or NULL if allowed.
+
+19
+00:01:06.306 --> 00:01:10.798
+If the target has a NOT NULL constraint and no default, omitting it fails.
+
+20
+00:01:10.798 --> 00:01:18.362
+When copying data from a SELECT, verify the selected columns align in count and meaning with the destination columns.
+
+21
+00:01:18.362 --> 00:01:22.567
+An INSERT operation may add multiple rows with one statement.
+
+22
+00:01:22.625 --> 00:01:29.549
+An explicit INSERT column list makes the statement easier to read and safer when table definitions evolve.
+
+23
+00:01:29.549 --> 00:01:34.885
+Values must align with the specified columns, and omitted values must be permitted.
+
+24
+00:01:35.000 --> 00:01:41.839
+UPDATE lab_table SET amount=80 WHERE id=1 changes only matching rows.
+
+25
+00:01:41.839 --> 00:01:43.984
+Without WHERE it changes every row.
+
+26
+00:01:43.984 --> 00:01:51.505
+DELETE FROM lab_table WHERE id=1 removes matching rows; without WHERE it removes every row in that table.
+
+27
+00:01:51.505 --> 00:01:57.981
+Before executing a write, run a SELECT using exactly the same WHERE condition and inspect the result.
+
+28
+00:01:57.981 --> 00:02:02.196
+Verify the targeted identifiers and the expected number of rows.
+
+29
+00:02:02.196 --> 00:02:06.444
+In production, also handle concurrent changes and business rules.
+
+30
+00:02:06.500 --> 00:02:14.704
+Predicates involving NULL require care: WHERE city IS NULL finds missing cities but WHERE city = NULL finds no matches.
+
+31
+00:02:14.704 --> 00:02:24.529
+UPDATE can compute new values using existing values such as quantity=quantity+2; if quantity were NULL, the arithmetic result would also be NULL.
+
+32
+00:02:24.529 --> 00:02:27.945
+After each mutation, run a SELECT to check outcome.
+
+33
+00:02:28.000 --> 00:02:36.877
+The training editor starts with sandbox data, so it is safe to demonstrate changes in temporary tables without risking actual customer data.
+
+34
+00:02:37.000 --> 00:02:40.148
+Without WHERE, an UPDATE or DELETE targets all rows.
+
+35
+00:02:40.148 --> 00:02:49.419
+Preview the same filter using SELECT, verify the matching identifiers and expected count, then execute the authorized write and verify the
+
+36
+00:02:49.419 --> 00:02:50.509
+result.
+
+37
+00:02:50.625 --> 00:02:56.738
+INSERT creates rows, UPDATE modifies selected rows, and DELETE removes selected rows.
+
+38
+00:02:56.738 --> 00:03:00.356
+Explicit target columns make inserts easier to review.
+
+39
+00:03:00.356 --> 00:03:09.178
+A missing WHERE in UPDATE or DELETE can affect every record, so preview the intended predicate through SELECT in production and follow approval
+
+40
+00:03:09.178 --> 00:03:10.321
+procedures.
+
+41
+00:03:10.321 --> 00:03:17.522
+An arithmetic update using a NULL field generally remains NULL, so define how unknown values should be treated.
+
+42
+00:03:17.522 --> 00:03:21.088
+Practice all writes only in temporary sandbox tables.

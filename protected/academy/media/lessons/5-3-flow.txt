@@ -1,0 +1,46 @@
+Trace a product purchase
+Unit 5 · 5-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Four linked records
+In this miniature example, buyer one is Ada, order fifty references her ID, an item references order fifty and product eight, and product eight is a desk lamp.
+
+[00:00:10.750] Walk through the bridge
+The orders table links Ada to order fifty. Order items links the order to product eight. Joining products supplies its name, while the item contributes the historical quantity and price.
+
+[00:00:22.375] An enriched item line
+Assume the item contains two lamps at an illustrative unit price of one hundred. The final line contains Ada, order fifty, lamp, and quantity two; its value is two hundred.
+Preview rows: ['Buyer', 'Order', 'Product', 'Qty']
+Ada | 50 | Lamp | 2
+
+[00:00:33.375] Trace the transformation
+Imagine two copies of the same employee table labelled worker and manager. Match each worker manager ID against the other copy's primary key. A top-level worker may have no matching manager; a left join outputs an empty manager field. For the multi-table path, follow each item line to its order, then to buyer; separately follow its product key. Each hop has an explicit cardinality expectation.
+
+[00:00:58.875] Try a changed business requirement
+Count direct reports per manager and employee department. Read the new requirement and predict how the query must change. The self join connects employee and manager roles, then grouping summarizes reports by manager key and employee department.
+
+[00:01:14.000] Solve the new requirement
+The self join connects employee and manager roles, then grouping summarizes reports by manager key and employee department. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT e.department,m.name AS manager_name,COUNT(*) AS reporting_employees FROM employees e JOIN employees m ON e.manager_id=m.employee_id GROUP BY e.department,m.employee_id,m.name ORDER BY e.department,m.employee_id;
+
+[00:01:34.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:03.625] Run the new query · visible fixture
+The practice engine returned 7 rows across 3 columns. In one returned row, department is Engineering, and manager name is Nisha, and reporting employees is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['department', 'manager_name', 'reporting_employees']
+Engineering | Nisha | 1
+Engineering | Tara | 2
+Finance | Nisha | 1
+Finance | Kunal | 1
+Operations | Nisha | 1
+
+[00:02:23.500] Check robustness · alternate fixture
+The practice engine returned 7 rows across 3 columns. In one returned row, department is Engineering, and manager name is Nisha, and reporting employees is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['department', 'manager_name', 'reporting_employees']
+Engineering | Nisha | 1
+Engineering | Tara | 2
+Finance | Nisha | 1
+Finance | Kunal | 1
+Operations | Nisha | 1

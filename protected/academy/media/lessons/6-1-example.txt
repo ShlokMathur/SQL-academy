@@ -1,0 +1,54 @@
+Above-average products
+Unit 6 · 6-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Find the expensive items
+Arjun’s illustrative catalog contains a pen costing one hundred, a notebook costing two hundred, and a bag costing six hundred. He wants products priced above the catalog average.
+Preview rows: ['Product', 'Price']
+Pen | 100
+Notebook | 200
+Bag | 600
+
+[00:00:11.375] Nest an average
+Maya writes a select from products with a scalar subquery calculating average price in the where condition. The three prices total nine hundred, so their overall mean is three hundred.
+SQL:
+SELECT name,price FROM products
+WHERE price>(SELECT AVG(price)
+ FROM products);
+
+[00:00:22.500] Above the benchmark
+The illustrative result contains only the bag at six hundred. The pen and notebook both fall below the average. The benchmark is calculated from the full catalog, not per category.
+Preview rows: ['Name', 'Price']
+Bag | 600
+
+[00:00:33.625] Analyst walkthrough
+The average-price subquery calculates the catalog mean first, then the outer predicate retains products above it. Check how NULL prices affect AVG and comparison. The average-orders example creates one summary per ordering customer before calculating the average of those totals. Customers without orders are excluded unless explicitly brought into the population with zero. Clarify that population before comparing performance.
+
+[00:01:00.250] Worked query 1 · Compare with global average price
+The scalar subquery calculates one mean, then the outer WHERE keeps individual products more expensive than that value. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id,name,price FROM products WHERE price > (SELECT AVG(price) FROM products);
+
+[00:01:15.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.375] Worked query 1 · actual practice output
+The practice engine returned 4 rows across 3 columns. In one returned row, product id is 3, and name is Headphones, and price is 1600. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price']
+3 | Headphones | 1600
+4 | Keyboard | 2200
+8 | Desk Lamp | 950
+10 | Backpack | 1500
+
+[00:01:57.000] Worked query 2 · Average orders across ordering customers
+The nested table contains one row per customer who has an order. AVG summarizes those customer-level counts. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT AVG(order_count) AS avg_orders FROM (SELECT customer_id,COUNT(*) AS order_count FROM orders GROUP BY customer_id) buyer_orders;
+
+[00:02:12.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:33.625] Worked query 2 · actual practice output
+The practice engine returned 1 row across 1 column. In one returned row, avg orders is 2.2222.
+Preview rows: ['avg_orders']
+2.2222222222222223

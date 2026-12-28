@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.367
+The starting fictional table includes three customer rows with identifiers and cities.
+
+2
+00:00:05.367 --> 00:00:11.684
+A campaign location list needs only the city field rather than a list of all the customer records.
+
+3
+00:00:11.750 --> 00:00:15.239
+The first arrow chooses city, giving Delhi, Delhi and Pune.
+
+4
+00:00:15.239 --> 00:00:20.371
+The second collapses the repeated selected city value, leaving two distinct results.
+
+5
+00:00:20.371 --> 00:00:23.339
+Finally the alias labels the output column.
+
+6
+00:00:23.375 --> 00:00:28.315
+The last box contains the two unique city values without changing stored records.
+
+7
+00:00:28.315 --> 00:00:34.846
+If additional fields were selected, uniqueness would be based on the entire selected row, not only city.
+
+8
+00:00:34.875 --> 00:00:39.644
+Visualize the columns as vertical strips and rows as horizontal slips.
+
+9
+00:00:39.644 --> 00:00:42.451
+Projecting a column leaves every slip in place.
+
+10
+00:00:42.451 --> 00:00:44.532
+Renaming changes the heading only.
+
+11
+00:00:44.532 --> 00:00:47.190
+Deduplicating compares all chosen fields.
+
+12
+00:00:47.190 --> 00:00:55.116
+Put the same city on two slips with different dates: selecting city alone collapses them, while selecting city and date preserves both.
+
+13
+00:00:55.116 --> 00:01:00.666
+The final uniqueness key is the selected tuple, not the original table primary key.
+
+14
+00:01:00.750 --> 00:01:04.069
+What unique combinations of category and price exist?
+
+15
+00:01:04.069 --> 00:01:07.601
+Read the new requirement and predict how the query must change.
+
+16
+00:01:07.601 --> 00:01:11.614
+Selecting more fields changes the tuple compared by DISTINCT.
+
+17
+00:01:11.625 --> 00:01:15.498
+Selecting more fields changes the tuple compared by DISTINCT.
+
+18
+00:01:15.498 --> 00:01:21.377
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:21.377 --> 00:01:28.036
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:28.125 --> 00:01:33.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:33.620 --> 00:01:40.160
+Retain one copy of each selected combination, not automatically one record per customer or entity.
+
+22
+00:01:40.160 --> 00:01:45.974
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:45.974 --> 00:01:50.180
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:50.250 --> 00:01:53.654
+The practice engine returned 10 rows across 2 columns.
+
+25
+00:01:53.654 --> 00:01:58.103
+In one returned row, category is Books, and price is 550.
+
+26
+00:01:58.103 --> 00:02:01.721
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:01.721 --> 00:02:07.398
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:07.500 --> 00:02:10.904
+The practice engine returned 10 rows across 2 columns.
+
+29
+00:02:10.904 --> 00:02:15.353
+In one returned row, category is Books, and price is 550.
+
+30
+00:02:15.353 --> 00:02:18.971
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:18.971 --> 00:02:24.508
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:24.508 --> 00:02:28.488
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:28.488 --> 00:02:35.829
+Changing the input data may change values and row counts without changing the intended definition of the metric.

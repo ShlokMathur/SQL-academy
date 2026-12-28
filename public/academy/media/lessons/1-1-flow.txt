@@ -1,0 +1,53 @@
+From question to result
+Unit 1 · 1-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Choose a table
+Follow the diagram from left to right. A request for order identifiers leads to the orders table because each row represents an order rather than a person or a product.
+
+[00:00:10.750] Choose fields
+The next transformation projects the requested fields. Selecting order ID and customer ID keeps those two columns while preserving rows, even when several orders share the same customer identifier.
+SQL:
+SELECT order_id, customer_id FROM orders;
+
+[00:00:24.250] Read the result
+These example rows show that customer one hundred one placed two orders. The arrows describe a logical output transformation, not changes to storage. Result order is not guaranteed without sorting.
+Preview rows: ['order_id', 'customer_id']
+201 | 101
+202 | 101
+203 | 102
+
+[00:00:36.875] Trace the transformation
+The request enters a decision gate: customer question or order question? A customer question routes to one row per person. An order question routes to one row per purchase. A projection removes columns, not records; a filter removes records. Trace two orders from one customer into the result: there are two rows because the projection has not grouped them.
+
+[00:00:58.875] Trace the transformation · continued
+A visual flow is a logical explanation, not necessarily the physical actions the engine performs. The final report should name its grain and population.
+
+[00:01:09.000] Try a changed business requirement
+Which cities are assigned to customer IDs? Read the new requirement and predict how the query must change. Change selected fields but keep the same customer population. A missing city remains NULL and every customer row stays.
+
+[00:01:23.000] Solve the new requirement
+Change selected fields but keep the same customer population. A missing city remains NULL and every customer row stays. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT customer_id, city FROM customers;
+
+[00:01:43.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:58.125] Run the new query · visible fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, customer id is 1, and city is Delhi. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'city']
+1 | Delhi
+2 | Mumbai
+3 | Bangalore
+4 | Delhi
+5 | Pune
+
+[00:02:14.875] Check robustness · alternate fixture
+The practice engine returned 11 rows across 2 columns. In one returned row, customer id is 1, and city is Pune. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'city']
+1 | Pune
+2 | Mumbai
+3 | Delhi
+4 | Delhi
+5 | Pune

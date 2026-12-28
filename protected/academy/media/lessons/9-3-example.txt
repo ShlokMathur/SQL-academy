@@ -1,0 +1,48 @@
+Index a customer-order lookup
+Unit 9 · 9-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Common report pattern
+Arjun often asks for a customer’s orders in date order. Zara proposes a customer-first composite index to support such retrieval. She will demonstrate on a temporary copy, not the original production dataset.
+
+[00:00:13.375] Create and explain
+Zara creates a temporary orders copy and a composite index on customer and date. EXPLAIN QUERY PLAN reveals how SQLite would retrieve matching orders for the customer in chronological order.
+SQL:
+CREATE TEMP TABLE lab_orders AS SELECT * FROM orders;
+CREATE INDEX lab_idx ON lab_orders(customer_id,order_date);
+EXPLAIN QUERY PLAN
+SELECT order_id,order_date FROM lab_orders
+WHERE customer_id=1 ORDER BY order_date;
+
+[00:00:26.250] Interpret possible plans
+A SEARCH line may appear when the optimizer chooses the suitable index. Exact plan text depends on data and SQLite version. Measure the actual workload before deciding whether this index improves it.
+
+[00:00:38.750] Analyst walkthrough
+Inspect the plan for a customer query under the original schema. Then make a temporary copy and add a composite index on customer ID and order date. Inspect the new plan against a query using the leading key and date sort. Observe whether the plan says scan, search using an index or temporary sort. The miniature fixture does not establish production speed; compare real representative reads and writes before selecting indexes.
+
+[00:01:05.375] Worked query 1 · Inspect a query against the existing dataset
+Look for SCAN or SEARCH and any temporary sorting step; exact plan depends on the schema and SQLite optimizer. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+EXPLAIN QUERY PLAN SELECT order_id,order_date FROM orders WHERE customer_id=1 AND status='completed' ORDER BY order_date;
+
+[00:01:21.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:49.125] Worked query 1 · actual practice output
+The practice engine returned 2 rows across 4 columns. In one returned row, id is 3, and parent is 0, and notused is 216, and detail is SCAN orders. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['id', 'parent', 'notused', 'detail']
+3 | 0 | 216 | SCAN orders
+14 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY
+
+[00:02:09.875] Worked query 2 · Create and inspect a temporary composite index
+The index is suitable for the equality filter on customer_id followed by order_date ordering. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+CREATE TEMP TABLE lab_order_copy AS SELECT * FROM orders; CREATE INDEX lab_customer_date_idx ON lab_order_copy(customer_id,order_date); EXPLAIN QUERY PLAN SELECT order_id,order_date FROM lab_order_copy WHERE customer_id=1 ORDER BY order_date;
+
+[00:02:24.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Add a lookup structure on the temporary relation. Check the execution plan, not performance claims from a miniature dataset. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:02:55.250] Worked query 2 · actual practice output
+The practice engine returned 1 row across 4 columns. In one returned row, id is 4, and parent is 0, and notused is 62, and detail is SEARCH lab_order_copy USING INDEX lab_customer_date_idx (custo….
+Preview rows: ['id', 'parent', 'notused', 'detail']
+4 | 0 | 62 | SEARCH lab_order_copy USING INDEX lab_customer_date_idx (customer_id=?)

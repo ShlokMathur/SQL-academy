@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.319
+In this lesson, Cohorts, activation and retention.
+
+2
+00:00:03.319 --> 00:00:06.552
+Our learning objectives are: Form signup cohorts.
+
+3
+00:00:06.552 --> 00:00:09.017
+Measure activation at customer grain.
+
+4
+00:00:09.017 --> 00:00:13.116
+Compute a day-window retention rate including inactive users.
+
+5
+00:00:13.125 --> 00:00:19.153
+A cohort is a group of users who start at the same time, such as customers who signed up in January.
+
+6
+00:00:19.153 --> 00:00:25.288
+Instead of comparing all new and established users together, we follow each group from its own starting point.
+
+7
+00:00:25.288 --> 00:00:33.717
+Cohorts help answer whether a newer onboarding experience improved activation independently of a change in total traffic.
+
+8
+00:00:33.750 --> 00:00:38.711
+A cohort groups customers by when they joined, such as January or February.
+
+9
+00:00:38.711 --> 00:00:44.751
+This lets Maya compare onboarding groups with similar starting conditions instead of mixing everyone together.
+
+10
+00:00:44.875 --> 00:00:50.540
+Activation might mean the first purchase, the first successful payment, or the first app event.
+
+11
+00:00:50.540 --> 00:01:00.366
+In this exercise we define activity as any event in events and first-week retention as at least one event on days 1 through 7 inclusive after
+
+12
+00:01:00.366 --> 00:01:01.252
+signup.
+
+13
+00:01:01.252 --> 00:01:03.782
+Day 0 is the signup calendar date.
+
+14
+00:01:03.782 --> 00:01:08.316
+A customer with multiple events still contributes only one retained user.
+
+15
+00:01:08.316 --> 00:01:12.436
+Use JULIANDAY to compare ISO date strings in SQLite.
+
+16
+00:01:12.500 --> 00:01:17.696
+For this lesson retention means any event on days one through seven after signup.
+
+17
+00:01:17.696 --> 00:01:23.373
+Five events by the same person still represent one retained customer, not five people.
+
+18
+00:01:23.375 --> 00:01:32.070
+If today's date is day 3 for a newly registered customer, we cannot yet call that person a seven-day non-retainer, because four days of
+
+19
+00:01:32.070 --> 00:01:33.404
+opportunity remain.
+
+20
+00:01:33.404 --> 00:01:39.966
+A real report excludes such immature cohorts using an explicit as-of date and complete window.
+
+21
+00:01:39.966 --> 00:01:48.843
+Our examples assume the historical sample contains the full observation window; change the as-of date as appropriate in a live business.
+
+22
+00:01:48.875 --> 00:01:52.855
+A LEFT JOIN keeps customers even if they have no matching event.
+
+23
+00:01:52.855 --> 00:01:58.627
+Put the event date restriction in the ON condition, not WHERE, to preserve non-retained users.
+
+24
+00:01:58.627 --> 00:02:03.439
+Group to one row per customer or use COUNT(DISTINCT) with conditional logic.
+
+25
+00:02:03.439 --> 00:02:09.040
+The rate is 100.0 times retained users divided by cohort size.
+
+26
+00:02:09.040 --> 00:02:15.848
+NULLIF protects against division by zero and 100.0 avoids integer truncation.
+
+27
+00:02:15.875 --> 00:02:19.172
+Include customers who never return in the denominator.
+
+28
+00:02:19.172 --> 00:02:23.878
+Exclude immature cohorts if they have not yet had a full observation window.
+
+29
+00:02:23.878 --> 00:02:26.547
+These decisions keep the comparison fair.
+
+30
+00:02:26.625 --> 00:02:30.989
+A cohort groups entities by a common starting event such as signup month.
+
+31
+00:02:30.989 --> 00:02:35.950
+Retention measures a later activity within a defined observation window.
+
+32
+00:02:35.950 --> 00:02:43.280
+Define activity, day boundaries, eligible population and whether later cohorts have sufficient observation time.
+
+33
+00:02:43.280 --> 00:02:48.561
+COUNT DISTINCT prevents repeated events for one user from inflating retained counts.
+
+34
+00:02:48.561 --> 00:02:53.065
+A NULL or absent denominator is not automatically a zero rate.

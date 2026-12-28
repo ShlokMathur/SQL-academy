@@ -1,0 +1,56 @@
+Prevent inflated order totals
+Unit 9 · 9-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Independent sources
+Arjun has a fictional order with two item values, ten and twenty, and two successful payments of fifteen. Joining both child tables directly produces four combinations and duplicates the amounts.
+
+[00:00:12.750] Aggregate independently
+Maya groups item and payment facts separately by order identifier. Each common table expression yields at most one record per order. She then joins the two summarized facts to the parent order.
+SQL:
+WITH i AS (SELECT order_id,SUM(quantity*unit_price) val
+ FROM order_items GROUP BY order_id),
+p AS (SELECT order_id,SUM(amount) paid FROM payments
+ WHERE status='success' GROUP BY order_id)
+SELECT o.order_id,i.val,p.paid FROM orders o
+LEFT JOIN i USING(order_id) LEFT JOIN p USING(order_id);
+
+[00:00:24.750] Corrected report
+The item total is thirty and successful payments also total thirty. The raw combination would double both to sixty. Independently summarized facts give the correct values at the intended order grain.
+
+[00:00:37.500] Analyst walkthrough
+Start with the direct date-range filter using inclusive lower and exclusive upper bounds. Test dates exactly at both boundaries and confirm that the upper date is excluded. Then summarize line items and successful payments separately at order grain and join those summaries. Compare against independent totals, because an apparently faster raw join is unacceptable if it inflates a measure. Real query plans, data distribution and indexes determine actual performance.
+
+[00:01:07.250] Worked query 1 · A direct date-range filter
+The half-open range covers the year without wrapping the column in a function. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id,customer_id,order_date FROM orders WHERE order_date>='2026-01-01' AND order_date<'2027-01-01' ORDER BY order_date,order_id;
+
+[00:01:20.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:47.750] Worked query 1 · actual practice output
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and customer id is 1, and order date is 2026-01-03. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'customer_id', 'order_date']
+101 | 1 | 2026-01-03
+102 | 2 | 2026-01-03
+103 | 1 | 2026-01-05
+104 | 3 | 2026-01-09
+105 | 4 | 2026-01-15
+
+[00:02:11.000] Worked query 2 · Preaggregate independent facts before combining them
+Each CTE has at most one row per order, preventing item/payment fanout. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH item_totals AS (SELECT order_id,SUM(quantity*unit_price) AS item_value FROM order_items GROUP BY order_id), paid_totals AS (SELECT order_id,SUM(amount) AS paid_value FROM payments WHERE status='success' GROUP BY order_id) SELECT o.order_id,COALESCE(i.item_value,0) AS item_value,COALESCE(p.paid_value,0) AS paid_value FROM orders o LEFT JOIN item_totals i ON i.order_id=o.order_id LEFT JOIN paid_totals p ON p.order_id=o.order_id ORDER BY o.order_id;
+
+[00:02:24.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:02:54.625] Worked query 2 · actual practice output
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and item value is 2320, and paid value is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'item_value', 'paid_value']
+101 | 2320 | 2320
+102 | 1060 | 1060
+103 | 5250 | 5250
+104 | 2180 | 0
+105 | 2250 | 0

@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.468
+In this lesson, Common table expressions (CTEs).
+
+2
+00:00:03.468 --> 00:00:07.363
+Our learning objectives are: Name intermediate stages with WITH.
+
+3
+00:00:07.363 --> 00:00:09.145
+Chain multiple CTEs.
+
+4
+00:00:09.145 --> 00:00:12.007
+Combine filtering and aggregation in layers.
+
+5
+00:00:12.125 --> 00:00:14.804
+A long nested query can be hard to debug.
+
+6
+00:00:14.804 --> 00:00:19.530
+Common table expressions let you name intermediate result sets using WITH.
+
+7
+00:00:19.530 --> 00:00:31.169
+For example, WITH totals AS (SELECT customer_id,COUNT(*) AS n FROM orders GROUP BY customer_id) SELECT * FROM totals WHERE n&gt;=2.
+
+8
+00:00:31.169 --> 00:00:37.986
+The first part defines a named temporary result for this statement; the final SELECT uses it like a table.
+
+9
+00:00:37.986 --> 00:00:41.616
+The CTE does not create a permanent database table.
+
+10
+00:00:41.625 --> 00:00:45.498
+Complex SQL often begins as a logical recipe.
+
+11
+00:00:45.498 --> 00:00:53.266
+Maya names each step with a common table expression so she can read a long query as a series of small transformations.
+
+12
+00:00:53.375 --> 00:01:00.448
+You can define several CTEs by separating them with commas: WITH completed AS (...), per_buyer AS (SELECT ...
+
+13
+00:01:00.448 --> 00:01:02.231
+FROM completed ...) SELECT ...
+
+14
+00:01:02.231 --> 00:01:03.352
+FROM per_buyer.
+
+15
+00:01:03.352 --> 00:01:06.500
+One CTE can refer to an earlier CTE.
+
+16
+00:01:06.500 --> 00:01:10.310
+Do not repeat the WITH keyword for each step within the same statement.
+
+17
+00:01:10.310 --> 00:01:19.016
+Each stage should communicate an independent transformation, such as filtering rows, changing the grain or joining an enriched dimension.
+
+18
+00:01:19.125 --> 00:01:23.532
+A with clause can define multiple named queries separated by commas.
+
+19
+00:01:23.532 --> 00:01:26.338
+Later definitions can reference earlier ones.
+
+20
+00:01:26.338 --> 00:01:31.120
+The final select then reads these temporary results as if they were tables.
+
+21
+00:01:31.125 --> 00:01:34.892
+The best CTE names describe both content and row shape.
+
+22
+00:01:34.892 --> 00:01:41.602
+A name such as order_totals suggests one row per order, whereas buyer_totals suggests one row per buyer.
+
+23
+00:01:41.602 --> 00:01:49.550
+To avoid metric duplication, pre-aggregate detail tables to a common ID in separate CTEs before joining.
+
+24
+00:01:49.550 --> 00:01:57.276
+Run SELECT * FROM each stage during development to inspect its row count, key uniqueness and any missing values.
+
+25
+00:01:57.375 --> 00:02:02.806
+CTEs exist for one SQL statement and do not persist for future queries.
+
+26
+00:02:02.806 --> 00:02:06.722
+A view is a stored query definition that can be reused later.
+
+27
+00:02:06.722 --> 00:02:17.102
+A CTE improves readability but is not automatically faster than a subquery; SQLite might inline or materialize it based on the query plan.
+
+28
+00:02:17.102 --> 00:02:20.143
+Use EXPLAIN QUERY PLAN when performance matters.
+
+29
+00:02:20.143 --> 00:02:25.863
+Start from a correct small result and reason through each transformation before optimizing.
+
+30
+00:02:25.875 --> 00:02:31.455
+A common table expression exists only for this statement; it is not permanently stored.
+
+31
+00:02:31.455 --> 00:02:38.412
+A CTE makes intent easier to test and maintain, but it does not automatically make queries faster.
+
+32
+00:02:38.500 --> 00:02:42.885
+A common table expression names an intermediate query using WITH.
+
+33
+00:02:42.885 --> 00:02:46.225
+It has statement scope and is not a permanently stored view.
+
+34
+00:02:46.225 --> 00:02:55.432
+CTEs allow readers to reason about stages and their grain, such as eligible orders, one-row-per-customer summaries and final ranking.
+
+35
+00:02:55.432 --> 00:03:02.783
+Engines may inline or materialize CTEs; readability is the reliable benefit, not automatic speed.
+
+36
+00:03:02.783 --> 00:03:06.092
+Test each stage and name it by what it represents.

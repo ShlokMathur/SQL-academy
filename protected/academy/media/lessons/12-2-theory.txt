@@ -1,0 +1,30 @@
+Operational business analysis
+Unit 12 · 12-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Case study: business analysis and operational data. Our learning objectives are: Break down an analytical request into small queries. Calculate an employee hierarchy summary. Analyze order status and successful payment adoption.
+
+[00:00:15.750] Start with requirements
+Assume a business stakeholder says: ‘Give me a report showing which departments have the largest teams, the managers responsible, and their typical compensation.’ Ask whether contractors are in the employees table, whether all rows are current, and whether salary is annual. Those details are not available in the sample. State this limitation and treat salaries as numeric recorded values without claiming a period or currency.
+
+[00:00:42.375] Clarify the workforce report
+A stakeholder asks which departments have the largest teams and highest typical compensation. Maya clarifies whether employees are current and what period the stored numeric salaries actually represent.
+
+[00:00:55.250] Use self joins for relationships
+The employee table has employee_id as its key and manager_id points to another employee. A self join uses different aliases for the same table: employee e and manager m. A LEFT JOIN keeps employees without a manager. A manager can have many direct reports, but each direct report should map to one manager row. This does not show indirect reports; those require recursion and explicit hierarchy constraints.
+
+[00:01:22.625] Managers and reports
+The employee table can refer back to itself through manager identifier. A self join creates an employee and manager alias. A left join also keeps employees without managers.
+
+[00:01:34.000] Measure operational health without overclaiming
+For an order workflow report, distinguish statuses in orders from payment statuses. A pending order can have a recorded successful payment; do not assume all recorded payment attempts are successful. Define ‘has successful payment’ as the existence of any payment status success for an order. EXISTS is convenient because it tests membership without creating repeated rows.
+
+[00:01:56.500] Communicate the decisions
+Avoid reporting average salary alone as a definitive ranking if sample sizes are very different. Include headcounts and manager IDs to support interpretation. Likewise, report order counts and payment adoption counts side-by-side rather than presenting a percentage without denominators. A good analyst provides precise metrics plus a plain-language interpretation, then asks what further information the decision requires.
+
+[00:02:23.750] Operations metrics
+Order status and payment status answer different business questions. Use an existence test to identify whether any successful payment belongs to an order without multiplying that order when several attempts exist.
+
+[00:02:37.250] Professional reasoning · avoid common mistakes
+A business analyst translates an ambiguous request into metric definitions, scope, data sources, expected output and acceptance criteria. Operational measures often mix person, transaction and event grain, so choose the denominator carefully. Mean recorded salary is not total compensation or equal-pay analysis. A payment success flag can describe whether an order has any successful attempt, not how many attempts succeeded. Avoid drawing causal conclusions unsupported by available fields.

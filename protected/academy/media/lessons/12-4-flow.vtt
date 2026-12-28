@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.673
+Arjun wants a customer report with completed order count, gross sales, successful cash for completed orders, and distinct active days.
+
+2
+00:00:08.673 --> 00:00:13.199
+Maya defines each independently before designing the final join.
+
+3
+00:00:13.250 --> 00:00:22.243
+Group purchases by customer, sum item values by customer, sum qualified payment amounts by customer, and count distinct event dates.
+
+4
+00:00:22.243 --> 00:00:25.681
+Each result should contain at most one row per customer.
+
+5
+00:00:25.750 --> 00:00:30.178
+Left join the four summaries to customers and fill missing measures with zero.
+
+6
+00:00:30.178 --> 00:00:37.754
+Check customer row count, distinct identifier count, and all four independent totals before presenting the results.
+
+7
+00:00:37.875 --> 00:00:47.722
+A live problem moves through a structured path: restate task and grain, inspect schema, build a basic population, aggregate and enrich in stages,
+
+8
+00:00:47.722 --> 00:00:49.376
+then review edge cases.
+
+9
+00:00:49.376 --> 00:00:53.932
+Verification checks totals, row uniqueness, ordering and null handling.
+
+10
+00:00:53.932 --> 00:00:59.171
+If an answer fails an example, isolate the smallest intermediate result and revise.
+
+11
+00:00:59.171 --> 00:01:04.272
+Finish by explaining the business measure, not merely reading out SQL syntax.
+
+12
+00:01:04.375 --> 00:01:08.568
+Find customers with no completed order rather than no order at all.
+
+13
+00:01:08.568 --> 00:01:12.100
+Read the new requirement and predict how the query must change.
+
+14
+00:01:12.100 --> 00:01:19.079
+Explain the distinction to an interviewer and validate the predicate on customers with canceled or pending orders.
+
+15
+00:01:19.125 --> 00:01:25.964
+Explain the distinction to an interviewer and validate the predicate on customers with canceled or pending orders.
+
+16
+00:01:25.964 --> 00:01:31.842
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:31.842 --> 00:01:38.501
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:38.625 --> 00:01:44.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:44.120 --> 00:01:50.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:50.766 --> 00:01:54.000
+Check that no nested row meets the matching predicate.
+
+21
+00:01:54.000 --> 00:01:59.814
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:59.814 --> 00:02:02.216
+Choose output expressions and their order.
+
+23
+00:02:02.216 --> 00:02:05.184
+Aliases clarify what each expression means.
+
+24
+00:02:05.250 --> 00:02:08.846
+The practice engine returned 4 rows across 2 columns.
+
+25
+00:02:08.846 --> 00:02:12.762
+In one returned row, customer id is 4, and name is Meera.
+
+26
+00:02:12.762 --> 00:02:16.379
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:16.379 --> 00:02:22.057
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:22.125 --> 00:02:25.614
+The practice engine returned 3 rows across 2 columns.
+
+29
+00:02:25.614 --> 00:02:29.808
+In one returned row, customer id is 8, and name is Vihaan.
+
+30
+00:02:29.808 --> 00:02:33.425
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:33.425 --> 00:02:38.962
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:38.962 --> 00:02:42.942
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:42.942 --> 00:02:50.284
+Changing the input data may change values and row counts without changing the intended definition of the metric.

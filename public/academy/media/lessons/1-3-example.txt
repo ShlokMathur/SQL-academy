@@ -1,0 +1,55 @@
+Two orders from one customer
+Unit 1 · 1-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Arjun's question
+Arjun sees two order records with customer one hundred one and asks whether they represent two people. Maya explains that order identifiers distinguish purchases, while customer identifiers identify people.
+
+[00:00:13.250] Read both IDs
+Maya selects order ID alongside customer ID from orders. Displaying both shows which order records refer to the same person without relying on customer names that might be repeated.
+SQL:
+SELECT order_id, customer_id FROM orders;
+
+[00:00:25.500] Read sample results
+These fictional records show two orders linked to customer one hundred one and another linked to customer one hundred two. Three order records therefore represent two distinct customers.
+Preview rows: ['order_id', 'customer_id']
+201 | 101
+202 | 101
+203 | 102
+
+[00:00:36.750] Analyst walkthrough
+Follow an order to its customer, and an order item to its product. Ask whether a single order can include two products; that explains why item rows repeat order identifiers. If an analyst counts item rows as orders, totals inflate. Inspect key uniqueness on the parent before joining. The key offers a way back to a record; the relationship tells you the business meaning and cardinality.
+
+[00:01:01.000] Worked query 1 · Unique customer identifiers
+Each customer_id identifies one record even if two people have the same name. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, name FROM customers;
+
+[00:01:15.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:30.000] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 2 columns. In one returned row, customer id is 1, and name is Aarav. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name']
+1 | Aarav
+2 | Diya
+3 | Kabir
+4 | Meera
+5 | Riya
+
+[00:01:46.875] Worked query 2 · Relationship from orders to customers
+Several rows may share customer_id. This tells you that one customer can have multiple orders. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, customer_id FROM orders;
+
+[00:02:01.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:16.250] Worked query 2 · actual practice output
+The practice engine returned 20 rows across 2 columns. In one returned row, order id is 101, and customer id is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'customer_id']
+101 | 1
+102 | 2
+103 | 1
+104 | 3
+105 | 4

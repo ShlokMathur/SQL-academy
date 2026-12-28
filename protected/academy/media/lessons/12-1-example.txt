@@ -1,0 +1,60 @@
+Segment repeat buyers
+Unit 12 · 12-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Three buyer patterns
+Imagine three customers with zero, one and three completed orders. Arjun wants a count for each behavioral segment so he can understand how many customers have purchased repeatedly.
+Preview rows: ['customer', 'completed orders']
+1 | 0
+2 | 1
+3 | 3
+
+[00:00:10.875] Apply a CASE rule
+After calculating completed order counts for each customer, Maya labels zero as no purchase, one as one purchase, and everything greater as a repeat buyer. Missing counts become zero.
+SQL:
+CASE
+ WHEN COALESCE(n,0)=0 THEN 'None'
+ WHEN n=1 THEN 'One'
+ ELSE 'Repeat'
+END AS segment
+
+[00:00:23.375] The segment report
+Group the labeled customer rows by segment and count them. Our tiny dataset has one customer in each group, representing three unique customers without overlaps or exclusions.
+Preview rows: ['segment', 'customers']
+None | 1
+One | 1
+Repeat | 1
+
+[00:00:35.125] Analyst walkthrough
+Build a customer fact with completed orders, gross line value and active days, preserving customers without qualifying purchases or activity. Check for fanout because orders, items and events each represent different grain. Then segment customers by completed-order counts. In the sample, no-purchase and repeat segments happen to appear; this does not guarantee every future fixture has a one-purchase segment. Explain the behavior of zero-purchase customers explicitly.
+
+[00:01:04.875] Worked query 1 · Customer sales fact
+The independent metrics share one row per customer after aggregation. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH buying AS (SELECT o.customer_id,COUNT(DISTINCT o.order_id) AS n, SUM(i.quantity*i.unit_price) AS gross FROM orders o LEFT JOIN order_items i ON i.order_id=o.order_id WHERE o.status='completed' GROUP BY o.customer_id), activity AS (SELECT customer_id,COUNT(DISTINCT event_date) AS days FROM events GROUP BY customer_id) SELECT c.customer_id,c.city,COALESCE(b.n,0) AS completed_orders,ROUND(COALESCE(b.gross,0),2) AS gross,COALESCE(a.days,0) AS active_days FROM customers c LEFT JOIN buying b ON c.customer_id=b.customer_id LEFT JOIN activity a ON c.customer_id=a.customer_id;
+
+[00:01:17.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:01:49.750] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 5 columns. In one returned row, customer id is 1, and city is Delhi, and completed orders is 4, and gross is 9990, and active days is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'city', 'completed_orders', 'gross', 'active_days']
+1 | Delhi | 4 | 9990 | 6
+2 | Mumbai | 3 | 4850 | 3
+3 | Bangalore | 2 | 4200 | 6
+4 | Delhi | 0 | 0 | 4
+5 | Pune | 2 | 1680 | 6
+
+[00:02:13.500] Worked query 2 · Customer purchase segment
+The CASE conditions form nonoverlapping groups covering every registered customer. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH n AS (SELECT customer_id,COUNT(*) AS completed_orders FROM orders WHERE status='completed' GROUP BY customer_id), segmented AS (SELECT c.customer_id,CASE WHEN COALESCE(n.completed_orders,0)=0 THEN 'No purchase' WHEN n.completed_orders=1 THEN 'One purchase' ELSE 'Repeat buyer' END AS segment FROM customers c LEFT JOIN n ON c.customer_id=n.customer_id) SELECT segment,COUNT(*) AS customers FROM segmented GROUP BY segment;
+
+[00:02:27.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Evaluate the branches in written order, taking the first matching result.
+
+[00:02:55.500] Worked query 2 · actual practice output
+The practice engine returned 2 rows across 2 columns. In one returned row, segment is No purchase, and customers is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['segment', 'customers']
+No purchase | 4
+Repeat buyer | 6

@@ -1,0 +1,45 @@
+Arithmetic and computed columns
+Unit 3 · 3-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Arithmetic, computed columns and rounding. Our learning objectives are: Build numeric expressions. Use parentheses for calculation order. Understand integer division and rounding.
+
+[00:00:12.250] A calculated column answers a business question
+The database may store quantity and unit_price separately. To answer how much a particular order line is worth, multiply the two: quantity * unit_price. SQL evaluates this expression for every selected row. Give it a useful alias such as line_total. This is a computed result, not a new permanent column in the original table.
+
+[00:00:33.875] A calculated column answers a business question · continued
+If price changes, a computed result can be recalculated; historical sales values should use the unit price actually stored for the line, rather than replacing it with today’s catalog price.
+
+[00:00:46.125] Calculate a line
+A computed expression creates output from stored fields. Multiplying quantity by unit price gives a line amount, and an alias provides a clearer description for someone reading the business report.
+SQL:
+SELECT quantity, unit_price, quantity *
+unit_price AS line_total FROM order_items;
+
+[00:00:58.250] Arithmetic operators and precedence
+SQL supports addition +, subtraction -, multiplication *, division / and remainder %. Multiplication and division are evaluated before addition and subtraction. For example, quantity * unit_price - 100 subtracts 100 after computing line value, whereas quantity * (unit_price - 100) gives a discount per unit. Both are legal queries, but they answer different questions. Use parentheses to make the intended formula clear.
+
+[00:01:29.250] Arithmetic operators and precedence · continued
+Also check the units of each number: currency multiplied by quantity yields currency, not a count.
+
+[00:01:35.750] Division can surprise
+SQLite truncates division when both operands are integers. One divided by two returns zero. Use a real number such as one point zero to get the expected fractional result instead.
+
+[00:01:47.750] Division and percentages
+In SQLite, dividing two integer values ordinarily produces integer division, so 1 / 2 is 0 rather than 0.5. Force a real calculation using a decimal literal such as 1.0 / 2 or CAST(value AS REAL). A percentage is usually 100.0 * part / whole. Protect denominators when division by zero is possible, for example using NULLIF(whole, 0) to return NULL instead of a meaningless number.
+
+[00:02:19.125] Division and percentages · continued
+SQLite returns NULL on division by zero, while other engines may report an error. Avoid misinterpreting an undefined rate as 0 percent.
+
+[00:02:28.500] Round for reporting, not prematurely
+ROUND(number, digits) rounds a numeric result to a chosen number of decimal places. For currency, two decimals may be useful, but financial systems often store exact decimal amounts or integer minor units for precise accounting. For general analytics, compute from the original unrounded data and round only the displayed result. Rounding each line before summing can differ from rounding the sum.
+
+[00:02:54.375] Round for reporting, not prematurely · continued
+Your SQL lab uses REAL values for simplicity; real financial databases have more careful numeric design.
+
+[00:03:02.750] Round for display
+Calculate from original values and round at the end for reporting where appropriate. Rounding individual amounts before adding may produce a different total than rounding the sum, particularly in financial reports.
+
+[00:03:15.875] Professional reasoning · avoid common mistakes
+Arithmetic expressions create new values in the output without updating source records. Multiplication and division precede addition and subtraction unless parentheses override the order. Integer division can truncate fractions, so use a real operand where the metric requires fractional precision. A percentage is a ratio multiplied by one hundred; define both numerator and denominator. Rounding is a display choice and should usually happen after calculation and aggregation, not on every intermediate record.

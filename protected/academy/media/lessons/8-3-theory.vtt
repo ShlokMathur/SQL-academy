@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.575
+In this lesson, Transactions, COMMIT, ROLLBACK and ACID.
+
+2
+00:00:03.575 --> 00:00:07.725
+Our learning objectives are: Describe what a transaction guarantees.
+
+3
+00:00:07.725 --> 00:00:09.636
+Use BEGIN, COMMIT, ROLLBACK.
+
+4
+00:00:09.636 --> 00:00:12.092
+Practice all-or-nothing modifications.
+
+5
+00:00:12.125 --> 00:00:15.102
+A bank-style transfer illustrates a transaction.
+
+6
+00:00:15.102 --> 00:00:22.517
+Reducing account A’s balance and increasing account B’s balance are two database statements but one business action.
+
+7
+00:00:22.517 --> 00:00:28.310
+If the first succeeds and the second fails, the data no longer represents the intended transfer.
+
+8
+00:00:28.310 --> 00:00:33.860
+A transaction groups the changes so they can be committed together or rolled back as needed.
+
+9
+00:00:33.875 --> 00:00:43.210
+Real money systems require additional application safeguards, validation, permissions and concurrency controls; the example here is a local
+
+10
+00:00:43.210 --> 00:00:44.727
+exercise only.
+
+11
+00:00:44.750 --> 00:00:50.863
+Moving tokens between two pretend wallets involves two statements but one business intention.
+
+12
+00:00:50.863 --> 00:00:55.291
+Deducting one balance without increasing the other creates inconsistency.
+
+13
+00:00:55.291 --> 00:00:59.539
+Transactions group related operations for all-or-nothing commitment.
+
+14
+00:00:59.625 --> 00:01:03.797
+Atomicity means a transaction commits as a unit or is not committed.
+
+15
+00:01:03.797 --> 00:01:09.100
+Consistency means that valid constraints and application invariants are maintained.
+
+16
+00:01:09.100 --> 00:01:18.861
+Isolation means concurrent transactions interact according to the database’s isolation guarantees, and durability means committed changes survive
+
+17
+00:01:18.861 --> 00:01:21.454
+failures according to storage guarantees.
+
+18
+00:01:21.454 --> 00:01:28.656
+SQLite serializes writes, and isolation behavior also depends on journaling mode and connection settings.
+
+19
+00:01:28.656 --> 00:01:32.925
+ACID does not automatically make faulty business logic correct.
+
+20
+00:01:33.000 --> 00:01:35.444
+Atomicity means all-or-nothing commitment.
+
+21
+00:01:35.444 --> 00:01:38.208
+Consistency preserves defined invariants.
+
+22
+00:01:38.208 --> 00:01:45.473
+Isolation controls concurrent interactions, and durability protects committed changes according to storage guarantees.
+
+23
+00:01:45.473 --> 00:01:49.145
+Correct application business rules still remain necessary.
+
+24
+00:01:49.250 --> 00:01:51.502
+BEGIN starts an explicit transaction.
+
+25
+00:01:51.502 --> 00:01:57.402
+COMMIT makes the changes permanent in that database; ROLLBACK discards changes made since BEGIN.
+
+26
+00:01:57.402 --> 00:02:02.342
+A SAVEPOINT can define a smaller point for partial rollback within a transaction.
+
+27
+00:02:02.342 --> 00:02:11.527
+Some errors abort only the offending statement rather than the entire transaction, so do not assume an error automatically undoes every previous
+
+28
+00:02:11.527 --> 00:02:12.542
+statement.
+
+29
+00:02:12.542 --> 00:02:18.838
+Application code should inspect errors and explicitly roll back when the business operation has failed.
+
+30
+00:02:18.875 --> 00:02:25.564
+Construct temporary sandbox tables outside the transaction if you want them to remain after rolling back.
+
+31
+00:02:25.564 --> 00:02:34.344
+Before changing records, check the current values and verify every required record exists; after writing, validate the invariant before
+
+32
+00:02:34.344 --> 00:02:35.231
+committing.
+
+33
+00:02:35.231 --> 00:02:38.955
+Avoid holding transactions open during user interactions.
+
+34
+00:02:38.955 --> 00:02:45.751
+In a real system, prefer parameterized queries, least-privilege accounts, an audit trail and tested backups.
+
+35
+00:02:45.751 --> 00:02:50.340
+The editor can demonstrate rollback, but is not a production storage system.
+
+36
+00:02:50.375 --> 00:02:57.235
+BEGIN starts a transaction, COMMIT makes its changes persistent, and ROLLBACK discards uncommitted changes.
+
+37
+00:02:57.235 --> 00:03:05.152
+Some SQLite errors abort only the failing statement, so applications must handle transaction errors explicitly.
+
+38
+00:03:05.250 --> 00:03:09.465
+A transaction groups database operations into a unit of work.
+
+39
+00:03:09.465 --> 00:03:18.714
+Atomicity means all intended changes commit together or are rolled back; consistency means the database's declared rules are maintained;
+
+40
+00:03:18.714 --> 00:03:25.979
+isolation concerns interaction among concurrent transactions; durability concerns committed changes persisting.
+
+41
+00:03:25.979 --> 00:03:29.447
+Exact guarantees depend on engine configuration.
+
+42
+00:03:29.447 --> 00:03:33.449
+A transfer should not debit one balance while failing to credit the other.
+
+43
+00:03:33.449 --> 00:03:38.145
+Keep transaction scope as small as practicable and verify constraints.

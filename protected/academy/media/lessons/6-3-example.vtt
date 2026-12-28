@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.279
+Arjun’s January illustration contains buyers one, two and three.
+
+2
+00:00:04.279 --> 00:00:07.107
+February contains buyers two, three and four.
+
+3
+00:00:07.107 --> 00:00:11.483
+He wants repeat buyers who placed an order during both distinct months.
+
+4
+00:00:11.500 --> 00:00:17.592
+Maya selects customer IDs for January and intersects with the corresponding February query.
+
+5
+00:00:17.592 --> 00:00:24.357
+She uses half open date ranges to avoid overlapping months and selects only the shared customer key.
+
+6
+00:00:24.375 --> 00:00:27.758
+The illustrative output contains customers two and three.
+
+7
+00:00:27.758 --> 00:00:32.527
+Customer one appears only in January, and four appears only in February.
+
+8
+00:00:32.527 --> 00:00:37.436
+Duplicate orders by one customer do not duplicate the intersection result.
+
+9
+00:00:37.500 --> 00:00:43.613
+Build a timeline combining order dates with payment dates, preserving event rows and tagging the source.
+
+10
+00:00:43.613 --> 00:00:48.340
+Do not remove legitimate repeated dates just to make the timeline look tidy.
+
+11
+00:00:48.340 --> 00:00:55.691
+To find customers who share two qualifying statuses, project customer ID on both sides and use INTERSECT.
+
+12
+00:00:55.691 --> 00:01:01.548
+The same customer can appear multiple times in source orders but should appear once in a set intersection.
+
+13
+00:01:01.548 --> 00:01:03.791
+Inspect both operands separately.
+
+14
+00:01:03.875 --> 00:01:06.746
+The columns have common meaning and a source label.
+
+15
+00:01:06.746 --> 00:01:11.536
+UNION ALL keeps distinct real events even when their other values coincide.
+
+16
+00:01:11.536 --> 00:01:13.212
+Read the query on the board.
+
+17
+00:01:13.212 --> 00:01:19.999
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:20.000 --> 00:01:25.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:25.495 --> 00:01:31.309
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+20
+00:01:31.309 --> 00:01:33.711
+Choose output expressions and their order.
+
+21
+00:01:33.711 --> 00:01:36.539
+Aliases clarify what each expression means.
+
+22
+00:01:36.539 --> 00:01:40.744
+Name the relation or prior query stage supplying input rows.
+
+23
+00:01:40.750 --> 00:01:44.645
+The practice engine returned 41 rows across 3 columns.
+
+24
+00:01:44.645 --> 00:01:54.470
+In one returned row, activity date is 2026-01-03, and source is order, and order id is 101.
+
+25
+00:01:54.470 --> 00:01:58.087
+This panel shows a preview, not necessarily the full result.
+
+26
+00:01:58.087 --> 00:02:03.765
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:03.875 --> 00:02:11.119
+Selecting just customer_id allows the set operation to compare buyers rather than status-labelled tuples.
+
+28
+00:02:11.119 --> 00:02:12.795
+Read the query on the board.
+
+29
+00:02:12.795 --> 00:02:19.582
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:19.625 --> 00:02:25.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:25.120 --> 00:02:31.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+32
+00:02:31.766 --> 00:02:34.168
+Choose output expressions and their order.
+
+33
+00:02:34.168 --> 00:02:36.996
+Aliases clarify what each expression means.
+
+34
+00:02:36.996 --> 00:02:41.201
+Name the relation or prior query stage supplying input rows.
+
+35
+00:02:41.250 --> 00:02:44.697
+The practice engine returned 1 row across 1 column.
+
+36
+00:02:44.697 --> 00:02:47.665
+In one returned row, customer id is 3.

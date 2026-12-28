@@ -1,0 +1,43 @@
+A half-open month window
+Unit 11 · 11-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Define February
+Arjun wants orders during February of twenty twenty-six. The report must include the first day and the last day of February, while excluding the first day of March.
+
+[00:00:09.750] Write the bounds
+Use greater than or equal to February first and strictly less than March first. This is called a half-open interval, preventing adjacent monthly windows from overlapping at their boundaries.
+SQL:
+SELECT COUNT(*)
+FROM orders
+WHERE order_date >= '2026-02-01'
+ AND order_date < '2026-03-01';
+
+[00:00:21.000] Test the boundary
+Check orders on each boundary manually. A February first order qualifies, a February twenty-eighth order qualifies, and a March first order belongs to March instead. No date is double counted.
+Preview rows: ['date', 'February?']
+Feb 1 | Yes
+Feb 28 | Yes
+Mar 1 | No
+
+[00:00:33.250] Trace the transformation
+A data-integrity test routes records through a relationship matching gate. Null foreign keys and unmatched non-null keys are separate categories. Orders enter a second gate for matching detail lines. Count only right-side matching identifiers, so unmatched parents produce zero. Collect flagged records for inspection, measure the scope and compare independent totals. Tests should be repeatable without modifying input data.
+
+[00:00:59.375] Try a changed business requirement
+List individual orphan orders rather than only counting them. Read the new requirement and predict how the query must change. Return the IDs needed for investigation. An empty result in clean data is valid.
+
+[00:01:12.375] Solve the new requirement
+Return the IDs needed for investigation. An empty result in clean data is valid. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT o.order_id,o.customer_id FROM orders o LEFT JOIN customers c ON c.customer_id=o.customer_id WHERE o.customer_id IS NOT NULL AND c.customer_id IS NULL ORDER BY o.order_id;
+
+[00:01:30.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:59.500] Run the new query · visible fixture
+The practice engine returned 0 rows across 2 columns. No rows satisfy this specific query on the given fixture. This can be a valid diagnostic result; inspect the population and conditions before changing them.
+Preview rows: ['order_id', 'customer_id']
+
+[00:02:13.750] Check robustness · alternate fixture
+The practice engine returned 0 rows across 2 columns. No rows satisfy this specific query on the given fixture. This can be a valid diagnostic result; inspect the population and conditions before changing them. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'customer_id']

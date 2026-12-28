@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.852
+In this lesson, Query optimization without changing results.
+
+2
+00:00:03.852 --> 00:00:07.725
+Our learning objectives are: Recognize search-friendly predicates.
+
+3
+00:00:07.725 --> 00:00:10.361
+Avoid accidental multiplicative joins.
+
+4
+00:00:10.361 --> 00:00:13.137
+Measure and validate performance changes.
+
+5
+00:00:13.250 --> 00:00:16.441
+A fast incorrect query is worthless for a dashboard.
+
+6
+00:00:16.441 --> 00:00:22.725
+Begin by defining the result grain, intended date range, NULL handling and business eligibility.
+
+7
+00:00:22.725 --> 00:00:28.262
+Compare a simpler known-correct query with any proposed optimization on the same snapshot.
+
+8
+00:00:28.262 --> 00:00:34.802
+To validate equality, compare row counts, sums and keys, not just whether the first few rows look similar.
+
+9
+00:00:34.802 --> 00:00:41.397
+Use EXPLAIN QUERY PLAN and timings to investigate why an equivalent query performs better or worse.
+
+10
+00:00:41.500 --> 00:00:47.315
+Maya defines the report’s grain, metric, date range and eligibility before optimizing.
+
+11
+00:00:47.315 --> 00:00:55.851
+An equivalent query must preserve relevant values, not merely return similar-looking rows or execute faster on a small trial.
+
+12
+00:00:55.875 --> 00:01:12.036
+If order_date is YYYY-MM-DD text, a query for February can use order_date &gt;= "2026-02-01" AND order_date &lt; "2026-03-01" (use single quotes for
+
+13
+00:01:12.036 --> 00:01:13.286
+string literals).
+
+14
+00:01:13.286 --> 00:01:15.879
+Applying a function to every row, e.g.
+
+15
+00:01:15.879 --> 00:01:24.232
+STRFTIME("%Y-%m",order_date), may prevent an ordinary index on order_date from being used effectively.
+
+16
+00:01:24.232 --> 00:01:27.828
+An expression index can sometimes support such functions.
+
+17
+00:01:27.828 --> 00:01:33.323
+Half-open date ranges are often easier to write correctly for both dates and timestamps.
+
+18
+00:01:33.323 --> 00:01:35.651
+Match filter types to column types.
+
+19
+00:01:35.750 --> 00:01:40.775
+A half-open date range includes the starting boundary but excludes the next period.
+
+20
+00:01:40.775 --> 00:01:48.458
+Direct comparisons can use a suitable ordinary index; wrapping every date in a function may hinder that access path.
+
+21
+00:01:48.500 --> 00:01:54.507
+Joining many order items and many payments to every order can produce a product of child rows.
+
+22
+00:01:54.507 --> 00:01:59.468
+If one order has three lines and two payments, the raw join can produce six rows.
+
+23
+00:01:59.468 --> 00:02:03.683
+Before combining facts, aggregate each independently to order grain.
+
+24
+00:02:03.683 --> 00:02:08.836
+This is not just a performance improvement; it prevents inflated revenues and counts.
+
+25
+00:02:08.836 --> 00:02:15.153
+Join only necessary tables, select necessary columns, and filter relevant dates and statuses.
+
+26
+00:02:15.250 --> 00:02:23.850
+SQL optimizers can sometimes reorder operations; clear query structure is chiefly for correctness and maintainability.
+
+27
+00:02:23.875 --> 00:02:31.823
+Avoid SELECT * in stable reporting interfaces because later schema changes can introduce unexpected columns.
+
+28
+00:02:31.823 --> 00:02:35.739
+Specify ORDER BY when ordering matters and include tie-breakers.
+
+29
+00:02:35.739 --> 00:02:42.727
+Explain assumptions in names and comments, for example successful_payment_total rather than ambiguous total.
+
+30
+00:02:42.727 --> 00:02:50.227
+In real data environments, use representative benchmark queries, data access policies and query cost controls.
+
+31
+00:02:50.227 --> 00:02:58.422
+BigQuery and Snowflake often prioritize partitioning or clustering strategies rather than traditional rowstore indexes.
+
+32
+00:02:58.500 --> 00:03:02.577
+Do not transfer an optimization blindly across platforms.
+
+33
+00:03:02.625 --> 00:03:08.226
+Two independent child tables may multiply rows when joined directly through a parent.
+
+34
+00:03:08.226 --> 00:03:11.652
+Aggregate both to parent grain before joining summaries.
+
+35
+00:03:11.652 --> 00:03:16.262
+This preserves correctness and may reduce work; always measure the improvement.
+
+36
+00:03:16.375 --> 00:03:21.784
+Optimization means preserving the intended answer while reducing resource consumption.
+
+37
+00:03:21.784 --> 00:03:31.119
+Sargable predicates can let an index constrain a range, such as a half-open timestamp interval, whereas applying a function to each indexed value
+
+38
+00:03:31.119 --> 00:03:35.099
+may prevent some index use without appropriate expression indexing.
+
+39
+00:03:35.099 --> 00:03:38.695
+Pre-aggregating independent child facts can avoid fanout.
+
+40
+00:03:38.695 --> 00:03:44.671
+Check result equivalence and ordering assumptions before declaring an optimized query correct.

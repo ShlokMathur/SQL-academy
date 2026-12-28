@@ -1,0 +1,36 @@
+WHERE and HAVING
+Unit 4 · 4-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, WHERE versus HAVING. Our learning objectives are: Apply row predicates before grouping. Filter group metrics with HAVING. Read logical query order.
+
+[00:00:10.375] Two different stages
+Imagine sorting shopping receipts into city folders. A WHERE rule says ignore cancelled receipts before placing anything in a folder. A HAVING rule says keep only folders containing at least three receipts. WHERE filters individual source rows; HAVING filters the grouped result after aggregation. Do not confuse the two, even if both clauses use comparison operators such as >=.
+
+[00:00:34.750] Filter before counting
+Maya sorts receipts into folders by customer. Where tells her which receipts are allowed into a folder, such as completed orders only, before any counting takes place.
+
+[00:00:44.875] Read SQL logically
+A simplified logical sequence for a typical query is FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY and LIMIT. SQL is written with SELECT first but interpreted according to its dependencies. COUNT(*) has no group result to evaluate at WHERE time, so WHERE COUNT(*) > 2 is invalid. HAVING COUNT(*) > 2 works after groups are created. Database optimizers may execute a different physical plan without changing the logical result.
+
+[00:01:15.875] Filter after counting
+Having evaluates each finished folder, after its aggregate has been calculated. A rule such as at least two completed orders belongs here because no single order knows its group count.
+SQL:
+SELECT customer_id,COUNT(*)
+FROM orders
+WHERE status='completed'
+GROUP BY customer_id
+HAVING COUNT(*)>=2;
+
+[00:01:27.250] Combining both filters
+If you count completed orders per customer and retain customers with multiple completed orders, use WHERE status = 'completed' followed by GROUP BY customer_id then HAVING COUNT(*) >= 2. Without WHERE, the metric includes all statuses, changing the result. Replacing HAVING COUNT(*) with WHERE status or a row identifier is not equivalent: no individual row knows how many sibling rows share its customer.
+
+[00:01:55.875] Common reporting mistakes
+HAVING works on one output group at a time. To identify total spend greater than a limit, write HAVING SUM(amount) > a_limit. Avoid copying non-aggregate row conditions into HAVING; even where SQLite allows it, the expression may evaluate a representative group row rather than every original row. COUNT(*) and SUM(1) are similar on non-empty groups, but COUNT(*) expresses your intended row count most directly.
+
+[00:02:24.625] Logical order
+Read from and where first, then group by, then having, then select. The database may optimize execution differently, but the logical distinction prevents invalid aggregate conditions and inflated metrics.
+
+[00:02:37.500] Professional reasoning · avoid common mistakes
+WHERE filters individual rows before grouping. HAVING filters groups after aggregate computation. Use WHERE for conditions such as completed status; use HAVING for thresholds such as at least two completed orders. Both can be used in one query. Mixing their purposes can alter the qualifying population or lead to invalid syntax. Write the business definition in words, emphasizing whether the condition applies to each record or to the group.

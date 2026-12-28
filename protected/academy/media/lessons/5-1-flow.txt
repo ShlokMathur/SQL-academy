@@ -1,0 +1,47 @@
+Connect keys, not names
+Unit 5 · 5-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Two independent lists
+The illustrative customer directory has IDs one and two. The order list references one, one, and an unknown ID three. We need to retain only rows where the customer exists.
+
+[00:00:11.500] Apply equality
+The on condition compares each order customer ID with the directory key. Two records match customer one. The record referencing three has no partner and is excluded by inner join.
+
+[00:00:22.875] Count output rows
+Two matched order rows remain, both tied to customer one. Customer two has no order partner and does not appear. An inner join only keeps pairs satisfying the specified condition.
+Preview rows: ['Order buyer', 'Customer']
+1 | 1
+1 | 1
+
+[00:00:34.125] Trace the transformation
+Two tables enter an equality matching gate. A customer row with two matching orders creates two pairs. A customer with no matching order creates no pair in an inner join. A child with no matching customer also produces no pair. After matching, select the necessary columns. The output row count follows the number of matching combinations, not the larger or smaller input table size by default.
+
+[00:00:59.500] Try a changed business requirement
+Add category to each matched item line. Read the new requirement and predict how the query must change. Product key controls the join; category is descriptive output, not a key.
+
+[00:01:10.500] Solve the new requirement
+Product key controls the join; category is descriptive output, not a key. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT i.order_id,i.product_id,p.category,i.quantity FROM order_items i INNER JOIN products p ON p.product_id=i.product_id ORDER BY i.order_id,i.product_id;
+
+[00:01:27.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Retain row combinations satisfying the join predicate. Verify relationship cardinality. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:54.625] Run the new query · visible fixture
+The practice engine returned 30 rows across 4 columns. In one returned row, order id is 101, and product id is 1, and category is Stationery, and quantity is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_id', 'category', 'quantity']
+101 | 1 | Stationery | 1
+101 | 4 | Electronics | 1
+102 | 2 | Books | 2
+103 | 3 | Electronics | 3
+103 | 6 | Grocery | 1
+
+[00:02:15.875] Check robustness · alternate fixture
+The practice engine returned 31 rows across 4 columns. In one returned row, order id is 101, and product id is 2, and category is Books, and quantity is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'product_id', 'category', 'quantity']
+101 | 2 | Books | 1
+101 | 5 | Clothing | 1
+102 | 3 | Electronics | 2
+103 | 4 | Electronics | 3
+103 | 7 | Home | 1

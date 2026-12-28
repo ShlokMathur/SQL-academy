@@ -1,0 +1,36 @@
+CTEs make query stages readable
+Unit 6 · 6-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Common table expressions (CTEs). Our learning objectives are: Name intermediate stages with WITH. Chain multiple CTEs. Combine filtering and aggregation in layers.
+
+[00:00:12.125] Write advanced queries as a recipe
+A long nested query can be hard to debug. Common table expressions let you name intermediate result sets using WITH. For example, WITH totals AS (SELECT customer_id,COUNT(*) AS n FROM orders GROUP BY customer_id) SELECT * FROM totals WHERE n>=2. The first part defines a named temporary result for this statement; the final SELECT uses it like a table. The CTE does not create a permanent database table.
+
+[00:00:41.625] Name each intermediate step
+Complex SQL often begins as a logical recipe. Maya names each step with a common table expression so she can read a long query as a series of small transformations.
+
+[00:00:53.375] Multiple stages of thought
+You can define several CTEs by separating them with commas: WITH completed AS (...), per_buyer AS (SELECT ... FROM completed ...) SELECT ... FROM per_buyer. One CTE can refer to an earlier CTE. Do not repeat the WITH keyword for each step within the same statement. Each stage should communicate an independent transformation, such as filtering rows, changing the grain or joining an enriched dimension.
+
+[00:01:19.125] One WITH, several definitions
+A with clause can define multiple named queries separated by commas. Later definitions can reference earlier ones. The final select then reads these temporary results as if they were tables.
+SQL:
+WITH paid AS (SELECT * FROM payments
+ WHERE status='success'),
+ totals AS (SELECT order_id,SUM(amount) a
+ FROM paid GROUP BY order_id)
+SELECT * FROM totals;
+
+[00:01:31.125] Use names that explain grain
+The best CTE names describe both content and row shape. A name such as order_totals suggests one row per order, whereas buyer_totals suggests one row per buyer. To avoid metric duplication, pre-aggregate detail tables to a common ID in separate CTEs before joining. Run SELECT * FROM each stage during development to inspect its row count, key uniqueness and any missing values.
+
+[00:01:57.375] CTEs versus stored views and optimization
+CTEs exist for one SQL statement and do not persist for future queries. A view is a stored query definition that can be reused later. A CTE improves readability but is not automatically faster than a subquery; SQLite might inline or materialize it based on the query plan. Use EXPLAIN QUERY PLAN when performance matters. Start from a correct small result and reason through each transformation before optimizing.
+
+[00:02:25.875] Statement scope
+A common table expression exists only for this statement; it is not permanently stored. A CTE makes intent easier to test and maintain, but it does not automatically make queries faster.
+
+[00:02:38.500] Professional reasoning · avoid common mistakes
+A common table expression names an intermediate query using WITH. It has statement scope and is not a permanently stored view. CTEs allow readers to reason about stages and their grain, such as eligible orders, one-row-per-customer summaries and final ranking. Engines may inline or materialize CTEs; readability is the reliable benefit, not automatic speed. Test each stage and name it by what it represents.

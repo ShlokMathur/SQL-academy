@@ -1,0 +1,56 @@
+Customers with no orders
+Unit 12 · 12-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Who never purchased?
+Maya is asked for registered customers who never placed any order. The customer table has IDs one, two and three, while the order table contains entries for customers one and three.
+Preview rows: ['customer', 'orders']
+1 | 2
+2 | None
+3 | 1
+
+[00:00:11.625] Use NOT EXISTS
+Maya selects from customers and adds a correlated not exists condition against orders. The condition searches orders for the current customer identifier, without relying on a potentially null list.
+SQL:
+SELECT c.customer_id,c.name
+FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o
+ WHERE o.customer_id=c.customer_id);
+
+[00:00:23.875] Verify the answer
+Customer two is the only result, because neither of the other customers satisfies the no-order requirement. Maya explains that the question was about any order, not only completed ones.
+Preview rows: ['customer_id']
+2
+
+[00:00:35.500] Analyst walkthrough
+Construct completed-order revenue per customer, preserving customers without purchases and ranking deterministically by revenue and ID. Check whether a zero-revenue customer should be included; the prompt determines eligibility. Then use NOT EXISTS to find customers who never ordered. Customers with only canceled orders are different from those with no order records. Explain that distinction and ask what the interviewer intends before changing the condition.
+
+[00:01:03.875] Worked query 1 · Revenue and customer rank
+Aggregating completed-order lines first prevents repeated customers; a secondary ID sort handles ties. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH gross AS (SELECT o.customer_id,SUM(i.quantity*i.unit_price) AS revenue FROM orders o JOIN order_items i ON o.order_id=i.order_id WHERE o.status='completed' GROUP BY o.customer_id), customer_sales AS (SELECT c.customer_id,COALESCE(g.revenue,0) AS revenue FROM customers c LEFT JOIN gross g ON c.customer_id=g.customer_id) SELECT customer_id,ROUND(revenue,2) AS revenue,ROW_NUMBER() OVER(ORDER BY revenue DESC,customer_id) AS position FROM customer_sales;
+
+[00:01:19.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population.
+
+[00:01:49.875] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and revenue is 9990, and position is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'revenue', 'position']
+1 | 9990 | 1
+6 | 6450 | 2
+2 | 4850 | 3
+3 | 4200 | 4
+7 | 2030 | 5
+
+[00:02:10.000] Worked query 2 · Find customers who never ordered
+NOT EXISTS is a clean anti-join and is robust to NULL customer_id in the child table. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.customer_id,c.name FROM customers c WHERE NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id);
+
+[00:02:24.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Check that no nested row meets the matching predicate. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:49.375] Worked query 2 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, customer id is 10, and name is Dev.
+Preview rows: ['customer_id', 'name']
+10 | Dev

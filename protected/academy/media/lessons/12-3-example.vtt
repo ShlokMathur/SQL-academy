@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.913
+Arjun needs the three most expensive products.
+
+2
+00:00:02.913 --> 00:00:08.600
+Two products cost the same highest amount, one is less expensive, and a fourth is cheapest.
+
+3
+00:00:08.600 --> 00:00:11.653
+Product identifiers break the tied prices.
+
+4
+00:00:11.750 --> 00:00:18.055
+Maya sorts products by price descending, then product identifier ascending, and applies LIMIT three.
+
+5
+00:00:18.055 --> 00:00:24.095
+In SQL Server, the same ordering would commonly accompany SELECT TOP three instead.
+
+6
+00:00:24.125 --> 00:00:29.108
+Desk appears first because its identifier is smaller than the identifier of Lamp.
+
+7
+00:00:29.108 --> 00:00:31.616
+Lamp appears second and Chair appears third.
+
+8
+00:00:31.616 --> 00:00:34.776
+Without the secondary sort, the tied order might change.
+
+9
+00:00:34.875 --> 00:00:39.218
+The first sample calculates signup month and a day difference in SQLite.
+
+10
+00:00:39.218 --> 00:00:42.387
+Its functions are explicit engine-specific choices.
+
+11
+00:00:42.387 --> 00:00:50.463
+Before porting, verify whether the destination treats dates as native typed dates or strings and how timestamp boundaries behave.
+
+12
+00:00:50.463 --> 00:00:55.467
+The second sample uses broadly recognizable CASE and aggregate logic.
+
+13
+00:00:55.467 --> 00:01:01.303
+Even then, division precision and rounding may vary, so compare expected numeric outputs.
+
+14
+00:01:01.303 --> 00:01:06.212
+Do not assume a syntactic replacement preserves semantics in every edge case.
+
+15
+00:01:06.250 --> 00:01:13.494
+SQLite's date functions provide the month and elapsed day count; the fixed illustrative date is not today's date.
+
+16
+00:01:13.494 --> 00:01:15.170
+Read the query on the board.
+
+17
+00:01:15.170 --> 00:01:21.957
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:22.000 --> 00:01:27.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:27.495 --> 00:01:29.896
+Choose output expressions and their order.
+
+20
+00:01:29.896 --> 00:01:32.724
+Aliases clarify what each expression means.
+
+21
+00:01:32.724 --> 00:01:36.929
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:37.000 --> 00:01:40.489
+The practice engine returned 10 rows across 3 columns.
+
+23
+00:01:40.489 --> 00:01:50.443
+In one returned row, customer id is 1, and signup month is 2026-01, and days to cutoff is 364.
+
+24
+00:01:50.443 --> 00:01:54.060
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:54.060 --> 00:01:59.737
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:01:59.750 --> 00:02:07.314
+Explicit CASE, decimal multiplication, NULLIF, and ROUND are widely supported, though numeric type semantics vary.
+
+27
+00:02:07.314 --> 00:02:08.990
+Read the query on the board.
+
+28
+00:02:08.990 --> 00:02:15.777
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:15.875 --> 00:02:21.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:21.370 --> 00:02:25.563
+Evaluate the branches in written order, taking the first matching result.
+
+31
+00:02:25.563 --> 00:02:27.964
+Choose output expressions and their order.
+
+32
+00:02:27.964 --> 00:02:30.792
+Aliases clarify what each expression means.
+
+33
+00:02:30.792 --> 00:02:34.998
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:35.000 --> 00:02:38.532
+The practice engine returned 1 row across 3 columns.
+
+35
+00:02:38.532 --> 00:02:46.236
+In one returned row, attempts is 21, and successes is 15, and success rate is 71.43.

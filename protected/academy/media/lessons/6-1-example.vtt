@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.247
+Arjun’s illustrative catalog contains a pen costing one hundred, a notebook costing two hundred, and a bag costing six hundred.
+
+2
+00:00:08.247 --> 00:00:11.364
+He wants products priced above the catalog average.
+
+3
+00:00:11.375 --> 00:00:17.936
+Maya writes a select from products with a scalar subquery calculating average price in the where condition.
+
+4
+00:00:17.936 --> 00:00:22.483
+The three prices total nine hundred, so their overall mean is three hundred.
+
+5
+00:00:22.500 --> 00:00:26.331
+The illustrative result contains only the bag at six hundred.
+
+6
+00:00:26.331 --> 00:00:29.180
+The pen and notebook both fall below the average.
+
+7
+00:00:29.180 --> 00:00:33.535
+The benchmark is calculated from the full catalog, not per category.
+
+8
+00:00:33.625 --> 00:00:40.400
+The average-price subquery calculates the catalog mean first, then the outer predicate retains products above it.
+
+9
+00:00:40.400 --> 00:00:43.654
+Check how NULL prices affect AVG and comparison.
+
+10
+00:00:43.654 --> 00:00:50.642
+The average-orders example creates one summary per ordering customer before calculating the average of those totals.
+
+11
+00:00:50.642 --> 00:00:56.628
+Customers without orders are excluded unless explicitly brought into the population with zero.
+
+12
+00:00:56.628 --> 00:01:00.214
+Clarify that population before comparing performance.
+
+13
+00:01:00.250 --> 00:01:07.217
+The scalar subquery calculates one mean, then the outer WHERE keeps individual products more expensive than that value.
+
+14
+00:01:07.217 --> 00:01:08.893
+Read the query on the board.
+
+15
+00:01:08.893 --> 00:01:15.679
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:15.750 --> 00:01:21.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:21.245 --> 00:01:27.891
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+18
+00:01:27.891 --> 00:01:30.293
+Choose output expressions and their order.
+
+19
+00:01:30.293 --> 00:01:33.121
+Aliases clarify what each expression means.
+
+20
+00:01:33.121 --> 00:01:37.326
+Name the relation or prior query stage supplying input rows.
+
+21
+00:01:37.375 --> 00:01:41.014
+The practice engine returned 4 rows across 3 columns.
+
+22
+00:01:41.014 --> 00:01:47.682
+In one returned row, product id is 3, and name is Headphones, and price is 1600.
+
+23
+00:01:47.682 --> 00:01:51.299
+This panel shows a preview, not necessarily the full result.
+
+24
+00:01:51.299 --> 00:01:56.976
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+25
+00:01:57.000 --> 00:02:01.087
+The nested table contains one row per customer who has an order.
+
+26
+00:02:01.087 --> 00:02:03.979
+AVG summarizes those customer-level counts.
+
+27
+00:02:03.979 --> 00:02:05.655
+Read the query on the board.
+
+28
+00:02:05.655 --> 00:02:12.441
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:12.500 --> 00:02:17.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:17.995 --> 00:02:20.417
+Create one summary row per grouping key.
+
+31
+00:02:20.417 --> 00:02:24.184
+Check that the metric uses the intended input population.
+
+32
+00:02:24.184 --> 00:02:26.585
+Choose output expressions and their order.
+
+33
+00:02:26.585 --> 00:02:29.413
+Aliases clarify what each expression means.
+
+34
+00:02:29.413 --> 00:02:33.619
+Name the relation or prior query stage supplying input rows.
+
+35
+00:02:33.625 --> 00:02:37.072
+The practice engine returned 1 row across 1 column.
+
+36
+00:02:37.072 --> 00:02:41.405
+In one returned row, avg orders is 2.2222.

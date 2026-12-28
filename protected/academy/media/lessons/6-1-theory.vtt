@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.892
+In this lesson, Scalar and table subqueries.
+
+2
+00:00:02.892 --> 00:00:06.936
+Our learning objectives are: Use a SELECT inside another SELECT.
+
+3
+00:00:06.936 --> 00:00:08.868
+Compare against an aggregate.
+
+4
+00:00:08.868 --> 00:00:11.239
+Understand a subquery result shape.
+
+5
+00:00:11.250 --> 00:00:14.526
+Suppose you want products priced above the overall average.
+
+6
+00:00:14.526 --> 00:00:18.911
+You first need the average price, then need to compare each product against it.
+
+7
+00:00:18.911 --> 00:00:27.435
+A subquery is a SELECT statement nested inside the surrounding statement, so the database can obtain the intermediate answer without separate
+
+8
+00:00:27.435 --> 00:00:28.834
+application code.
+
+9
+00:00:28.834 --> 00:00:37.135
+It is useful when a question naturally involves finding a benchmark, a list of qualifying IDs or an intermediate report.
+
+10
+00:00:37.250 --> 00:00:43.129
+To find prices above average, Maya first needs a benchmark, then compares each price with it.
+
+11
+00:00:43.129 --> 00:00:47.846
+A subquery lets both steps happen inside a single database statement.
+
+12
+00:00:47.875 --> 00:00:55.247
+A scalar subquery is used where you expect a single value, such as WHERE price &gt; (SELECT AVG(price) FROM products).
+
+13
+00:00:55.247 --> 00:00:58.075
+AVG without GROUP BY returns one value.
+
+14
+00:00:58.075 --> 00:01:03.122
+Make sure the nested query logically produces at most one row and one column.
+
+15
+00:01:03.122 --> 00:01:09.555
+SQLite can use the first row of a multi-row scalar subquery, while other engines may raise an error.
+
+16
+00:01:09.555 --> 00:01:13.995
+A query that relies on an arbitrary first value is unreliable.
+
+17
+00:01:14.000 --> 00:01:18.833
+A scalar subquery should logically return one column and at most one row.
+
+18
+00:01:18.833 --> 00:01:25.364
+An average without group by supplies one value, suitable for comparing with each individual product price.
+
+19
+00:01:25.375 --> 00:01:31.915
+IN takes a one-column result such as WHERE product_id IN (SELECT product_id FROM order_items).
+
+20
+00:01:31.915 --> 00:01:36.364
+This filters rows using membership rather than pairing each item record.
+
+21
+00:01:36.364 --> 00:01:40.088
+Another form uses a subquery as a table in FROM: SELECT ...
+
+22
+00:01:40.088 --> 00:01:46.095
+FROM (SELECT customer_id,COUNT(*) AS n FROM orders GROUP BY customer_id) s.
+
+23
+00:01:46.095 --> 00:01:50.800
+Treat s like a regular table whose columns are the nested SELECT result.
+
+24
+00:01:50.800 --> 00:01:53.662
+Give each derived table a meaningful alias.
+
+25
+00:01:53.750 --> 00:01:58.306
+Start by running the inner query on its own to see its result shape and metric.
+
+26
+00:01:58.306 --> 00:02:07.150
+Check that the comparison is at a compatible grain: comparing individual product prices with an average catalog price answers a different
+
+27
+00:02:07.150 --> 00:02:09.765
+question from comparing category averages.
+
+28
+00:02:09.765 --> 00:02:13.489
+If the scalar is NULL, price &gt; NULL is unknown, removing the row.
+
+29
+00:02:13.489 --> 00:02:19.486
+Use explicit safeguards only when business logic defines what missing benchmark means.
+
+30
+00:02:19.500 --> 00:02:23.181
+A list subquery usually supplies a single column for in.
+
+31
+00:02:23.181 --> 00:02:27.759
+A table subquery in from supplies rows and columns to another query.
+
+32
+00:02:27.759 --> 00:02:30.492
+Check its shape before building the outer query.
+
+33
+00:02:30.500 --> 00:02:34.139
+A subquery is a query nested inside another statement.
+
+34
+00:02:34.139 --> 00:02:44.049
+A scalar subquery produces one value or NULL if no row, and behavior for multiple rows can vary by engine; design scalar queries to return a
+
+35
+00:02:44.049 --> 00:02:45.213
+single value.
+
+36
+00:02:45.213 --> 00:02:48.809
+A table subquery produces rows for further processing.
+
+37
+00:02:48.809 --> 00:02:53.451
+Treat nested stages as separate questions and test each independently.
+
+38
+00:02:53.451 --> 00:02:58.829
+Compare a row to a global benchmark only when the benchmark population is correct.

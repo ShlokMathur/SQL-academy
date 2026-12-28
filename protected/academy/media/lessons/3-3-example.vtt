@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.385
+Arjun asks for each product name's first three characters in uppercase.
+
+2
+00:00:04.385 --> 00:00:12.068
+Maya plans to extract the prefix and normalize its case while preserving the original name for easy human verification.
+
+3
+00:00:12.125 --> 00:00:14.356
+Maya nests SUBSTR inside UPPER.
+
+4
+00:00:14.356 --> 00:00:22.538
+The inner function extracts three characters beginning with position one, and then the outer function converts those characters to uppercase for
+
+5
+00:00:22.538 --> 00:00:24.098
+a consistent label.
+
+6
+00:00:24.125 --> 00:00:29.662
+The fictional result shows PHO for Phone, BAG for Bag and MOU for Mouse.
+
+7
+00:00:29.662 --> 00:00:37.089
+These generated labels are for display; stable product identifiers should remain the keys linking records together.
+
+8
+00:00:37.125 --> 00:00:42.406
+Maya selects both raw city and normalized city so a reviewer can see what changed.
+
+9
+00:00:42.406 --> 00:00:48.136
+Compare the normalized casing and preserve NULL rather than silently inventing a location.
+
+10
+00:00:48.136 --> 00:00:56.766
+Construct customer labels from stable identifiers and names; the label helps readability but the identifier remains the actual key.
+
+11
+00:00:56.766 --> 00:01:01.450
+Test an empty string, a missing field and strings with outer spaces separately.
+
+12
+00:01:01.450 --> 00:01:05.698
+Only update stored data through a separately reviewed correction process.
+
+13
+00:01:05.750 --> 00:01:10.797
+The original value stays visible beside the transformed version; NULL remains NULL.
+
+14
+00:01:10.797 --> 00:01:12.473
+Read the query on the board.
+
+15
+00:01:12.473 --> 00:01:19.259
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:19.375 --> 00:01:24.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:24.870 --> 00:01:27.271
+Choose output expressions and their order.
+
+18
+00:01:27.271 --> 00:01:30.099
+Aliases clarify what each expression means.
+
+19
+00:01:30.099 --> 00:01:34.304
+Name the relation or prior query stage supplying input rows.
+
+20
+00:01:34.375 --> 00:01:37.864
+The practice engine returned 10 rows across 3 columns.
+
+21
+00:01:37.864 --> 00:01:43.828
+In one returned row, customer id is 1, and city is Delhi, and normalized city is DELHI.
+
+22
+00:01:43.828 --> 00:01:47.446
+This panel shows a preview, not necessarily the full result.
+
+23
+00:01:47.446 --> 00:01:53.123
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+24
+00:01:53.125 --> 00:01:57.489
+The separator is literal text and COALESCE handles missing city values.
+
+25
+00:01:57.489 --> 00:01:59.165
+Read the query on the board.
+
+26
+00:01:59.165 --> 00:02:05.952
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:06.000 --> 00:02:11.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:11.495 --> 00:02:13.896
+Choose output expressions and their order.
+
+29
+00:02:13.896 --> 00:02:16.724
+Aliases clarify what each expression means.
+
+30
+00:02:16.724 --> 00:02:20.929
+Name the relation or prior query stage supplying input rows.
+
+31
+00:02:21.000 --> 00:02:24.404
+The practice engine returned 10 rows across 2 columns.
+
+32
+00:02:24.404 --> 00:02:29.664
+In one returned row, customer id is 1, and customer label is Aarav | Delhi.
+
+33
+00:02:29.664 --> 00:02:33.281
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:33.281 --> 00:02:38.959
+If the query has no outer ordering clause, the displayed first row is not a promised order.

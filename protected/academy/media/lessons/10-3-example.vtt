@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.783
+Maya examines a customer who signed up on January first, first used the app on January third, and completed orders on January second and January
+
+2
+00:00:09.783 --> 00:00:10.703
+fifth.
+
+3
+00:00:10.750 --> 00:00:20.106
+Once the first eligible date is calculated in an activity summary, Maya joins completed orders for the same customer and filters using order date
+
+4
+00:00:20.106 --> 00:00:21.751
+greater than or equal.
+
+5
+00:00:21.875 --> 00:00:28.351
+The January second order does not qualify for this particular funnel because it happened before recorded activity.
+
+6
+00:00:28.351 --> 00:00:32.962
+The January fifth order does qualify, producing one purchased customer.
+
+7
+00:00:33.000 --> 00:00:38.281
+Start by deriving each user's first qualifying active event on or after signup.
+
+8
+00:00:38.281 --> 00:00:42.688
+Then identify completed purchases on or after first activity.
+
+9
+00:00:42.688 --> 00:00:50.316
+The second stage is a subset of eligible signups, and the third is a subset of active users under the example's logic.
+
+10
+00:00:50.316 --> 00:00:52.760
+Verify monotonicity across counts.
+
+11
+00:00:52.760 --> 00:01:01.787
+A causal attribution claim requires stronger evidence; this funnel reports observed sequence, not proof that one activity caused purchase.
+
+12
+00:01:01.875 --> 00:01:08.436
+Every customer enters the funnel; the activity table returns one row for each eligible active user.
+
+13
+00:01:08.436 --> 00:01:10.112
+Read the query on the board.
+
+14
+00:01:10.112 --> 00:01:16.899
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:17.000 --> 00:01:22.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:22.495 --> 00:01:28.053
+Match qualifying records while retaining each left row even when the right side has no match.
+
+17
+00:01:28.053 --> 00:01:31.692
+Match row combinations by the indicated relationship.
+
+18
+00:01:31.692 --> 00:01:34.285
+Test for unexpected row multiplication.
+
+19
+00:01:34.285 --> 00:01:36.708
+Create one summary row per grouping key.
+
+20
+00:01:36.708 --> 00:01:40.475
+Check that the metric uses the intended input population.
+
+21
+00:01:40.475 --> 00:01:46.012
+A common table expression names an intermediate stage for this SQL statement.
+
+22
+00:01:46.012 --> 00:01:48.468
+Check its grain before later references.
+
+23
+00:01:48.500 --> 00:01:52.032
+The practice engine returned 1 row across 2 columns.
+
+24
+00:01:52.032 --> 00:01:55.747
+In one returned row, signed up is 10, and active is 10.
+
+25
+00:01:55.750 --> 00:02:00.775
+The purchased set is derived from active, preserving the ordered subset relationship.
+
+26
+00:02:00.775 --> 00:02:02.451
+Read the query on the board.
+
+27
+00:02:02.451 --> 00:02:09.238
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:02:09.250 --> 00:02:14.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:14.745 --> 00:02:18.383
+Match row combinations by the indicated relationship.
+
+30
+00:02:18.383 --> 00:02:20.977
+Test for unexpected row multiplication.
+
+31
+00:02:20.977 --> 00:02:23.399
+Create one summary row per grouping key.
+
+32
+00:02:23.399 --> 00:02:27.166
+Check that the metric uses the intended input population.
+
+33
+00:02:27.166 --> 00:02:32.703
+A common table expression names an intermediate stage for this SQL statement.
+
+34
+00:02:32.703 --> 00:02:35.019
+Check its grain before later references.
+
+35
+00:02:35.019 --> 00:02:37.421
+Choose output expressions and their order.
+
+36
+00:02:37.421 --> 00:02:40.389
+Aliases clarify what each expression means.
+
+37
+00:02:40.500 --> 00:02:44.032
+The practice engine returned 1 row across 3 columns.
+
+38
+00:02:44.032 --> 00:02:49.283
+In one returned row, signups is 10, and active is 10, and purchasers is 6.

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.193
+In this lesson, Top N, latest records and deterministic ties.
+
+2
+00:00:04.193 --> 00:00:07.256
+Our learning objectives are: Rank within each group.
+
+3
+00:00:07.256 --> 00:00:09.103
+Understand ties in top N.
+
+4
+00:00:09.103 --> 00:00:11.985
+Deduplicate by deterministic business rules.
+
+5
+00:00:12.000 --> 00:00:15.191
+A manager asks for the top three products per category.
+
+6
+00:00:15.191 --> 00:00:17.827
+This is not the same as three products globally.
+
+7
+00:00:17.827 --> 00:00:27.268
+First decide the measure (for example gross value from completed orders), then create exactly one row per product and use PARTITION BY category
+
+8
+00:00:27.268 --> 00:00:28.731
+in your ranking function.
+
+9
+00:00:28.731 --> 00:00:35.048
+The window ORDER BY sets the ranking logic while outer ORDER BY controls the final displayed order.
+
+10
+00:00:35.125 --> 00:00:38.038
+Arjun wants the top two products in each category.
+
+11
+00:00:38.038 --> 00:00:41.378
+A global limit can return only two products overall.
+
+12
+00:00:41.378 --> 00:00:45.456
+Maya instead ranks products separately within each category partition.
+
+13
+00:00:45.500 --> 00:00:52.701
+ROW_NUMBER assigns unique positions and therefore returns at most N rows per partition even when values tie.
+
+14
+00:00:52.701 --> 00:00:56.127
+RANK gives equal values the same rank but leaves gaps.
+
+15
+00:00:56.127 --> 00:00:59.765
+DENSE_RANK gives equal values the same rank without gaps.
+
+16
+00:00:59.765 --> 00:01:05.793
+Ask whether business wants exactly three products or everyone tied in the three best value bands.
+
+17
+00:01:05.793 --> 00:01:11.833
+Include a deterministic key such as product_id when unique row selection is required.
+
+18
+00:01:11.875 --> 00:01:19.524
+Row number produces unique positions, rank shares positions and leaves gaps, and dense rank shares positions without gaps.
+
+19
+00:01:19.524 --> 00:01:23.580
+Your choice depends on whether the business wants tied entries included.
+
+20
+00:01:23.625 --> 00:01:28.352
+A table of payment attempts can contain multiple attempts for a single order.
+
+21
+00:01:28.352 --> 00:01:35.382
+If your report requires the latest attempt, rank within each order by paid_date DESC then payment_id DESC.
+
+22
+00:01:35.382 --> 00:01:39.298
+The second sort column gives a unique choice at date granularity.
+
+23
+00:01:39.298 --> 00:01:46.810
+Such a tie-breaker is a convention, not an exact timestamp claim; an operational database should have a timestamp.
+
+24
+00:01:46.875 --> 00:01:56.039
+SQLite does not support filtering a window result directly inside WHERE of the same SELECT, because WHERE is evaluated before the window output
+
+25
+00:01:56.039 --> 00:01:57.288
+is calculated.
+
+26
+00:01:57.288 --> 00:02:01.759
+Put the ranking into a CTE and filter its alias in an outer SELECT.
+
+27
+00:02:01.759 --> 00:02:05.014
+Avoid using global LIMIT for group-level top N.
+
+28
+00:02:05.014 --> 00:02:08.451
+Verify counts per group and inspect ties manually.
+
+29
+00:02:08.500 --> 00:02:14.997
+When exactly two rows are needed, use row number with a unique final sort key like product identifier.
+
+30
+00:02:14.997 --> 00:02:19.651
+Filter the ranking alias in an outer query or common table expression.
+
+31
+00:02:19.750 --> 00:02:24.647
+Top-N and latest-row tasks require explicit ordering and tie policy.
+
+32
+00:02:24.647 --> 00:02:31.273
+ROW_NUMBER with an additional unique identifier produces exactly N rows when enough records exist.
+
+33
+00:02:31.273 --> 00:02:35.679
+RANK or DENSE_RANK supports policies including ties, but these differ.
+
+34
+00:02:35.679 --> 00:02:44.907
+Latest payment attempt is not automatically latest successful payment: decide whether status is a pre-filter or whether the most recent overall
+
+35
+00:02:44.907 --> 00:02:47.342
+attempt is selected then described.

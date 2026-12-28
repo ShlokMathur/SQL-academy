@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.084
+In this lesson, Conversion funnels and attribution.
+
+2
+00:00:03.084 --> 00:00:06.829
+Our learning objectives are: Construct ordered funnel stages.
+
+3
+00:00:06.829 --> 00:00:09.103
+Separate eligibility from conversion.
+
+4
+00:00:09.103 --> 00:00:12.348
+Report stage counts and rate with explicit rules.
+
+5
+00:00:12.375 --> 00:00:17.507
+A funnel is a staged journey: signup, first activity, first completed purchase.
+
+6
+00:00:17.507 --> 00:00:21.786
+Measuring the number of users who ever performed each action is not enough.
+
+7
+00:00:21.786 --> 00:00:25.979
+A valid later stage must follow the earlier stage for the same user.
+
+8
+00:00:25.979 --> 00:00:33.555
+We use date-level data and permit equality for actions on the same day; this cannot establish an order within that day.
+
+9
+00:00:33.625 --> 00:00:37.264
+Arjun wants to measure signup, app activity, and purchase.
+
+10
+00:00:37.264 --> 00:00:44.818
+Counting everyone who ever performed each action does not establish whether those actions happened in the intended order.
+
+11
+00:00:44.875 --> 00:00:48.535
+Reduce many events or orders to a first eligible date.
+
+12
+00:00:48.535 --> 00:00:57.358
+Start from customers as the full eligible base, left join the first activity, then look for purchases on or after that first activity.
+
+13
+00:00:57.358 --> 00:00:59.844
+MIN gives the earliest matching date.
+
+14
+00:00:59.844 --> 00:01:04.528
+A separate CTE for each stage makes the business rules inspectable.
+
+15
+00:01:04.528 --> 00:01:12.168
+Without this separation, a user who buys before their first recorded event can accidentally qualify for an ordered funnel.
+
+16
+00:01:12.250 --> 00:01:17.105
+Reduce events to the earliest eligible activity per customer with MIN.
+
+17
+00:01:17.105 --> 00:01:21.511
+Then search completed orders occurring on or after that first activity.
+
+18
+00:01:21.511 --> 00:01:24.607
+Dates cannot establish exact within-day sequence.
+
+19
+00:01:24.625 --> 00:01:31.122
+Overall conversion is final converted customers divided by original eligible customers.
+
+20
+00:01:31.122 --> 00:01:36.510
+Stage conversion is the next stage count divided by the immediately previous stage.
+
+21
+00:01:36.510 --> 00:01:40.042
+Drop-off is the difference between consecutive stage counts.
+
+22
+00:01:40.042 --> 00:01:42.337
+These measures answer different questions.
+
+23
+00:01:42.337 --> 00:01:46.884
+Do not add stage conversion percentages because they have different bases.
+
+24
+00:01:47.000 --> 00:01:52.729
+For a correctly defined nested funnel, stage counts cannot rise as the funnel advances.
+
+25
+00:01:52.729 --> 00:01:54.640
+Investigate if this occurs.
+
+26
+00:01:54.640 --> 00:02:02.225
+Attribution is a separate question: an event and purchase occurring close together are not proof the event caused the purchase.
+
+27
+00:02:02.225 --> 00:02:07.561
+An analyst should state the window, ordering granularity, and missing-event limitations.
+
+28
+00:02:07.625 --> 00:02:14.037
+Stage conversion divides by the preceding stage, overall conversion divides by the original base.
+
+29
+00:02:14.037 --> 00:02:19.373
+These percentages answer different questions, so never add them together as a single rate.
+
+30
+00:02:19.375 --> 00:02:25.894
+A funnel measures entities advancing through defined ordered stages, not simply separate activity totals.
+
+31
+00:02:25.894 --> 00:02:32.391
+Establish starting population, event sequence, time horizon and whether a repeated visit qualifies.
+
+32
+00:02:32.391 --> 00:02:34.366
+Count each user once per stage.
+
+33
+00:02:34.366 --> 00:02:43.295
+A stage may have a date tied with another stage when the recording grain only stores dates; explicitly define whether same-day transitions are
+
+34
+00:02:43.295 --> 00:02:44.246
+allowed.
+
+35
+00:02:44.246 --> 00:02:49.326
+Conversion can be measured relative to the initial or immediately previous stage.

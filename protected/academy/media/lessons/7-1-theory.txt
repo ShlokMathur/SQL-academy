@@ -1,0 +1,41 @@
+The window lens
+Unit 7 · 7-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Understand OVER and PARTITION BY. Our learning objectives are: Explain aggregate versus window functions. Calculate a group metric beside each row. Choose a partition that matches a business question.
+
+[00:00:13.375] The problem with aggregation
+Imagine a company payroll report. GROUP BY department gives one row per department and removes each employee from the result. That is useful for answering “What is the average salary in Sales?” but not “Which Sales employees earn more than their department average?” The second question needs both employee-level details and the department-level benchmark. A window function calculates across related rows while leaving the original rows visible.
+
+[00:00:41.500] The problem with aggregation · continued
+This is why window functions are often used in business analysis.
+
+[00:00:45.875] Two reporting grains
+Maya needs a department average beside every employee. Grouping alone gives one row per department, hiding individual salaries. A window calculation keeps every employee record visible.
+
+[00:00:57.625] The OVER clause
+Adding OVER() to an aggregate makes it a window calculation. For example AVG(salary) OVER() computes the average salary over all rows in the query and repeats that number on each employee row. A window function can be an aggregate such as SUM, COUNT or AVG, or a specialized function such as ROW_NUMBER. It does not itself filter or collapse rows.
+
+[00:01:20.750] The OVER clause · continued
+Think of OVER as the lens through which a calculation looks at the surrounding rows.
+
+[00:01:25.750] OVER opens a window
+Adding OVER to an aggregate changes how it behaves. Empty parentheses calculate across the entire input, repeating the same benchmark on each of the original result rows.
+SQL:
+AVG(salary) OVER()
+
+[00:01:36.625] PARTITION BY is the boundary
+PARTITION BY department splits the input into separate calculation groups, like separate piles of employee records. AVG(salary) OVER(PARTITION BY department) computes the average once for each pile and attaches it to every member of that pile. No GROUP BY is required because the output must still be one row per employee. If you use PARTITION BY customer_id for an order table, each customer gets their own calculation.
+
+[00:02:03.750] PARTITION BY is the boundary · continued
+A partition can include several columns, and rows with NULL partition keys form a group together.
+
+[00:02:10.000] When are windows calculated?
+Windows see rows remaining after FROM, joins, WHERE, grouping and HAVING. If you filter employees to one department before the window, other departments are not included. SQLite permits window functions in SELECT and ORDER BY, but not in WHERE directly. To filter using a window result, first compute it inside a subquery or CTE, and then filter the outer result. Choose the correct order of operations to avoid accidentally changing a benchmark.
+
+[00:02:38.000] Set the boundary
+PARTITION BY tells SQLite which rows belong together. Department creates independent windows. Remember filters run before windows, so use an outer query to filter the computed window results.
+
+[00:02:50.375] Professional reasoning · avoid common mistakes
+Window functions calculate values over a defined set of rows while preserving individual rows. OVER with an empty specification can refer to the entire eligible result; PARTITION BY creates separate windows, such as departments. Window calculations happen after ordinary grouping and filtering in logical query processing, so they cannot generally be filtered directly in WHERE at that same level. Use a CTE or subquery and filter in an outer query.

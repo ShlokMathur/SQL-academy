@@ -1,0 +1,46 @@
+Reconciliation from two sources
+Unit 10 · 10-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Item amounts
+Zara finds two line values on order one hundred one: two hundred and three hundred. The gross value of five hundred is calculated independently from any payment attempt.
+
+[00:00:10.750] Payment amounts
+The same order has a failed five-hundred rupee attempt followed by a successful four-hundred rupee record. Under our collection definition only the latter contributes cash to the report.
+
+[00:00:22.250] Subtract and investigate
+After joining the order-level summaries, Maya subtracts four hundred collected from five hundred gross. The one-hundred rupee difference deserves investigation; the query alone cannot explain why it exists.
+Preview rows: ['order', 'gross', 'cash', 'difference']
+101 | 500 | 400 | 100
+
+[00:00:35.125] Trace the transformation
+Two branches start from separate facts: order lines measure recorded gross value and payment attempts measure qualifying receipts. Each branch reduces to one row per order. Join these summaries onto the order population. The difference calculation compares like-grained measures, but the underlying definitions remain distinct. Route nonzero differences to a review queue rather than treating every difference as fraud or loss.
+
+[00:01:01.375] Try a changed business requirement
+Compare recorded attempt counts and amounts by payment state and month. Read the new requirement and predict how the query must change. Failed amounts are attempt values, not revenue collected. Label them honestly.
+
+[00:01:14.125] Solve the new requirement
+Failed amounts are attempt values, not revenue collected. Label them honestly. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT strftime('%Y-%m',paid_date) AS month,status,COUNT(*) AS attempts,ROUND(SUM(amount),2) AS recorded_amount FROM payments GROUP BY month,status ORDER BY month,status;
+
+[00:01:31.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:58.750] Run the new query · visible fixture
+The practice engine returned 5 rows across 4 columns. In one returned row, month is 2026-01, and status is failed, and attempts is 3, and recorded amount is 8570. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['month', 'status', 'attempts', 'recorded_amount']
+2026-01 | failed | 3 | 8570
+2026-01 | success | 7 | 16200
+2026-02 | failed | 3 | 7100
+2026-02 | success | 6 | 8340
+2026-03 | success | 2 | 4660
+
+[00:02:22.750] Check robustness · alternate fixture
+The practice engine returned 5 rows across 4 columns. In one returned row, month is 2026-01, and status is failed, and attempts is 3, and recorded amount is 5460. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['month', 'status', 'attempts', 'recorded_amount']
+2026-01 | failed | 3 | 5460
+2026-01 | success | 7 | 17720
+2026-02 | failed | 3 | 5820
+2026-02 | success | 7 | 11770
+2026-03 | success | 2 | 1500

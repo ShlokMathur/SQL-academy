@@ -1,0 +1,58 @@
+Rank the cheapest products
+Unit 2 · 2-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Sample catalog
+Arjun needs the three cheapest product identifiers with a stable tie breaker. These fictional values include equal prices, making the requested ranking significant even when the price order is already known.
+Preview rows: ['product_id', 'price']
+11 | 300
+12 | 100
+13 | 100
+
+[00:00:12.750] Sort and limit
+Maya orders by price ascending and then product ID ascending. Among equal prices, the smaller identifier comes first. LIMIT three returns no more than the first three sorted rows.
+SQL:
+SELECT product_id, price FROM products
+ORDER BY price ASC, product_id ASC LIMIT 3;
+
+[00:00:24.000] Read the sample
+The fictional ranking starts with product twelve at one hundred, followed by thirteen at one hundred and eleven at three hundred. Equal prices follow the identifier tie breaker as requested.
+Preview rows: ['product_id', 'price']
+12 | 100
+13 | 100
+11 | 300
+
+[00:00:35.875] Analyst walkthrough
+The highest-price report sorts price descending before keeping the first three records. If two prices tie near the cutoff, product ID makes the choice predictable. The second example illustrates pagination: a page is a slice of an already sorted list, not a random subset. Check that consecutive pages do not overlap on a fixed dataset. A query with LIMIT and no ORDER BY cannot promise which rows appear.
+
+[00:01:01.750] Worked query 1 · Top three highest-priced products
+The second sort key consistently breaks price ties. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id, name, price FROM products ORDER BY price DESC, product_id ASC LIMIT 3;
+
+[00:01:13.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Limit the number of returned records after the specified ordering and other operations. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:39.500] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 3 columns. In one returned row, product id is 4, and name is Keyboard, and price is 2200. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price']
+4 | Keyboard | 2200
+3 | Headphones | 1600
+10 | Backpack | 1500
+
+[00:01:58.875] Worked query 2 · Next page of orders
+Skip the first five sorted records and return up to the next five. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, order_date, status FROM orders ORDER BY order_date ASC, order_id ASC LIMIT 5 OFFSET 5;
+
+[00:02:11.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Limit the number of returned records after the specified ordering and other operations. Skip a defined number of rows in the ordered result. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:36.625] Worked query 2 · actual practice output
+The practice engine returned 5 rows across 3 columns. In one returned row, order id is 106, and order date is 2026-01-18, and status is completed. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_date', 'status']
+106 | 2026-01-18 | completed
+107 | 2026-01-19 | completed
+108 | 2026-01-20 | completed
+109 | 2026-01-25 | completed
+110 | 2026-02-02 | completed

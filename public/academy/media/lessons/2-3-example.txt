@@ -1,0 +1,55 @@
+Include Delhi and unknown cities
+Unit 2 · 2-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Audience definition
+Arjun wants customers from Delhi plus those whose location was never recorded. Maya explains that an unknown location cannot be treated as a known city, so the two conditions must be separate.
+Preview rows: ['customer_id', 'city']
+101 | Delhi
+102 | NULL
+103 | Pune
+
+[00:00:12.375] Explicit conditions
+Maya writes city equals Delhi OR city IS NULL. The equality finds known matches, and the special predicate includes missing city records. Writing equals NULL would not achieve the same result.
+SQL:
+SELECT customer_id, city FROM customers
+WHERE city = 'Delhi' OR city IS NULL;
+
+[00:00:24.125] Review the sample
+The fictional result includes customer one hundred one, from Delhi, and customer one hundred two with unknown location. Pune is excluded and the missing city remains NULL in the result.
+Preview rows: ['customer_id', 'city']
+101 | Delhi
+102 | NULL
+
+[00:00:35.625] Analyst walkthrough
+The missing-city check asks about data completeness. A name-contains-letter check asks about text matching. They answer separate questions and use different syntax. Inspect NULL as a value in the result table, not as the characters N U L L. A query using equals NULL would not return the missing value. Test names with the character at the beginning, middle and end to confirm a contains pattern.
+
+[00:00:59.875] Worked query 1 · Find missing cities
+This is the correct test for unknown recorded locations. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, name, city FROM customers WHERE city IS NULL;
+
+[00:01:11.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:33.500] Worked query 1 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, customer id is 8, and name is Vihaan, and city is NULL.
+Preview rows: ['customer_id', 'name', 'city']
+8 | Vihaan | NULL
+
+[00:01:42.375] Worked query 2 · Find products with names containing an a
+The two percent wildcards permit any number of characters before and after a. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id, name FROM products WHERE name LIKE '%a%';
+
+[00:01:55.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:17.250] Worked query 2 · actual practice output
+The practice engine returned 6 rows across 2 columns. In one returned row, product id is 2, and name is SQL Handbook. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name']
+2 | SQL Handbook
+3 | Headphones
+4 | Keyboard
+7 | Water Bottle
+8 | Desk Lamp

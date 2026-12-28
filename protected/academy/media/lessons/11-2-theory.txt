@@ -1,0 +1,39 @@
+Choosing a deterministic top N
+Unit 11 · 11-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Top N, latest records and deterministic ties. Our learning objectives are: Rank within each group. Understand ties in top N. Deduplicate by deterministic business rules.
+
+[00:00:12.000] Rank precisely
+A manager asks for the top three products per category. This is not the same as three products globally. First decide the measure (for example gross value from completed orders), then create exactly one row per product and use PARTITION BY category in your ranking function. The window ORDER BY sets the ranking logic while outer ORDER BY controls the final displayed order.
+
+[00:00:35.125] Top within groups
+Arjun wants the top two products in each category. A global limit can return only two products overall. Maya instead ranks products separately within each category partition.
+
+[00:00:45.500] Decide what happens to equal values
+ROW_NUMBER assigns unique positions and therefore returns at most N rows per partition even when values tie. RANK gives equal values the same rank but leaves gaps. DENSE_RANK gives equal values the same rank without gaps. Ask whether business wants exactly three products or everyone tied in the three best value bands. Include a deterministic key such as product_id when unique row selection is required.
+
+[00:01:11.875] Three ranking choices
+Row number produces unique positions, rank shares positions and leaves gaps, and dense rank shares positions without gaps. Your choice depends on whether the business wants tied entries included.
+Preview rows: ['value', 'row', 'rank', 'dense']
+100 | 1 | 1 | 1
+100 | 2 | 1 | 1
+80 | 3 | 3 | 2
+
+[00:01:23.625] Latest record pattern
+A table of payment attempts can contain multiple attempts for a single order. If your report requires the latest attempt, rank within each order by paid_date DESC then payment_id DESC. The second sort column gives a unique choice at date granularity. Such a tie-breaker is a convention, not an exact timestamp claim; an operational database should have a timestamp.
+
+[00:01:46.875] Filter after window calculation
+SQLite does not support filtering a window result directly inside WHERE of the same SELECT, because WHERE is evaluated before the window output is calculated. Put the ranking into a CTE and filter its alias in an outer SELECT. Avoid using global LIMIT for group-level top N. Verify counts per group and inspect ties manually.
+
+[00:02:08.500] Always break exact ties
+When exactly two rows are needed, use row number with a unique final sort key like product identifier. Filter the ranking alias in an outer query or common table expression.
+SQL:
+ROW_NUMBER() OVER(
+ PARTITION BY category
+ ORDER BY price DESC,product_id
+) AS rn
+
+[00:02:19.750] Professional reasoning · avoid common mistakes
+Top-N and latest-row tasks require explicit ordering and tie policy. ROW_NUMBER with an additional unique identifier produces exactly N rows when enough records exist. RANK or DENSE_RANK supports policies including ties, but these differ. Latest payment attempt is not automatically latest successful payment: decide whether status is a pre-filter or whether the most recent overall attempt is selected then described.

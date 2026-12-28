@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.388
+Imagine the example table contains three stationery prices and one book price.
+
+2
+00:00:05.388 --> 00:00:11.769
+Arjun requests only stationery statistics, so the book row should never enter our aggregate input.
+
+3
+00:00:11.875 --> 00:00:13.850
+The where clause first removes books.
+
+4
+00:00:13.850 --> 00:00:19.110
+Sum combines the three surviving prices, while count measures the surviving row count.
+
+5
+00:00:19.110 --> 00:00:22.163
+Average then divides the total by that count.
+
+6
+00:00:22.250 --> 00:00:26.891
+The output is six hundred for sum, three for count and two hundred for average.
+
+7
+00:00:26.891 --> 00:00:31.694
+If the filter changes, all three measures are recalculated over the new input.
+
+8
+00:00:31.750 --> 00:00:34.834
+Many input rows funnel into one aggregate cell.
+
+9
+00:00:34.834 --> 00:00:40.755
+COUNT star increments for every eligible row; COUNT of price increments only when price is known.
+
+10
+00:00:40.755 --> 00:00:44.010
+SUM receives price values, not missing cells.
+
+11
+00:00:44.010 --> 00:00:49.313
+AVG divides the sum by the count of known numeric values, rather than all rows.
+
+12
+00:00:49.313 --> 00:00:54.103
+A distinct entity count first removes duplicated non-null identifiers.
+
+13
+00:00:54.103 --> 00:00:57.562
+The final output should name the metric and population.
+
+14
+00:00:57.625 --> 00:01:02.416
+Compare total customer rows, known city values, and unique known cities.
+
+15
+00:01:02.416 --> 00:01:05.948
+Read the new requirement and predict how the query must change.
+
+16
+00:01:05.948 --> 00:01:13.332
+COUNT of a nullable column excludes missing values; distinct count additionally removes repeated city values.
+
+17
+00:01:13.375 --> 00:01:20.619
+COUNT of a nullable column excludes missing values; distinct count additionally removes repeated city values.
+
+18
+00:01:20.619 --> 00:01:26.498
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:26.498 --> 00:01:33.156
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:33.250 --> 00:01:38.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:38.745 --> 00:01:41.146
+Choose output expressions and their order.
+
+22
+00:01:41.146 --> 00:01:43.974
+Aliases clarify what each expression means.
+
+23
+00:01:43.974 --> 00:01:48.179
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:48.250 --> 00:01:51.782
+The practice engine returned 1 row across 3 columns.
+
+25
+00:01:51.782 --> 00:01:57.929
+In one returned row, rows is 10, and known cities is 9, and unique known cities is 5.
+
+26
+00:01:58.000 --> 00:02:01.532
+The practice engine returned 1 row across 3 columns.
+
+27
+00:02:01.532 --> 00:02:07.581
+In one returned row, rows is 11, and known cities is 10, and unique known cities is 5.
+
+28
+00:02:07.581 --> 00:02:11.561
+This is the same SQL against a second fictional dataset.
+
+29
+00:02:11.561 --> 00:02:18.903
+Changing the input data may change values and row counts without changing the intended definition of the metric.

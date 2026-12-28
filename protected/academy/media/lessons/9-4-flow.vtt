@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.684
+One fictional order has two item amounts and two successful payment amounts.
+
+2
+00:00:04.684 --> 00:00:07.000
+These sets are independent child rows.
+
+3
+00:00:07.000 --> 00:00:12.784
+Joining both child sets directly creates every item and payment combination for that order.
+
+4
+00:00:12.875 --> 00:00:17.580
+The raw join repeats each item amount twice and each payment amount twice.
+
+5
+00:00:17.580 --> 00:00:20.750
+Four rows appear where an order-level report needs one.
+
+6
+00:00:20.750 --> 00:00:25.232
+Summing this combination would incorrectly produce sixty for each metric.
+
+7
+00:00:25.250 --> 00:00:28.953
+Summarize items and payments independently to thirty each.
+
+8
+00:00:28.953 --> 00:00:31.653
+Join the two summaries on order identifier.
+
+9
+00:00:31.653 --> 00:00:39.463
+The resulting single record contains correct totals without multiplication, ready for further aggregation to customer grain.
+
+10
+00:00:39.500 --> 00:00:47.000
+A date field flows into a bounded range gate: before lower bound fails, within interval passes, at upper bound fails.
+
+11
+00:00:47.000 --> 00:00:53.817
+A separate flow splits independent child tables into their own aggregation stage before joining summaries.
+
+12
+00:00:53.817 --> 00:00:59.397
+This reduces the intermediate combination count without changing intended eligibility.
+
+13
+00:00:59.397 --> 00:01:05.416
+After the rewrite, compare results row by row and totals by independently computed checks.
+
+14
+00:01:05.500 --> 00:01:11.080
+Compute completed sales per customer while retaining customers without qualifying orders.
+
+15
+00:01:11.080 --> 00:01:14.612
+Read the new requirement and predict how the query must change.
+
+16
+00:01:14.612 --> 00:01:20.439
+Aggregate before joining to the customer dimension, so output remains one row per customer.
+
+17
+00:01:20.500 --> 00:01:26.187
+Aggregate before joining to the customer dimension, so output remains one row per customer.
+
+18
+00:01:26.187 --> 00:01:32.065
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:32.065 --> 00:01:38.724
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:38.750 --> 00:01:44.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:44.245 --> 00:01:49.803
+Match qualifying records while retaining each left row even when the right side has no match.
+
+22
+00:01:49.803 --> 00:01:53.442
+Match row combinations by the indicated relationship.
+
+23
+00:01:53.442 --> 00:01:56.035
+Test for unexpected row multiplication.
+
+24
+00:01:56.035 --> 00:02:02.682
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+25
+00:02:02.682 --> 00:02:05.105
+Create one summary row per grouping key.
+
+26
+00:02:05.105 --> 00:02:09.011
+Check that the metric uses the intended input population.
+
+27
+00:02:09.125 --> 00:02:12.529
+The practice engine returned 10 rows across 2 columns.
+
+28
+00:02:12.529 --> 00:02:18.429
+In one returned row, customer id is 1, and gross is 9990.
+
+29
+00:02:18.429 --> 00:02:22.046
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:22.046 --> 00:02:27.724
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:27.750 --> 00:02:31.431
+The practice engine returned 11 rows across 2 columns.
+
+32
+00:02:31.431 --> 00:02:37.203
+In one returned row, customer id is 1, and gross is 9830.
+
+33
+00:02:37.203 --> 00:02:40.821
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:40.821 --> 00:02:46.358
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:46.358 --> 00:02:50.338
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:50.338 --> 00:02:57.679
+Changing the input data may change values and row counts without changing the intended definition of the metric.

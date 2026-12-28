@@ -1,0 +1,15 @@
+{
+  "verified": 144,
+  "remaining": 0,
+  "seconds": 25999.65,
+  "minutes": 433.33,
+  "bytes": 249486749,
+  "captionCues": 5347,
+  "scenes": 1422,
+  "spokenWords": 63068,
+  "byKind": {
+    "example": 48,
+    "theory": 48,
+    "flow": 48
+  }
+}

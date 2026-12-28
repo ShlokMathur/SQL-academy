@@ -1,0 +1,51 @@
+Fanout before and after
+Unit 9 · 9-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Independent line records
+One fictional order has two item amounts and two successful payment amounts. These sets are independent child rows. Joining both child sets directly creates every item and payment combination for that order.
+
+[00:00:12.875] Four multiplied rows
+The raw join repeats each item amount twice and each payment amount twice. Four rows appear where an order-level report needs one. Summing this combination would incorrectly produce sixty for each metric.
+Preview rows: ['Item', 'Payment']
+10 | 15
+10 | 15
+20 | 15
+20 | 15
+
+[00:00:25.250] One row per order
+Summarize items and payments independently to thirty each. Join the two summaries on order identifier. The resulting single record contains correct totals without multiplication, ready for further aggregation to customer grain.
+Preview rows: ['Order', 'Item total', 'Paid total']
+1 | 30 | 30
+
+[00:00:39.500] Trace the transformation
+A date field flows into a bounded range gate: before lower bound fails, within interval passes, at upper bound fails. A separate flow splits independent child tables into their own aggregation stage before joining summaries. This reduces the intermediate combination count without changing intended eligibility. After the rewrite, compare results row by row and totals by independently computed checks.
+
+[00:01:05.500] Try a changed business requirement
+Compute completed sales per customer while retaining customers without qualifying orders. Read the new requirement and predict how the query must change. Aggregate before joining to the customer dimension, so output remains one row per customer.
+
+[00:01:20.500] Solve the new requirement
+Aggregate before joining to the customer dimension, so output remains one row per customer. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH order_totals AS(SELECT o.customer_id,SUM(i.quantity*i.unit_price) AS gross FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.status='completed' GROUP BY o.customer_id) SELECT c.customer_id,COALESCE(t.gross,0) AS gross FROM customers c LEFT JOIN order_totals t ON c.customer_id=t.customer_id ORDER BY c.customer_id;
+
+[00:01:38.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population.
+
+[00:02:09.125] Run the new query · visible fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, customer id is 1, and gross is 9990. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'gross']
+1 | 9990
+2 | 4850
+3 | 4200
+4 | 0
+5 | 1680
+
+[00:02:27.750] Check robustness · alternate fixture
+The practice engine returned 11 rows across 2 columns. In one returned row, customer id is 1, and gross is 9830. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'gross']
+1 | 9830
+2 | 5600
+3 | 1860
+4 | 1700
+5 | 2360

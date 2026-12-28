@@ -1,0 +1,58 @@
+Orders by status
+Unit 4 · 4-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Five orders arrive
+Arjun has received five illustrative orders today. Three are completed, one is pending, and one is cancelled. He needs a small report to see where attention is needed.
+Preview rows: ['Order', 'Status']
+1 | completed
+2 | pending
+3 | completed
+4 | cancelled
+5 | completed
+
+[00:00:09.875] Count each group
+Maya selects status and count star, groups on status, and sorts by count descending. Every order in the same status bucket contributes one to that bucket’s number.
+SQL:
+SELECT status, COUNT(*) AS n
+FROM orders
+GROUP BY status
+ORDER BY n DESC;
+
+[00:00:19.875] Three separate answers
+The completed bucket leads with three. Pending and cancelled each count one and may tie in display order. All group counts sum to five, matching the original order count.
+
+[00:00:30.000] Analyst walkthrough
+Group order status to count transactions by state. The count values should reconcile to total orders if no records were excluded. Group products by category to calculate catalog price metrics. Every category becomes an independent aggregate; categories with no source rows do not appear unless you start from a complete dimension and left join. Check the result grain by confirming unique grouping keys.
+
+[00:00:55.750] Worked query 1 · Count orders by status
+Each distinct status is a separate bucket. The result provides counts so you can compare order states. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC;
+
+[00:01:10.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.250] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 2 columns. In one returned row, status is completed, and order count is 15. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['status', 'order_count']
+completed | 15
+pending | 3
+cancelled | 2
+
+[00:01:54.375] Worked query 2 · Break down price by category
+Count and average are calculated within each category. Output grain is one row per category. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT category, COUNT(*) AS products, ROUND(AVG(price),2) AS avg_price FROM products GROUP BY category ORDER BY category;
+
+[00:02:08.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:35.750] Worked query 2 · actual practice output
+The practice engine returned 6 rows across 3 columns. In one returned row, category is Books, and products is 1, and avg price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'products', 'avg_price']
+Books | 1 | 550
+Clothing | 2 | 1075
+Electronics | 3 | 1533.33
+Grocery | 1 | 450
+Home | 2 | 625

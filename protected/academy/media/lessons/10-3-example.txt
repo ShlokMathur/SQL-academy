@@ -1,0 +1,55 @@
+First purchase funnel
+Unit 10 · 10-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A customer journey
+Maya examines a customer who signed up on January first, first used the app on January third, and completed orders on January second and January fifth.
+Preview rows: ['milestone', 'date']
+Signup | Jan 1
+First activity | Jan 3
+Order A | Jan 2
+Order B | Jan 5
+
+[00:00:10.750] Find ordered purchase
+Once the first eligible date is calculated in an activity summary, Maya joins completed orders for the same customer and filters using order date greater than or equal.
+SQL:
+SELECT a.customer_id, MIN(o.order_date)
+FROM active a JOIN orders o
+ ON a.customer_id=o.customer_id
+AND o.order_date>=a.first_active
+AND o.status='completed'
+GROUP BY a.customer_id
+
+[00:00:21.875] One valid conversion
+The January second order does not qualify for this particular funnel because it happened before recorded activity. The January fifth order does qualify, producing one purchased customer.
+Preview rows: ['customer', 'first valid purchase']
+Example customer | Jan 5
+
+[00:00:33.000] Analyst walkthrough
+Start by deriving each user's first qualifying active event on or after signup. Then identify completed purchases on or after first activity. The second stage is a subset of eligible signups, and the third is a subset of active users under the example's logic. Verify monotonicity across counts. A causal attribution claim requires stronger evidence; this funnel reports observed sequence, not proof that one activity caused purchase.
+
+[00:01:01.875] Worked query 1 · Stage 1 and 2 counts
+Every customer enters the funnel; the activity table returns one row for each eligible active user. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH activity AS (SELECT c.customer_id, MIN(e.event_date) AS first_active FROM customers c JOIN events e ON c.customer_id=e.customer_id AND e.event_date>=c.signup_date GROUP BY c.customer_id) SELECT COUNT(*) AS signed_up, COUNT(a.customer_id) AS active FROM customers c LEFT JOIN activity a ON a.customer_id=c.customer_id;
+
+[00:01:17.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:01:48.500] Worked query 1 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, signed up is 10, and active is 10.
+Preview rows: ['signed_up', 'active']
+10 | 10
+
+[00:01:55.750] Worked query 2 · Three-stage sequence
+The purchased set is derived from active, preserving the ordered subset relationship. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH active AS (SELECT c.customer_id, MIN(e.event_date) AS first_active FROM customers c JOIN events e ON c.customer_id=e.customer_id AND e.event_date>=c.signup_date GROUP BY c.customer_id), bought AS (SELECT a.customer_id, MIN(o.order_date) AS first_purchase FROM active a JOIN orders o ON a.customer_id=o.customer_id AND o.order_date>=a.first_active AND o.status='completed' GROUP BY a.customer_id) SELECT (SELECT COUNT(*) FROM customers) AS signups, (SELECT COUNT(*) FROM active) AS active, (SELECT COUNT(*) FROM bought) AS purchasers;
+
+[00:02:09.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:40.500] Worked query 2 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, signups is 10, and active is 10, and purchasers is 6.
+Preview rows: ['signups', 'active', 'purchasers']
+10 | 10 | 6

@@ -1,0 +1,36 @@
+Normalize relational data
+Unit 9 · 9-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Normalization and practical denormalization. Our learning objectives are: Explain the purpose of first, second and third normal forms. Spot update, insert and delete anomalies. Decide when denormalization has a justified tradeoff.
+
+[00:00:16.125] Why normalization exists
+Suppose a spreadsheet stores order_id, customer_name, customer_city, product, category and price all on each order line. A customer with six lines has their city repeated six times. A spelling change might update only five records and create inconsistent data. Normalization organizes data into relationships based on dependencies so that each fact has an appropriate home. It helps avoid update anomalies, insertion anomalies and accidental deletion of facts.
+
+[00:00:46.125] Avoid repeated facts
+Imagine customer city repeated on each order line. If the city changes, updating only some lines creates conflicting information. Normalization organizes facts according to their dependencies and reduces such anomalies.
+
+[00:01:00.625] First and second normal form
+First normal form (1NF) asks that values be atomic for the intended schema: instead of a field like product_ids="2,5,7", store individual order line rows. Second normal form (2NF) requires 1NF and that every non-prime attribute be fully functionally dependent on every candidate key, not just part of a composite key. In a table keyed by (order_id,product_id), product_name depends on product_id alone, so store it in products.
+
+[00:01:32.625] First and second normal form · continued
+A line’s quantity depends on both key parts in a model where each product appears only once per order.
+
+[00:01:39.250] First and second forms
+First normal form favors atomic values rather than comma-separated lists. Second normal form removes partial dependencies on composite candidate keys. Product names depend on product identifiers, not an entire order-item key.
+
+[00:01:54.750] Third normal form
+Third normal form (3NF) further removes problematic transitive dependencies. If products have a category_id and the category_id determines category_name, storing both in every product row duplicates a separate category fact. Place category information in its own table. More formally, for every nontrivial functional dependency X → A, X should be a superkey or A a prime attribute.
+
+[00:02:21.250] Third normal form · continued
+At the beginner level, focus on identifying a fact’s true determinant rather than memorizing a definition.
+
+[00:02:27.875] When redundant data is intentional
+Analytical star schemas, cached summaries and materialized representations sometimes intentionally repeat descriptive fields to speed reads. Denormalization trades simpler or faster reporting for greater storage and synchronization requirements. Preserve facts at their real business grain. For example, storing unit_price on an order line does not duplicate today’s product price incorrectly: it records the historical price actually paid. A normalized operational database can feed denormalized analytical tables via controlled data pipelines.
+
+[00:03:03.500] Third form and tradeoffs
+Third normal form addresses problematic transitive dependencies. Analytical systems sometimes intentionally denormalize information for faster reporting, accepting maintenance costs. Historical purchase price belongs on order lines, regardless of today’s catalog price.
+
+[00:03:21.500] Professional reasoning · avoid common mistakes
+Normalization organizes facts to reduce redundancy and anomalies. First normal form requires atomic values under the chosen model; second normal form removes partial dependencies on part of a candidate key; third normal form avoids inappropriate dependencies through non-key attributes. Exact formal definitions depend on candidate keys and functional dependencies. Denormalization can deliberately duplicate derived data to improve a measured workload, but demands consistency controls and a source of truth.

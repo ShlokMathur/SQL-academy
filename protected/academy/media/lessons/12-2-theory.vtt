@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.492
+In this lesson, Case study: business analysis and operational data.
+
+2
+00:00:04.492 --> 00:00:09.603
+Our learning objectives are: Break down an analytical request into small queries.
+
+3
+00:00:09.603 --> 00:00:12.132
+Calculate an employee hierarchy summary.
+
+4
+00:00:12.132 --> 00:00:15.655
+Analyze order status and successful payment adoption.
+
+5
+00:00:15.750 --> 00:00:23.890
+Assume a business stakeholder says: ‘Give me a report showing which departments have the largest teams, the managers responsible, and their
+
+6
+00:00:23.890 --> 00:00:32.222
+typical compensation.’ Ask whether contractors are in the employees table, whether all rows are current, and whether salary is annual.
+
+7
+00:00:32.222 --> 00:00:35.007
+Those details are not available in the sample.
+
+8
+00:00:35.007 --> 00:00:42.327
+State this limitation and treat salaries as numeric recorded values without claiming a period or currency.
+
+9
+00:00:42.375 --> 00:00:48.318
+A stakeholder asks which departments have the largest teams and highest typical compensation.
+
+10
+00:00:48.318 --> 00:00:55.232
+Maya clarifies whether employees are current and what period the stored numeric salaries actually represent.
+
+11
+00:00:55.250 --> 00:01:01.534
+The employee table has employee_id as its key and manager_id points to another employee.
+
+12
+00:01:01.534 --> 00:01:07.285
+A self join uses different aliases for the same table: employee e and manager m.
+
+13
+00:01:07.285 --> 00:01:10.241
+A LEFT JOIN keeps employees without a manager.
+
+14
+00:01:10.241 --> 00:01:16.141
+A manager can have many direct reports, but each direct report should map to one manager row.
+
+15
+00:01:16.141 --> 00:01:22.522
+This does not show indirect reports; those require recursion and explicit hierarchy constraints.
+
+16
+00:01:22.625 --> 00:01:27.117
+The employee table can refer back to itself through manager identifier.
+
+17
+00:01:27.117 --> 00:01:30.564
+A self join creates an employee and manager alias.
+
+18
+00:01:30.564 --> 00:01:33.958
+A left join also keeps employees without managers.
+
+19
+00:01:34.000 --> 00:01:39.004
+For an order workflow report, distinguish statuses in orders from payment statuses.
+
+20
+00:01:39.004 --> 00:01:45.992
+A pending order can have a recorded successful payment; do not assume all recorded payment attempts are successful.
+
+21
+00:01:45.992 --> 00:01:51.423
+Define ‘has successful payment’ as the existence of any payment status success for an order.
+
+22
+00:01:51.423 --> 00:01:56.481
+EXISTS is convenient because it tests membership without creating repeated rows.
+
+23
+00:01:56.500 --> 00:02:02.912
+Avoid reporting average salary alone as a definitive ranking if sample sizes are very different.
+
+24
+00:02:02.912 --> 00:02:07.233
+Include headcounts and manager IDs to support interpretation.
+
+25
+00:02:07.233 --> 00:02:15.160
+Likewise, report order counts and payment adoption counts side-by-side rather than presenting a percentage without denominators.
+
+26
+00:02:15.160 --> 00:02:23.717
+A good analyst provides precise metrics plus a plain-language interpretation, then asks what further information the decision requires.
+
+27
+00:02:23.750 --> 00:02:27.751
+Order status and payment status answer different business questions.
+
+28
+00:02:27.751 --> 00:02:37.247
+Use an existence test to identify whether any successful payment belongs to an order without multiplying that order when several attempts exist.
+
+29
+00:02:37.250 --> 00:02:46.969
+A business analyst translates an ambiguous request into metric definitions, scope, data sources, expected output and acceptance criteria.
+
+30
+00:02:46.969 --> 00:02:53.551
+Operational measures often mix person, transaction and event grain, so choose the denominator carefully.
+
+31
+00:02:53.551 --> 00:02:58.683
+Mean recorded salary is not total compensation or equal-pay analysis.
+
+32
+00:02:58.683 --> 00:03:05.586
+A payment success flag can describe whether an order has any successful attempt, not how many attempts succeeded.
+
+33
+00:03:05.586 --> 00:03:09.919
+Avoid drawing causal conclusions unsupported by available fields.

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.916
+Consider three records belonging to one illustrative customer.
+
+2
+00:00:03.916 --> 00:00:07.192
+Sort their order dates, breaking ties by identifier.
+
+3
+00:00:07.192 --> 00:00:12.400
+The resulting sequence defines what a previous or following order actually means.
+
+4
+00:00:12.500 --> 00:00:15.584
+LAG shifts earlier dates onto the current records.
+
+5
+00:00:15.584 --> 00:00:22.209
+The first has no earlier neighbor; the second receives January first, and the third receives January fourth.
+
+6
+00:00:22.209 --> 00:00:24.452
+Source records remain unchanged.
+
+7
+00:00:24.500 --> 00:00:26.795
+LEAD shifts dates in the other direction.
+
+8
+00:00:26.795 --> 00:00:34.413
+The first gets January fourth, the second gets January tenth, and the last record has no next order, so returns NULL.
+
+9
+00:00:34.500 --> 00:00:37.755
+Each customer history becomes an ordered row sequence.
+
+10
+00:00:37.755 --> 00:00:43.783
+A previous-value pointer connects the current row to the immediately preceding row in that partition.
+
+11
+00:00:43.783 --> 00:00:45.800
+At the beginning there is no pointer.
+
+12
+00:00:45.800 --> 00:00:48.799
+A next-value pointer works the opposite direction.
+
+13
+00:00:48.799 --> 00:00:53.205
+Feed the paired dates or amounts to an elapsed-time or growth calculation.
+
+14
+00:00:53.205 --> 00:01:00.184
+The diagram deliberately stops at the partition boundary so one person's order cannot be paired with another person's.
+
+15
+00:01:00.250 --> 00:01:03.334
+Find the next observed payment status for each order.
+
+16
+00:01:03.334 --> 00:01:06.866
+Read the new requirement and predict how the query must change.
+
+17
+00:01:06.866 --> 00:01:10.901
+A final payment attempt of each order has no following status.
+
+18
+00:01:11.000 --> 00:01:14.895
+A final payment attempt of each order has no following status.
+
+19
+00:01:14.895 --> 00:01:20.773
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:20.773 --> 00:01:27.432
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:27.500 --> 00:01:32.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:32.995 --> 00:01:37.060
+A separate logical window is maintained for each partition key.
+
+23
+00:01:37.060 --> 00:01:40.101
+The input rows remain individual output rows.
+
+24
+00:01:40.101 --> 00:01:45.916
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+25
+00:01:45.916 --> 00:01:48.317
+Choose output expressions and their order.
+
+26
+00:01:48.317 --> 00:01:51.145
+Aliases clarify what each expression means.
+
+27
+00:01:51.145 --> 00:01:55.351
+Name the relation or prior query stage supplying input rows.
+
+28
+00:01:55.375 --> 00:01:59.227
+The practice engine returned 21 rows across 4 columns.
+
+29
+00:01:59.227 --> 00:02:08.092
+In one returned row, order id is 101, and payment id is 1, and status is failed, and following status is success.
+
+30
+00:02:08.092 --> 00:02:11.710
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:11.710 --> 00:02:17.387
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:17.500 --> 00:02:21.309
+The practice engine returned 22 rows across 4 columns.
+
+33
+00:02:21.309 --> 00:02:30.175
+In one returned row, order id is 101, and payment id is 1, and status is failed, and following status is success.
+
+34
+00:02:30.175 --> 00:02:33.792
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:33.792 --> 00:02:39.329
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+36
+00:02:39.329 --> 00:02:43.309
+This is the same SQL against a second fictional dataset.
+
+37
+00:02:43.309 --> 00:02:50.651
+Changing the input data may change values and row counts without changing the intended definition of the metric.

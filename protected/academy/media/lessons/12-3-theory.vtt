@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.815
+In this lesson, SQLite vs PostgreSQL, MySQL and SQL Server.
+
+2
+00:00:05.815 --> 00:00:10.115
+Our learning objectives are: Recognize portable SQL patterns.
+
+3
+00:00:10.115 --> 00:00:12.985
+Translate common date and limit operations.
+
+4
+00:00:12.985 --> 00:00:16.679
+Handle integer division and NULL ordering explicitly.
+
+5
+00:00:16.750 --> 00:00:22.159
+SQL is a standardized language but each database engine implements a dialect.
+
+6
+00:00:22.159 --> 00:00:30.321
+SELECT, JOIN, CASE, GROUP BY, many CTEs and window functions are broadly available in modern relational engines.
+
+7
+00:00:30.321 --> 00:00:34.941
+Exact types, function names, optimizer behavior, and extensions vary.
+
+8
+00:00:34.941 --> 00:00:44.970
+This Academy editor runs SQLite, so run all workshop examples there and treat other-engine syntax as translations to be tested in those engines.
+
+9
+00:00:45.000 --> 00:00:55.615
+SQLite, PostgreSQL, MySQL and SQL Server share major relational ideas such as joins, groups, common table expressions and conditional
+
+10
+00:00:55.615 --> 00:00:56.779
+expressions.
+
+11
+00:00:56.779 --> 00:01:00.835
+However, dialect functions and data types are not identical.
+
+12
+00:01:00.875 --> 00:01:07.116
+SQLite commonly stores ISO dates and uses date(), strftime(), and julianday().
+
+13
+00:01:07.116 --> 00:01:14.595
+PostgreSQL often uses native DATE and TIMESTAMP types with date subtraction and date_trunc('month', column).
+
+14
+00:01:14.595 --> 00:01:20.772
+SQL Server commonly uses DATEDIFF(day,start,end) and expressions like DATEFROMPARTS.
+
+15
+00:01:20.772 --> 00:01:24.624
+MySQL supports DATEDIFF(end,start) and DATE_FORMAT.
+
+16
+00:01:24.624 --> 00:01:29.223
+Carefully check argument order; SQL Server and MySQL differ.
+
+17
+00:01:29.223 --> 00:01:32.938
+These are not interchangeable in the SQLite editor.
+
+18
+00:01:33.000 --> 00:01:37.876
+SQLite uses Julian day numbers for elapsed calendar days in this course.
+
+19
+00:01:37.876 --> 00:01:45.196
+SQL Server commonly uses DATEDIFF with a date part, while MySQL DATEDIFF uses a different argument order.
+
+20
+00:01:45.250 --> 00:01:55.118
+SQLite, PostgreSQL and MySQL support LIMIT; SQL Server commonly uses SELECT TOP (n) or OFFSET/FETCH with ORDER BY.
+
+21
+00:01:55.118 --> 00:01:58.927
+Without ORDER BY, top n rows are not reliably chosen.
+
+22
+00:01:58.927 --> 00:02:09.691
+Integer division can truncate in SQLite and some dialects; multiplying by 1.0 or casting a numerator can preserve decimals, though numerical type
+
+23
+00:02:09.691 --> 00:02:12.647
+behavior must be verified in the target system.
+
+24
+00:02:12.647 --> 00:02:15.466
+NULLIF protects the denominator from zero.
+
+25
+00:02:15.500 --> 00:02:18.264
+State the dialect you are using before solving.
+
+26
+00:02:18.264 --> 00:02:29.455
+Standard conditional aggregation uses SUM(CASE WHEN condition THEN 1 ELSE 0 END); this is more portable than relying on Boolean arithmetic.
+
+27
+00:02:29.455 --> 00:02:36.592
+Avoid aliasing a column in WHERE or assuming an ungrouped column in GROUP BY is allowed across databases.
+
+28
+00:02:36.592 --> 00:02:40.401
+Specify ordering, date types and results that should include NULL.
+
+29
+00:02:40.401 --> 00:02:44.415
+For production deployment, test with the actual engine and versions.
+
+30
+00:02:44.500 --> 00:02:48.779
+SQLite, PostgreSQL and MySQL commonly use LIMIT.
+
+31
+00:02:48.779 --> 00:02:52.289
+SQL Server uses TOP or offset and fetch.
+
+32
+00:02:52.289 --> 00:02:57.817
+In any dialect, order records deterministically before choosing a limited set of rows.
+
+33
+00:02:57.875 --> 00:03:06.079
+Core SQL concepts are shared across engines, but functions, identifier quoting, types and row-limiting syntax differ.
+
+34
+00:03:06.079 --> 00:03:10.379
+SQLite STRFTIME and JULIANDAY are not universal.
+
+35
+00:03:10.379 --> 00:03:21.570
+PostgreSQL commonly uses date_trunc and date arithmetic; MySQL date functions differ; SQL Server commonly uses datepart, datediff and TOP or
+
+36
+00:03:21.570 --> 00:03:22.734
+OFFSET FETCH.
+
+37
+00:03:22.734 --> 00:03:26.863
+Always confirm syntax and semantics for the target engine version.
+
+38
+00:03:26.863 --> 00:03:32.988
+Keep ANSI-style conditional aggregation where possible and state the lab runs SQLite.

@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.895
+In this lesson, Rank rows with ROW_NUMBER, RANK and DENSE_RANK.
+
+2
+00:00:03.895 --> 00:00:07.235
+Our learning objectives are: Rank records within groups.
+
+3
+00:00:07.235 --> 00:00:09.039
+Handle ties intentionally.
+
+4
+00:00:09.039 --> 00:00:11.772
+Find top-N rows using a CTE.
+
+5
+00:00:11.875 --> 00:00:15.706
+Ranking is like arranging race participants by finish time.
+
+6
+00:00:15.706 --> 00:00:19.942
+ROW_NUMBER assigns a unique sequential number, even if two runners tie.
+
+7
+00:00:19.942 --> 00:00:25.287
+RANK gives equal ranks to tied runners and then skips positions: 1, 2, 2, 4.
+
+8
+00:00:25.287 --> 00:00:31.230
+DENSE_RANK also gives equal ranks to ties, but never skips a position: 1, 2, 2, 3.
+
+9
+00:00:31.230 --> 00:00:39.702
+The function you choose determines whether your business report keeps exactly N rows or includes everyone who shares an eligible rank.
+
+10
+00:00:39.750 --> 00:00:42.770
+ROW_NUMBER assigns unique sequential positions.
+
+11
+00:00:42.770 --> 00:00:46.942
+RANK gives tied scores equal positions and skips ranks afterward.
+
+12
+00:00:46.942 --> 00:00:51.297
+DENSE_RANK also shares tied ranks but leaves no gaps in the sequence.
+
+13
+00:00:51.375 --> 00:00:55.419
+The ORDER BY inside OVER tells SQLite how to determine rank.
+
+14
+00:00:55.419 --> 00:00:58.055
+For highest salary first use salary DESC.
+
+15
+00:00:58.055 --> 00:01:03.486
+An ORDER BY at the end of the query tells SQLite how to display rows, which is separate.
+
+16
+00:01:03.486 --> 00:01:11.702
+For ROW_NUMBER, add a stable tie-breaker such as employee_id ASC if you need an exact first row when salaries tie.
+
+17
+00:01:11.750 --> 00:01:21.234
+For RANK or DENSE_RANK, including employee_id in the window ORDER BY would break salary ties; leave it only in the final output order if ties
+
+18
+00:01:21.234 --> 00:01:22.474
+must remain.
+
+19
+00:01:22.500 --> 00:01:26.203
+For highest values first, order descending inside the window.
+
+20
+00:01:26.203 --> 00:01:29.607
+Add a unique identifier for stable ROW_NUMBER ties.
+
+21
+00:01:29.607 --> 00:01:33.471
+Do not add that identifier when equal scores must share rank.
+
+22
+00:01:33.500 --> 00:01:38.504
+If a business asks for the top products in each category, a global rank is incorrect.
+
+23
+00:01:38.504 --> 00:01:43.593
+Use PARTITION BY category to restart ranking independently within every category.
+
+24
+00:01:43.593 --> 00:01:46.229
+This produces a rank next to every product.
+
+25
+00:01:46.229 --> 00:01:53.047
+Similarly you can rank employee salaries within each department or orders by date within every customer.
+
+26
+00:01:53.047 --> 00:01:58.703
+You should first decide what a row represents, then determine the group boundaries and ranking measure.
+
+27
+00:01:58.750 --> 00:02:03.498
+You cannot use a window rank directly in WHERE because SQLite computes WHERE earlier.
+
+28
+00:02:03.498 --> 00:02:09.803
+Put the rank into a CTE, such as WITH ranked AS (SELECT ..., ROW_NUMBER() OVER(...) AS rn FROM ...).
+
+29
+00:02:09.803 --> 00:02:13.079
+Then SELECT from ranked WHERE rn &lt;= 3.
+
+30
+00:02:13.079 --> 00:02:18.330
+This makes the SQL easier to read and allows you to control results precisely.
+
+31
+00:02:18.375 --> 00:02:27.411
+Verify whether the question means top three products, or top three price levels including ties; use ROW_NUMBER for the first and DENSE_RANK for
+
+32
+00:02:27.411 --> 00:02:28.544
+the second.
+
+33
+00:02:28.625 --> 00:02:32.626
+For top products within every category, partition by category.
+
+34
+00:02:32.626 --> 00:02:40.650
+Compute the rank in a common table expression, then filter the outer query because WHERE cannot directly access window results.
+
+35
+00:02:40.750 --> 00:02:48.485
+ROW_NUMBER assigns unique sequential numbers in window order; add a tie breaker to make a particular choice deterministic.
+
+36
+00:02:48.485 --> 00:02:54.982
+RANK assigns equal ranks to ties and leaves gaps, while DENSE_RANK assigns equal ranks without gaps.
+
+37
+00:02:54.982 --> 00:03:01.202
+A business request for exactly three rows differs from a request for the top three distinct prices.
+
+38
+00:03:01.202 --> 00:03:06.261
+The window ordering calculates ranks; the outer ORDER BY decides display order.

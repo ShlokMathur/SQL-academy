@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.935
+Start with the three illustrative product prices.
+
+2
+00:00:02.935 --> 00:00:11.727
+The filter is a predicate evaluated independently for every row, rather than a rule selecting which columns should appear in the final result.
+
+3
+00:00:11.750 --> 00:00:16.690
+Each arrow represents the predicate price greater than or equal to five hundred.
+
+4
+00:00:16.690 --> 00:00:20.243
+Three hundred fails, while five hundred and seven hundred pass.
+
+5
+00:00:20.243 --> 00:00:22.870
+WHERE keeps only rows whose condition is true.
+
+6
+00:00:22.875 --> 00:00:25.682
+The output contains the two surviving records.
+
+7
+00:00:25.682 --> 00:00:31.838
+If a price were NULL, an ordinary comparison would evaluate unknown and that row would be excluded.
+
+8
+00:00:31.838 --> 00:00:34.891
+Handle missing values deliberately when filtering.
+
+9
+00:00:35.000 --> 00:00:37.913
+Think of a filter as a gate on each input row.
+
+10
+00:00:37.913 --> 00:00:43.451
+The field value or expression enters; the condition returns true, false or unknown.
+
+11
+00:00:43.451 --> 00:00:44.849
+Only true passes.
+
+12
+00:00:44.849 --> 00:00:49.299
+Show a threshold gate with three rows: one below, one equal, one above.
+
+13
+00:00:49.299 --> 00:00:52.617
+The equality rule changes whether the middle row survives.
+
+14
+00:00:52.617 --> 00:01:01.836
+Projection is a distinct operation after the filtering stage, so the field controlling eligibility can be absent from final displayed columns.
+
+15
+00:01:01.875 --> 00:01:04.788
+Find products at or above 550.
+
+16
+00:01:04.788 --> 00:01:08.320
+Read the new requirement and predict how the query must change.
+
+17
+00:01:08.320 --> 00:01:11.810
+An exact price of 550 must be retained.
+
+18
+00:01:11.810 --> 00:01:14.244
+A greater-than comparison would exclude it.
+
+19
+00:01:14.250 --> 00:01:17.739
+An exact price of 550 must be retained.
+
+20
+00:01:17.739 --> 00:01:20.034
+A greater-than comparison would exclude it.
+
+21
+00:01:20.034 --> 00:01:25.913
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+22
+00:01:25.913 --> 00:01:32.571
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+23
+00:01:32.625 --> 00:01:38.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+24
+00:01:38.120 --> 00:01:44.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+25
+00:01:44.766 --> 00:01:50.581
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:01:50.581 --> 00:01:52.982
+Choose output expressions and their order.
+
+27
+00:01:52.982 --> 00:01:55.810
+Aliases clarify what each expression means.
+
+28
+00:01:55.810 --> 00:02:00.016
+Name the relation or prior query stage supplying input rows.
+
+29
+00:02:00.125 --> 00:02:03.806
+The practice engine returned 7 rows across 3 columns.
+
+30
+00:02:03.806 --> 00:02:10.645
+In one returned row, product id is 2, and name is SQL Handbook, and price is 550.
+
+31
+00:02:10.645 --> 00:02:14.262
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:14.262 --> 00:02:19.940
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:20.000 --> 00:02:23.681
+The practice engine returned 7 rows across 3 columns.
+
+34
+00:02:23.681 --> 00:02:30.520
+In one returned row, product id is 2, and name is SQL Handbook, and price is 550.
+
+35
+00:02:30.520 --> 00:02:34.137
+This panel shows a preview, not necessarily the full result.
+
+36
+00:02:34.137 --> 00:02:39.675
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+37
+00:02:39.675 --> 00:02:43.655
+This is the same SQL against a second fictional dataset.
+
+38
+00:02:43.655 --> 00:02:50.996
+Changing the input data may change values and row counts without changing the intended definition of the metric.

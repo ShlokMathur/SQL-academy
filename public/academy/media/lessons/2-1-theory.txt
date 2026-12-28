@@ -1,0 +1,49 @@
+WHERE and comparisons
+Unit 2 · 2-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, WHERE: compare and filter rows. Our learning objectives are: Choose rows using WHERE. Use comparison operators. Distinguish row filters from selected columns.
+
+[00:00:11.250] Rows versus columns
+Imagine looking at every order in an online shop. SELECT order_id, status decides which columns to show, but it does not choose relevant orders. WHERE selects rows that satisfy your condition. To see only completed orders, add WHERE status = 'completed'. The result contains only matching rows and the source remains unchanged.
+
+[00:00:32.000] Rows versus columns · continued
+You can filter using a column that is not selected, such as asking only for product names of products costing more than 500.
+
+[00:00:40.375] Rows or columns
+SELECT chooses the columns to display while WHERE decides which rows qualify. A product query can filter using price even when that price is not shown to the reader.
+
+[00:00:50.625] Comparison operators
+Use = for equality, <> or != for inequality, > and < for greater or less than, and >= or <= for inclusive comparisons. Read the boundary carefully: price > 500 excludes a product costing exactly 500; price >= 500 includes it. In SQL a text value is written in single quotes, such as 'completed', whereas numeric values are generally unquoted. Do not confuse assignment in programming with comparison in SQL.
+
+[00:01:21.375] Comparison operators · continued
+A WHERE expression is evaluated for each row.
+
+[00:01:24.250] Comparison boundaries
+A price greater than five hundred excludes a product priced exactly five hundred. Greater than or equal includes that boundary. Read business phrases such as above and at least carefully.
+
+[00:01:35.625] Expressions can filter records
+WHERE is not limited to literal comparisons. For an order item, quantity * unit_price describes the line value, and you can request items WHERE quantity * unit_price > 1000. This condition calculates a value for each individual item before deciding whether to keep it. Such expressions are powerful, but the question must specify the grain: the line total is not necessarily the full order total.
+
+[00:02:01.500] Expressions can filter records · continued
+Later we will group order items to obtain order totals.
+
+[00:02:05.125] Boundary checks and debugging
+Always test your filter with examples just below, on and just above a threshold. If your query returns no rows, inspect a few records without the filter and make sure the condition matches actual values. Text comparisons can depend on case, collation and database settings; use the exact stored values first. Remember that WHERE retains only rows whose predicate evaluates true.
+
+[00:02:28.500] Boundary checks and debugging · continued
+NULL comparisons are not ordinary true or false comparisons, so a value that is unknown may disappear from a filtered result.
+
+[00:02:36.875] Calculated predicate
+WHERE may calculate a value for each row. Quantity multiplied by unit price gives a line value, so filtering the expression finds large item rows rather than entire orders.
+SQL:
+SELECT order_id, product_id FROM
+order_items WHERE quantity * unit_price >
+1000;
+
+[00:02:48.375] Professional reasoning · avoid common mistakes
+WHERE retains rows whose condition evaluates true. A predicate can compare a field, literal or computed expression. It is not a command to hide a column. Pay careful attention to inclusive and exclusive boundaries: at least five hundred means greater than or equal to five hundred. A status string is a categorical label and must be compared using a quoted literal.
+
+[00:03:10.500] Professional reasoning · avoid common mistakes · continued
+Check both sides of a threshold using an example that sits exactly on it.

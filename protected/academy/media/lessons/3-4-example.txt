@@ -1,0 +1,57 @@
+Calculate order follow-up dates
+Unit 3 · 3-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Arjun's follow-up
+Arjun wants each original order date alongside a year-month reporting label and a follow-up date exactly seven days later. Maya bases the calculation on recorded order dates rather than today's date.
+
+[00:00:13.125] Calendar expressions
+Maya uses STRFTIME with year and month placeholders to create the reporting month. DATE with a plus seven days modifier adds the required calendar interval using SQLite's supported date functions.
+SQL:
+SELECT order_date,
+STRFTIME('%Y-%m',order_date) AS
+order_month, DATE(order_date,'+7 days') AS
+followup_date FROM orders;
+
+[00:00:26.875] Cross month boundary
+The fictional sample demonstrates that January fifth plus seven days is January twelfth, while January twenty eighth plus seven days is February fourth. Both original orders still belong to January.
+Preview rows: ['order_date', 'order_month', 'followup_date']
+2026-01-05 | 2026-01 | 2026-01-12
+2026-01-28 | 2026-01 | 2026-02-04
+
+[00:00:40.125] Analyst walkthrough
+For a future calendar date, base the calculation on the source order date rather than silently using the current date. Check a date near the end of a month and the following month. Fix a reference date when measuring elapsed time so results can be reproduced later. Confirm the subtraction direction: a reference date before signup yields negative elapsed days. For a ratio, preserve NULL when no eligible records exist.
+
+[00:01:05.125] Worked query 1 · Date labels and future dates
+The month label is useful for later grouping; followup_date is seven calendar days later. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, order_date, STRFTIME('%Y-%m', order_date) AS order_month, DATE(order_date, '+7 days') AS followup_date FROM orders;
+
+[00:01:19.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:34.125] Worked query 1 · actual practice output
+The practice engine returned 20 rows across 4 columns. In one returned row, order id is 101, and order date is 2026-01-03, and order month is 2026-01, and followup date is 2026-01-10. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_date', 'order_month', 'followup_date']
+101 | 2026-01-03 | 2026-01 | 2026-01-10
+102 | 2026-01-03 | 2026-01 | 2026-01-10
+103 | 2026-01-05 | 2026-01 | 2026-01-12
+104 | 2026-01-09 | 2026-01 | 2026-01-16
+105 | 2026-01-15 | 2026-01 | 2026-01-22
+
+[00:02:03.375] Worked query 2 · Show days since signup at a fixed reference date
+A fixed reference date makes this example reproducible. Missing dates produce NULL. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, signup_date, ROUND(JULIANDAY('2026-12-31') - JULIANDAY(signup_date)) AS days_since_signup FROM customers;
+
+[00:02:17.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:32.000] Worked query 2 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and signup date is 2026-01-01, and days since signup is 364. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'signup_date', 'days_since_signup']
+1 | 2026-01-01 | 364
+2 | 2026-01-02 | 363
+3 | 2026-01-05 | 360
+4 | 2026-01-07 | 358
+5 | 2026-01-12 | 353

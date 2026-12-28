@@ -1,0 +1,36 @@
+Build nested stages
+Unit 10 · 10-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Stage one population
+Start with the original eligible customer set. For this illustration, ten customers signed up. We keep those ten distinct identifiers as the base for our overall conversion.
+
+[00:00:10.750] Stage two and three
+Six people recorded activity after signup. Starting only from those six, four placed a completed order after activity. Each later stage is a subset of the preceding one.
+
+[00:00:21.500] Interpret the rates
+Overall purchase conversion is four divided by ten, or forty percent. The activity-to-purchase stage conversion is four divided by six, or about sixty-six point seven percent.
+
+[00:00:33.125] Trace the transformation
+The signup population enters the first gate. The activity gate checks for qualifying events on or after signup, retaining one row per qualifying user. The purchase gate checks for a valid subsequent completed order. The surviving IDs are subsets at each stage. Compute conversion only after defining the denominator. A missing timestamp ordering detail should be documented rather than invented.
+
+[00:00:57.750] Try a changed business requirement
+Compute stage-to-stage conversion among active users. Read the new requirement and predict how the query must change. The denominator is active users rather than all signups.
+
+[00:01:08.500] Solve the new requirement
+The denominator is active users rather than all signups. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH a AS(SELECT c.customer_id,MIN(e.event_date) AS first_active FROM customers c JOIN events e ON c.customer_id=e.customer_id AND e.event_date>=c.signup_date GROUP BY c.customer_id), b AS(SELECT a.customer_id FROM a JOIN orders o ON o.customer_id=a.customer_id AND o.order_date>=a.first_active AND o.status='completed' GROUP BY a.customer_id) SELECT (SELECT COUNT(*) FROM a) AS active,(SELECT COUNT(*) FROM b) AS buyers,ROUND(100.0*(SELECT COUNT(*) FROM b)/NULLIF((SELECT COUNT(*) FROM a),0),2) AS active_to_buyer_pct;
+
+[00:01:24.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:55.875] Run the new query · visible fixture
+The practice engine returned 1 row across 3 columns. In one returned row, active is 10, and buyers is 6, and active to buyer pct is 60.
+Preview rows: ['active', 'buyers', 'active_to_buyer_pct']
+10 | 6 | 60
+
+[00:02:06.000] Check robustness · alternate fixture
+The practice engine returned 1 row across 3 columns. In one returned row, active is 11, and buyers is 8, and active to buyer pct is 72.73. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['active', 'buyers', 'active_to_buyer_pct']
+11 | 8 | 72.73

@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.321
+Imagine six illustrative orders across customers one, two and three.
+
+2
+00:00:04.321 --> 00:00:13.711
+Searching for customer two without an appropriate lookup structure may require examining all six records to find matching customer identifiers.
+
+3
+00:00:13.750 --> 00:00:18.178
+A customer-first index organizes key entries into customer groups.
+
+4
+00:00:18.178 --> 00:00:22.499
+The lookup can locate customer two and traverse its associated keys.
+
+5
+00:00:22.499 --> 00:00:27.430
+An order-date second key supports chronological ordering inside that group.
+
+6
+00:00:27.500 --> 00:00:32.205
+The query returns orders two and four, identical to a successful full scan.
+
+7
+00:00:32.205 --> 00:00:36.548
+Indexes alter possible access strategies, not what the query means.
+
+8
+00:00:36.548 --> 00:00:39.367
+A small table may still be scanned by choice.
+
+9
+00:00:39.375 --> 00:00:41.456
+A lookup request enters the planner.
+
+10
+00:00:41.456 --> 00:00:47.932
+It may choose to scan rows or search an index; the choice depends on schema, predicates and statistics.
+
+11
+00:00:47.932 --> 00:00:56.968
+A composite index ordered by customer then date organizes the entries by that sequence, which may assist a customer equality filter and
+
+12
+00:00:56.968 --> 00:00:58.644
+subsequent date ordering.
+
+13
+00:00:58.644 --> 00:01:01.238
+The execution plan shows the chosen path.
+
+14
+00:01:01.238 --> 00:01:05.571
+Validate actual result equality and measure latency separately.
+
+15
+00:01:05.625 --> 00:01:09.712
+Inspect access for a date-range query with a date-first index.
+
+16
+00:01:09.712 --> 00:01:13.244
+Read the new requirement and predict how the query must change.
+
+17
+00:01:13.244 --> 00:01:18.537
+The plan shows the selected strategy for this fixture, not proof of production speed.
+
+18
+00:01:18.625 --> 00:01:23.778
+The plan shows the selected strategy for this fixture, not proof of production speed.
+
+19
+00:01:23.778 --> 00:01:29.657
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:29.657 --> 00:01:36.316
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:36.375 --> 00:01:41.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:41.870 --> 00:01:47.322
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+23
+00:01:47.322 --> 00:01:50.171
+Add a lookup structure on the temporary relation.
+
+24
+00:01:50.171 --> 00:01:54.578
+Check the execution plan, not performance claims from a miniature dataset.
+
+25
+00:01:54.578 --> 00:02:01.224
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+26
+00:02:01.224 --> 00:02:03.626
+Choose output expressions and their order.
+
+27
+00:02:03.626 --> 00:02:06.594
+Aliases clarify what each expression means.
+
+28
+00:02:06.625 --> 00:02:10.157
+The practice engine returned 1 row across 4 columns.
+
+29
+00:02:10.157 --> 00:02:22.170
+In one returned row, id is 3, and parent is 0, and notused is 166, and detail is SEARCH sample_orders USING INDEX sample_date_status (order_dat….
+
+30
+00:02:22.250 --> 00:02:25.782
+The practice engine returned 1 row across 4 columns.
+
+31
+00:02:25.782 --> 00:02:37.655
+In one returned row, id is 3, and parent is 0, and notused is 166, and detail is SEARCH sample_orders USING INDEX sample_date_status (order_dat….
+
+32
+00:02:37.655 --> 00:02:41.635
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:41.635 --> 00:02:48.977
+Changing the input data may change values and row counts without changing the intended definition of the metric.

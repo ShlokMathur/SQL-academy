@@ -1,0 +1,36 @@
+Unique and conditional metrics
+Unit 4 · 4-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, DISTINCT and conditional aggregates. Our learning objectives are: Distinguish DISTINCT and COUNT(DISTINCT). Build a conditional count. Compute ratios without dividing by zero.
+
+[00:00:12.125] Duplicates and distinct entities
+Each order can contain multiple items and each customer can place several orders. DISTINCT removes duplicate tuples from the selected result, not duplicate rows throughout the database. SELECT DISTINCT customer_id, status returns unique pairs, so a customer may still appear in several output rows. COUNT(DISTINCT customer_id) counts unique non-null customers and gives one number per group.
+
+[00:00:37.750] Rows versus people
+A customer can appear on many orders. If Maya wants orders, she counts rows. If she wants unique customers, she counts distinct customer IDs. These metrics answer different questions.
+
+[00:00:49.125] Conditional count in a single scan
+To compare completed and cancelled orders, the expression SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) assigns each row a numeric flag and adds those flags together. This lets several metrics appear side by side in one query. COUNT(CASE WHEN condition THEN 1 END) also counts matches because the CASE produces NULL when false.
+
+[00:01:12.750] Conditional count in a single scan · continued
+COUNT(CASE WHEN condition THEN 1 ELSE 0 END) is wrong for this goal because zero is not NULL.
+
+[00:01:19.500] Flags for conditions
+Case can mark a completed order with one and everything else with zero. Sum of those flags counts matches. Count of those same flags counts all rows, because zero is not null.
+SQL:
+SUM(CASE WHEN status='completed'
+ THEN 1 ELSE 0 END)
+
+[00:01:30.125] Ratios and their denominator
+A percentage always needs a numerator and a denominator. Completed order rate is completed order rows divided by all order rows, multiplied by 100. If you group by customer_id, both numerator and denominator must be calculated within each group. Use ROUND(100.0 * numerator / NULLIF(denominator,0),2) so integer math does not truncate and a zero denominator yields NULL. Define whether cancelled orders are included before you publish the number.
+
+[00:02:02.750] Check counts against each other
+A useful diagnostic is to compare COUNT(*), COUNT(customer_id) and COUNT(DISTINCT customer_id). If the first two differ, at least one row is missing a customer identifier; if the second exceeds the third, one or more customers appear repeatedly. Conditional counts across mutually exclusive exhaustive statuses should add back to the total. When handling unknowns, decide whether to report them as a separate bucket.
+
+[00:02:30.500] Percentages need precision
+A completion percentage divides completed order count by total order count, then multiplies by one hundred. Use a floating point value and null if to safely handle zero denominators.
+
+[00:02:42.500] Professional reasoning · avoid common mistakes
+Duplicate records and repeated entities are different concepts. COUNT DISTINCT of a customer identifier counts people once for the selected population. Conditional aggregation combines filtering behavior inside an aggregate expression, allowing several measures from one grouping. A CASE expression can produce one for true and zero for false, or NULL for missing/excluded entries, depending on metric. Distinct counts across overlapping groups cannot usually be summed to a global distinct count.

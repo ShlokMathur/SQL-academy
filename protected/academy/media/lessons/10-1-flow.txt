@@ -1,0 +1,38 @@
+Reconcile order revenue safely
+Unit 10 · 10-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Two child tables
+Zara receives one order with two product lines worth one hundred and two hundred rupees. There are also two payment records, one failed and one successful.
+
+[00:00:09.500] Reduce each source
+First group item values by order identifier. Independently filter payments to successful attempts and group their amounts by the same identifier. Both sides now contain one row.
+
+[00:00:20.625] Join the summaries
+Join these two summaries to orders. Gross sales and cash are now separate measures on a single row, so neither child table multiplies the records from the other.
+Preview rows: ['order', 'gross', 'cash']
+101 | 300 | 300
+
+[00:00:30.875] Trace the transformation
+Start with a business question and route it to the appropriate source. Completed order count comes from eligible order records. Unique buyers goes through a customer ID distinct gate. Gross line value originates from order items and groups by order ID. Successful collections originate from payment attempts. The branches represent different facts and must be reconciled deliberately rather than merged casually.
+
+[00:00:56.250] Try a changed business requirement
+Compare successful payment attempts, qualifying distinct orders and collected amount. Read the new requirement and predict how the query must change. Three metrics have distinct definitions even though they share eligible payments.
+
+[00:01:09.875] Solve the new requirement
+Three metrics have distinct definitions even though they share eligible payments. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT COUNT(*) AS attempts,COUNT(DISTINCT order_id) AS paid_order_count,ROUND(SUM(amount),2) AS collected FROM payments WHERE status='success';
+
+[00:01:27.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:49.000] Run the new query · visible fixture
+The practice engine returned 1 row across 3 columns. In one returned row, attempts is 15, and paid order count is 15, and collected is 29200.
+Preview rows: ['attempts', 'paid_order_count', 'collected']
+15 | 15 | 29200
+
+[00:02:00.375] Check robustness · alternate fixture
+The practice engine returned 1 row across 3 columns. In one returned row, attempts is 16, and paid order count is 16, and collected is 30990. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['attempts', 'paid_order_count', 'collected']
+16 | 16 | 30990

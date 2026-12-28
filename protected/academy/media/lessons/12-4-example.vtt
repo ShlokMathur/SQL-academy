@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.129
+Maya is asked for registered customers who never placed any order.
+
+2
+00:00:04.129 --> 00:00:11.535
+The customer table has IDs one, two and three, while the order table contains entries for customers one and three.
+
+3
+00:00:11.625 --> 00:00:17.141
+Maya selects from customers and adds a correlated not exists condition against orders.
+
+4
+00:00:17.141 --> 00:00:23.757
+The condition searches orders for the current customer identifier, without relying on a potentially null list.
+
+5
+00:00:23.875 --> 00:00:30.714
+Customer two is the only result, because neither of the other customers satisfies the no-order requirement.
+
+6
+00:00:30.714 --> 00:00:35.410
+Maya explains that the question was about any order, not only completed ones.
+
+7
+00:00:35.500 --> 00:00:44.429
+Construct completed-order revenue per customer, preserving customers without purchases and ranking deterministically by revenue and ID.
+
+8
+00:00:44.429 --> 00:00:49.967
+Check whether a zero-revenue customer should be included; the prompt determines eligibility.
+
+9
+00:00:49.967 --> 00:00:53.477
+Then use NOT EXISTS to find customers who never ordered.
+
+10
+00:00:53.477 --> 00:00:58.396
+Customers with only canceled orders are different from those with no order records.
+
+11
+00:00:58.396 --> 00:01:03.817
+Explain that distinction and ask what the interviewer intends before changing the condition.
+
+12
+00:01:03.875 --> 00:01:10.970
+Aggregating completed-order lines first prevents repeated customers; a secondary ID sort handles ties.
+
+13
+00:01:10.970 --> 00:01:12.646
+Read the query on the board.
+
+14
+00:01:12.646 --> 00:01:19.432
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:19.500 --> 00:01:24.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:24.995 --> 00:01:30.553
+Match qualifying records while retaining each left row even when the right side has no match.
+
+17
+00:01:30.553 --> 00:01:34.192
+Match row combinations by the indicated relationship.
+
+18
+00:01:34.192 --> 00:01:36.785
+Test for unexpected row multiplication.
+
+19
+00:01:36.785 --> 00:01:43.432
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:43.432 --> 00:01:45.855
+Create one summary row per grouping key.
+
+21
+00:01:45.855 --> 00:01:49.761
+Check that the metric uses the intended input population.
+
+22
+00:01:49.875 --> 00:01:53.364
+The practice engine returned 10 rows across 3 columns.
+
+23
+00:01:53.364 --> 00:02:00.672
+In one returned row, customer id is 1, and revenue is 9990, and position is 1.
+
+24
+00:02:00.672 --> 00:02:04.290
+This panel shows a preview, not necessarily the full result.
+
+25
+00:02:04.290 --> 00:02:09.967
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:02:10.000 --> 00:02:16.007
+NOT EXISTS is a clean anti-join and is robust to NULL customer_id in the child table.
+
+27
+00:02:16.007 --> 00:02:17.683
+Read the query on the board.
+
+28
+00:02:17.683 --> 00:02:24.469
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:24.500 --> 00:02:29.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:29.995 --> 00:02:36.641
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+31
+00:02:36.641 --> 00:02:39.875
+Check that no nested row meets the matching predicate.
+
+32
+00:02:39.875 --> 00:02:42.276
+Choose output expressions and their order.
+
+33
+00:02:42.276 --> 00:02:45.104
+Aliases clarify what each expression means.
+
+34
+00:02:45.104 --> 00:02:49.309
+Name the relation or prior query stage supplying input rows.
+
+35
+00:02:49.375 --> 00:02:52.907
+The practice engine returned 1 row across 2 columns.
+
+36
+00:02:52.907 --> 00:02:57.006
+In one returned row, customer id is 10, and name is Dev.

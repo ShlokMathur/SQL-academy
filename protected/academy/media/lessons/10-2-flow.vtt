@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.529
+Zara starts from customers, not events.
+
+2
+00:00:02.529 --> 00:00:11.855
+Each eligible customer belongs to exactly one signup cohort, which can be derived from the signup date using SQLite month formatting.
+
+3
+00:00:11.875 --> 00:00:17.242
+Next join events through the customer key and filter the relative day interval within the join.
+
+4
+00:00:17.242 --> 00:00:23.090
+Duplicate events are allowed because the metric counts distinct matched customer identifiers.
+
+5
+00:00:23.125 --> 00:00:28.854
+Group by signup month and divide distinct returners by all distinct cohort customers.
+
+6
+00:00:28.854 --> 00:00:36.537
+Multiplication by one hundred point zero prevents integer truncation; null if protects a zero denominator.
+
+7
+00:00:36.625 --> 00:00:39.026
+Customers enter signup-month baskets.
+
+8
+00:00:39.026 --> 00:00:43.924
+For each customer, attach only events that satisfy the relative day interval.
+
+9
+00:00:43.924 --> 00:00:47.562
+Reduce repeated events to one retained-user indication.
+
+10
+00:00:47.562 --> 00:00:54.508
+In the numerator count distinct qualifying users; in the denominator count all eligible cohort users.
+
+11
+00:00:54.508 --> 00:00:58.914
+The rate cannot exceed one hundred percent if the populations are aligned.
+
+12
+00:00:58.914 --> 00:01:01.797
+Inspect counts before computing percentages.
+
+13
+00:01:01.875 --> 00:01:05.663
+Measure engagement on days zero through six after signup.
+
+14
+00:01:05.663 --> 00:01:09.195
+Read the new requirement and predict how the query must change.
+
+15
+00:01:09.195 --> 00:01:14.104
+This is an alternative seven-day cohort definition, including signup day.
+
+16
+00:01:14.125 --> 00:01:18.894
+This is an alternative seven-day cohort definition, including signup day.
+
+17
+00:01:18.894 --> 00:01:24.773
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+18
+00:01:24.773 --> 00:01:31.432
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+19
+00:01:31.500 --> 00:01:36.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+20
+00:01:36.995 --> 00:01:42.553
+Match qualifying records while retaining each left row even when the right side has no match.
+
+21
+00:01:42.553 --> 00:01:44.976
+Create one summary row per grouping key.
+
+22
+00:01:44.976 --> 00:01:48.743
+Check that the metric uses the intended input population.
+
+23
+00:01:48.743 --> 00:01:54.557
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:01:54.557 --> 00:01:56.959
+Choose output expressions and their order.
+
+25
+00:01:56.959 --> 00:01:59.927
+Aliases clarify what each expression means.
+
+26
+00:02:00.000 --> 00:02:03.553
+The practice engine returned 3 rows across 3 columns.
+
+27
+00:02:03.553 --> 00:02:11.587
+In one returned row, month is 2026-01, and cohort is 6, and active 0 to 6 is 6.
+
+28
+00:02:11.587 --> 00:02:15.204
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:15.204 --> 00:02:20.881
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:21.000 --> 00:02:24.553
+The practice engine returned 3 rows across 3 columns.
+
+31
+00:02:24.553 --> 00:02:32.587
+In one returned row, month is 2026-01, and cohort is 6, and active 0 to 6 is 6.
+
+32
+00:02:32.587 --> 00:02:36.204
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:36.204 --> 00:02:41.741
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:41.741 --> 00:02:45.721
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:45.721 --> 00:02:53.063
+Changing the input data may change values and row counts without changing the intended definition of the metric.

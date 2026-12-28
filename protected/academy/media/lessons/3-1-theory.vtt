@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.617
+In this lesson, Arithmetic, computed columns and rounding.
+
+2
+00:00:03.617 --> 00:00:07.085
+Our learning objectives are: Build numeric expressions.
+
+3
+00:00:07.085 --> 00:00:09.529
+Use parentheses for calculation order.
+
+4
+00:00:09.529 --> 00:00:12.135
+Understand integer division and rounding.
+
+5
+00:00:12.250 --> 00:00:15.633
+The database may store quantity and unit_price separately.
+
+6
+00:00:15.633 --> 00:00:22.109
+To answer how much a particular order line is worth, multiply the two: quantity * unit_price.
+
+7
+00:00:22.109 --> 00:00:26.131
+SQL evaluates this expression for every selected row.
+
+8
+00:00:26.131 --> 00:00:28.938
+Give it a useful alias such as line_total.
+
+9
+00:00:28.938 --> 00:00:33.826
+This is a computed result, not a new permanent column in the original table.
+
+10
+00:00:33.875 --> 00:00:43.252
+If price changes, a computed result can be recalculated; historical sales values should use the unit price actually stored for the line, rather
+
+11
+00:00:43.252 --> 00:00:46.071
+than replacing it with today’s catalog price.
+
+12
+00:00:46.125 --> 00:00:49.508
+A computed expression creates output from stored fields.
+
+13
+00:00:49.508 --> 00:00:58.150
+Multiplying quantity by unit price gives a line amount, and an alias provides a clearer description for someone reading the business report.
+
+14
+00:00:58.250 --> 00:01:05.494
+SQL supports addition +, subtraction -, multiplication *, division / and remainder %.
+
+15
+00:01:05.494 --> 00:01:10.327
+Multiplication and division are evaluated before addition and subtraction.
+
+16
+00:01:10.327 --> 00:01:21.177
+For example, quantity * unit_price - 100 subtracts 100 after computing line value, whereas quantity * (unit_price - 100) gives a discount per
+
+17
+00:01:21.177 --> 00:01:22.085
+unit.
+
+18
+00:01:22.085 --> 00:01:25.702
+Both are legal queries, but they answer different questions.
+
+19
+00:01:25.702 --> 00:01:29.182
+Use parentheses to make the intended formula clear.
+
+20
+00:01:29.250 --> 00:01:35.653
+Also check the units of each number: currency multiplied by quantity yields currency, not a count.
+
+21
+00:01:35.750 --> 00:01:39.709
+SQLite truncates division when both operands are integers.
+
+22
+00:01:39.709 --> 00:01:41.961
+One divided by two returns zero.
+
+23
+00:01:41.961 --> 00:01:47.659
+Use a real number such as one point zero to get the expected fractional result instead.
+
+24
+00:01:47.750 --> 00:01:57.298
+In SQLite, dividing two integer values ordinarily produces integer division, so 1 / 2 is 0 rather than 0.5.
+
+25
+00:01:57.298 --> 00:02:04.670
+Force a real calculation using a decimal literal such as 1.0 / 2 or CAST(value AS REAL).
+
+26
+00:02:04.670 --> 00:02:09.247
+A percentage is usually 100.0 * part / whole.
+
+27
+00:02:09.247 --> 00:02:19.063
+Protect denominators when division by zero is possible, for example using NULLIF(whole, 0) to return NULL instead of a meaningless number.
+
+28
+00:02:19.125 --> 00:02:24.470
+SQLite returns NULL on division by zero, while other engines may report an error.
+
+29
+00:02:24.470 --> 00:02:28.377
+Avoid misinterpreting an undefined rate as 0 percent.
+
+30
+00:02:28.500 --> 00:02:34.272
+ROUND(number, digits) rounds a numeric result to a chosen number of decimal places.
+
+31
+00:02:34.272 --> 00:02:43.905
+For currency, two decimals may be useful, but financial systems often store exact decimal amounts or integer minor units for precise accounting.
+
+32
+00:02:43.905 --> 00:02:50.317
+For general analytics, compute from the original unrounded data and round only the displayed result.
+
+33
+00:02:50.317 --> 00:02:54.288
+Rounding each line before summing can differ from rounding the sum.
+
+34
+00:02:54.375 --> 00:03:02.698
+Your SQL lab uses REAL values for simplicity; real financial databases have more careful numeric design.
+
+35
+00:03:02.750 --> 00:03:07.775
+Calculate from original values and round at the end for reporting where appropriate.
+
+36
+00:03:07.775 --> 00:03:15.842
+Rounding individual amounts before adding may produce a different total than rounding the sum, particularly in financial reports.
+
+37
+00:03:15.875 --> 00:03:21.327
+Arithmetic expressions create new values in the output without updating source records.
+
+38
+00:03:21.327 --> 00:03:27.739
+Multiplication and division precede addition and subtraction unless parentheses override the order.
+
+39
+00:03:27.739 --> 00:03:34.620
+Integer division can truncate fractions, so use a real operand where the metric requires fractional precision.
+
+40
+00:03:34.620 --> 00:03:40.712
+A percentage is a ratio multiplied by one hundred; define both numerator and denominator.
+
+41
+00:03:40.712 --> 00:03:48.310
+Rounding is a display choice and should usually happen after calculation and aggregation, not on every intermediate record.

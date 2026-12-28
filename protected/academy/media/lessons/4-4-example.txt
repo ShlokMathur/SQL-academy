@@ -1,0 +1,54 @@
+Three metrics from four orders
+Unit 4 · 4-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Four order records
+Arjun’s illustration contains four orders from three buyers. Buyer one ordered twice. Three orders completed, while one remains pending. Arjun wants a compact snapshot covering reach and completion.
+Preview rows: ['Buyer', 'Status']
+1 | completed
+1 | pending
+2 | completed
+3 | completed
+
+[00:00:12.375] Measure and count
+Maya counts distinct buyer IDs and sums a completion flag in the same query. She divides the matching flags by all rows, multiplying by a floating point one hundred.
+SQL:
+SELECT COUNT(DISTINCT customer_id),
+ SUM(status='completed'),
+ ROUND(100.0*SUM(status='completed')
+ /NULLIF(COUNT(*),0),2)
+FROM orders;
+
+[00:00:23.250] Snapshot output
+The result contains three unique buyers, three completed orders, and seventy five percent completion. Buyer one’s duplicate order increases the total order count but not the unique customer count.
+Preview rows: ['Buyers', 'Completed', 'Percent']
+3 | 3 | 75
+
+[00:00:35.750] Analyst walkthrough
+Reconcile status metrics in one scan and compare each subtotal against an independently filtered query. Count distinct orders with successful payment, because multiple payment attempts do not imply multiple orders. If a payment status is missing, check how the chosen CASE treats it. Make sure the denominator and numerator refer to a consistent eligible population. An apparently tidy report can be numerically wrong even when every query runs.
+
+[00:01:03.625] Worked query 1 · Reconcile status metrics
+The total includes every status, so the two conditional counts may not sum to it if pending orders exist. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT COUNT(*) AS orders, SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed, SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) AS cancelled FROM orders;
+
+[00:01:18.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Evaluate the branches in written order, taking the first matching result. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.750] Worked query 1 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, orders is 20, and completed is 15, and cancelled is 2.
+Preview rows: ['orders', 'completed', 'cancelled']
+20 | 15 | 2
+
+[00:01:46.750] Worked query 2 · Distinct paying orders
+If the database permits multiple successful payments against an order, the distinct order count is smaller than its payment count. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT COUNT(*) AS successful_payments, COUNT(DISTINCT order_id) AS successful_orders FROM payments WHERE status='success';
+
+[00:02:02.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:24.375] Worked query 2 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, successful payments is 15, and successful orders is 15.
+Preview rows: ['successful_payments', 'successful_orders']
+15 | 15

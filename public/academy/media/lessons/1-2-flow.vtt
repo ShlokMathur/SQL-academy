@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.449
+Begin with the declared price column, which has REAL affinity in this dataset.
+
+2
+00:00:04.449 --> 00:00:12.153
+The declaration describes storage preference, but it does not prove that every recorded cell contains a known numeric value.
+
+3
+00:00:12.250 --> 00:00:17.595
+The illustrated cells differ: one contains forty nine point five, while another is NULL.
+
+4
+00:00:17.595 --> 00:00:22.398
+The first is a known price; the second is unknown rather than a free product.
+
+5
+00:00:22.500 --> 00:00:25.456
+The diagram applies typeof to each stored value.
+
+6
+00:00:25.456 --> 00:00:34.215
+Compare the declared type with the runtime storage class and investigate unexpected results before reporting a price or making an arithmetic
+
+7
+00:00:34.215 --> 00:00:35.519
+calculation.
+
+8
+00:00:35.625 --> 00:00:41.760
+Imagine three cells flowing through a type check: a valid decimal, a missing value and a text label.
+
+9
+00:00:41.760 --> 00:00:48.470
+The schema gate tells you what the column is meant to hold, while the runtime gate identifies the class of each cell.
+
+10
+00:00:48.470 --> 00:00:50.786
+Route suspicious strings to a review queue.
+
+11
+00:00:50.786 --> 00:00:54.596
+Do not fix unknowns by silently converting them to zero.
+
+12
+00:00:54.596 --> 00:01:02.193
+A safe pipeline preserves the raw value, classifies it, then applies an explicit business-approved transformation.
+
+13
+00:01:02.250 --> 00:01:05.611
+Identify actual storage classes for city values.
+
+14
+00:01:05.611 --> 00:01:09.143
+Read the new requirement and predict how the query must change.
+
+15
+00:01:09.143 --> 00:01:11.161
+NULL is a separate storage class.
+
+16
+00:01:11.161 --> 00:01:15.067
+Displaying an unknown city does not repair its source value.
+
+17
+00:01:15.125 --> 00:01:17.142
+NULL is a separate storage class.
+
+18
+00:01:17.142 --> 00:01:20.909
+Displaying an unknown city does not repair its source value.
+
+19
+00:01:20.909 --> 00:01:26.788
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:26.788 --> 00:01:33.446
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:33.500 --> 00:01:38.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:38.995 --> 00:01:41.396
+Choose output expressions and their order.
+
+23
+00:01:41.396 --> 00:01:44.224
+Aliases clarify what each expression means.
+
+24
+00:01:44.224 --> 00:01:48.429
+Name the relation or prior query stage supplying input rows.
+
+25
+00:01:48.500 --> 00:01:51.904
+The practice engine returned 10 rows across 2 columns.
+
+26
+00:01:51.904 --> 00:01:55.692
+In one returned row, city is Delhi, and stored type is text.
+
+27
+00:01:55.692 --> 00:01:59.309
+This panel shows a preview, not necessarily the full result.
+
+28
+00:01:59.309 --> 00:02:04.987
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:02:05.000 --> 00:02:08.681
+The practice engine returned 11 rows across 2 columns.
+
+30
+00:02:08.681 --> 00:02:12.491
+In one returned row, city is Pune, and stored type is text.
+
+31
+00:02:12.491 --> 00:02:16.108
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:16.108 --> 00:02:21.645
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:21.645 --> 00:02:25.625
+This is the same SQL against a second fictional dataset.
+
+34
+00:02:25.625 --> 00:02:32.967
+Changing the input data may change values and row counts without changing the intended definition of the metric.

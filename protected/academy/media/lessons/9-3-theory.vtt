@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.276
+In this lesson, Indexes and EXPLAIN QUERY PLAN.
+
+2
+00:00:03.276 --> 00:00:07.597
+Our learning objectives are: Understand the purpose and cost of indexes.
+
+3
+00:00:07.597 --> 00:00:09.593
+Use composite index ordering.
+
+4
+00:00:09.593 --> 00:00:12.327
+Read common EXPLAIN QUERY PLAN signals.
+
+5
+00:00:12.375 --> 00:00:15.608
+Imagine finding a chapter by title in a textbook.
+
+6
+00:00:15.608 --> 00:00:20.612
+You could examine every page, or consult an index that points toward the correct page.
+
+7
+00:00:20.612 --> 00:00:25.702
+SQLite usually uses B-tree indexes to look up key values efficiently.
+
+8
+00:00:25.702 --> 00:00:35.058
+Filtering by an indexed column or joining via an indexed foreign key can reduce the work required when only a small portion of a large table
+
+9
+00:00:35.058 --> 00:00:36.298
+is relevant.
+
+10
+00:00:36.375 --> 00:00:41.562
+An index does not change query semantics or guarantee the database will choose it.
+
+11
+00:00:41.625 --> 00:00:44.688
+An index resembles the index at the back of a book.
+
+12
+00:00:44.688 --> 00:00:49.009
+Instead of examining every page, find a search key and access matches.
+
+13
+00:00:49.009 --> 00:00:53.321
+SQLite commonly uses B-tree indexes to organize keys.
+
+14
+00:00:53.375 --> 00:01:00.960
+A composite index on (customer_id,order_date) is sorted firstly by customer_id and secondly by order_date.
+
+15
+00:01:00.960 --> 00:01:05.495
+It can help a query for a specific customer with a date range or ordering.
+
+16
+00:01:05.495 --> 00:01:14.339
+It is generally more suitable for filters beginning with customer_id than those using order_date alone, although the optimizer has exceptions
+
+17
+00:01:14.339 --> 00:01:15.716
+such as skip-scan.
+
+18
+00:01:15.716 --> 00:01:20.059
+Indexes occupy storage, add write overhead and require maintenance.
+
+19
+00:01:20.059 --> 00:01:24.627
+Avoid indexing every column; use measurements and workload requirements.
+
+20
+00:01:24.750 --> 00:01:30.906
+An index on customer identifier and order date arranges keys first by customer, then date.
+
+21
+00:01:30.906 --> 00:01:33.222
+It suits searches beginning with customer.
+
+22
+00:01:33.222 --> 00:01:37.385
+Indexes consume storage and add maintenance overhead to writes.
+
+23
+00:01:37.500 --> 00:01:41.523
+SQLite supports EXPLAIN QUERY PLAN followed by a query.
+
+24
+00:01:41.523 --> 00:01:51.284
+The result often contains SCAN (iterating through a table or index), SEARCH (using a subset lookup), or USE TEMP B-TREE (e.g. to sort or group).
+
+25
+00:01:51.284 --> 00:01:56.907
+SCAN is not always bad, especially for small datasets or queries needing most rows.
+
+26
+00:01:56.907 --> 00:02:00.067
+SEARCH often indicates a selective index lookup.
+
+27
+00:02:00.125 --> 00:02:08.981
+Output detail text can change across SQLite versions and is intended for human diagnosis, not a stable programmatic API.
+
+28
+00:02:09.000 --> 00:02:13.513
+Do not conclude a query is faster from a tiny example or plan alone.
+
+29
+00:02:13.513 --> 00:02:19.349
+Test representative row counts, selectivity, repeated execution and write implications.
+
+30
+00:02:19.349 --> 00:02:25.676
+In a temporary table, create an index to explore planner behavior without touching original tables.
+
+31
+00:02:25.676 --> 00:02:29.379
+Compare plan and correct results before and after indexing.
+
+32
+00:02:29.379 --> 00:02:39.161
+Other engines support different physical index structures and commands; SQL Server, PostgreSQL and distributed cloud warehouses have different
+
+33
+00:02:39.161 --> 00:02:40.999
+optimization approaches.
+
+34
+00:02:41.000 --> 00:02:44.767
+EXPLAIN QUERY PLAN displays the chosen access strategy.
+
+35
+00:02:44.767 --> 00:02:49.877
+SEARCH often indicates an index lookup, while SCAN may traverse a table or index.
+
+36
+00:02:49.877 --> 00:02:51.873
+Neither alone proves performance.
+
+37
+00:02:51.873 --> 00:02:54.372
+Use representative workloads to measure.
+
+38
+00:02:54.375 --> 00:03:02.003
+An index is an auxiliary data structure that can make some reads faster by narrowing a search or satisfying sort order.
+
+39
+00:03:02.003 --> 00:03:05.322
+It can consume storage and make writes more expensive.
+
+40
+00:03:05.322 --> 00:03:11.947
+Composite indexes depend on column order and predicate patterns; their usefulness is workload dependent.
+
+41
+00:03:11.947 --> 00:03:18.167
+EXPLAIN QUERY PLAN reports SQLite's chosen strategy, not a universal performance promise.
+
+42
+00:03:18.167 --> 00:03:23.503
+Measure realistic workloads rather than relying solely on toy dataset timings.

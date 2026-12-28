@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.684
+Imagine four daily observations with amounts ten, twenty, thirty and forty.
+
+2
+00:00:04.684 --> 00:00:11.001
+The desired average includes the current record and at most two earlier observations, if those exist.
+
+3
+00:00:11.125 --> 00:00:13.441
+At row one, the frame contains ten.
+
+4
+00:00:13.441 --> 00:00:15.992
+At row two, it contains ten and twenty.
+
+5
+00:00:15.992 --> 00:00:20.730
+At row three, all three observed values become visible to the calculation.
+
+6
+00:00:20.750 --> 00:00:23.429
+At row four, ten falls outside the frame.
+
+7
+00:00:23.429 --> 00:00:25.979
+Only twenty, thirty and forty contribute.
+
+8
+00:00:25.979 --> 00:00:31.550
+The four moving averages become ten, fifteen, twenty and thirty in the output sequence.
+
+9
+00:00:31.625 --> 00:00:33.216
+Order the daily summaries.
+
+10
+00:00:33.216 --> 00:00:40.268
+On the first row, the unbounded-preceding frame contains only that day; on the second, it contains both days.
+
+11
+00:00:40.268 --> 00:00:46.424
+For a rolling-three frame, slide a three-row bracket forward and drop the oldest row when a fourth enters.
+
+12
+00:00:46.424 --> 00:00:48.078
+No records are collapsed.
+
+13
+00:00:48.078 --> 00:00:51.802
+A partition boundary resets the bracket and running totals.
+
+14
+00:00:51.802 --> 00:00:56.178
+Use one row per date to make daily interpretation unambiguous.
+
+15
+00:00:56.250 --> 00:01:00.017
+Compute sums over the current and previous recorded payment dates.
+
+16
+00:01:00.017 --> 00:01:03.549
+Read the new requirement and predict how the query must change.
+
+17
+00:01:03.549 --> 00:01:08.949
+The frame contains at most two rows and does not guarantee consecutive calendar dates.
+
+18
+00:01:09.000 --> 00:01:14.260
+The frame contains at most two rows and does not guarantee consecutive calendar dates.
+
+19
+00:01:14.260 --> 00:01:20.139
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:20.139 --> 00:01:26.797
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:26.875 --> 00:01:32.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:32.370 --> 00:01:39.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+23
+00:01:39.016 --> 00:01:41.439
+Create one summary row per grouping key.
+
+24
+00:01:41.439 --> 00:01:45.206
+Check that the metric uses the intended input population.
+
+25
+00:01:45.206 --> 00:01:49.548
+Specify which ordered records enter the calculation for the current row.
+
+26
+00:01:49.548 --> 00:01:55.503
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+27
+00:01:55.625 --> 00:01:59.520
+The practice engine returned 14 rows across 3 columns.
+
+28
+00:01:59.520 --> 00:02:11.649
+In one returned row, paid date is 2026-01-03, and revenue is 3380, and two record total is 3380.
+
+29
+00:02:11.649 --> 00:02:15.266
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:15.266 --> 00:02:20.944
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:21.000 --> 00:02:24.831
+The practice engine returned 15 rows across 3 columns.
+
+32
+00:02:24.831 --> 00:02:37.173
+In one returned row, paid date is 2026-01-03, and revenue is 4360, and two record total is 4360.
+
+33
+00:02:37.173 --> 00:02:40.791
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:40.791 --> 00:02:46.328
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:46.328 --> 00:02:50.308
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:50.308 --> 00:02:57.649
+Changing the input data may change values and row counts without changing the intended definition of the metric.

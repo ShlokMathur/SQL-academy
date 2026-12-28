@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.231
+Follow the diagram from left to right.
+
+2
+00:00:02.231 --> 00:00:10.660
+A request for order identifiers leads to the orders table because each row represents an order rather than a person or a product.
+
+3
+00:00:10.750 --> 00:00:14.111
+The next transformation projects the requested fields.
+
+4
+00:00:14.111 --> 00:00:24.247
+Selecting order ID and customer ID keeps those two columns while preserving rows, even when several orders share the same customer identifier.
+
+5
+00:00:24.250 --> 00:00:28.614
+These example rows show that customer one hundred one placed two orders.
+
+6
+00:00:28.614 --> 00:00:33.703
+The arrows describe a logical output transformation, not changes to storage.
+
+7
+00:00:33.703 --> 00:00:36.778
+Result order is not guaranteed without sorting.
+
+8
+00:00:36.875 --> 00:00:41.388
+The request enters a decision gate: customer question or order question?
+
+9
+00:00:41.388 --> 00:00:44.579
+A customer question routes to one row per person.
+
+10
+00:00:44.579 --> 00:00:47.663
+An order question routes to one row per purchase.
+
+11
+00:00:47.663 --> 00:00:52.262
+A projection removes columns, not records; a filter removes records.
+
+12
+00:00:52.262 --> 00:00:58.792
+Trace two orders from one customer into the result: there are two rows because the projection has not grouped them.
+
+13
+00:00:58.875 --> 00:01:05.628
+A visual flow is a logical explanation, not necessarily the physical actions the engine performs.
+
+14
+00:01:05.628 --> 00:01:08.938
+The final report should name its grain and population.
+
+15
+00:01:09.000 --> 00:01:11.636
+Which cities are assigned to customer IDs?
+
+16
+00:01:11.636 --> 00:01:15.168
+Read the new requirement and predict how the query must change.
+
+17
+00:01:15.168 --> 00:01:19.105
+Change selected fields but keep the same customer population.
+
+18
+00:01:19.105 --> 00:01:22.884
+A missing city remains NULL and every customer row stays.
+
+19
+00:01:23.000 --> 00:01:26.937
+Change selected fields but keep the same customer population.
+
+20
+00:01:26.937 --> 00:01:30.576
+A missing city remains NULL and every customer row stays.
+
+21
+00:01:30.576 --> 00:01:36.455
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+22
+00:01:36.455 --> 00:01:43.113
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+23
+00:01:43.125 --> 00:01:48.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+24
+00:01:48.620 --> 00:01:51.021
+Choose output expressions and their order.
+
+25
+00:01:51.021 --> 00:01:53.849
+Aliases clarify what each expression means.
+
+26
+00:01:53.849 --> 00:01:58.054
+Name the relation or prior query stage supplying input rows.
+
+27
+00:01:58.125 --> 00:02:01.529
+The practice engine returned 10 rows across 2 columns.
+
+28
+00:02:01.529 --> 00:02:05.509
+In one returned row, customer id is 1, and city is Delhi.
+
+29
+00:02:05.509 --> 00:02:09.126
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:09.126 --> 00:02:14.804
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:14.875 --> 00:02:18.556
+The practice engine returned 11 rows across 2 columns.
+
+32
+00:02:18.556 --> 00:02:22.494
+In one returned row, customer id is 1, and city is Pune.
+
+33
+00:02:22.494 --> 00:02:26.111
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:26.111 --> 00:02:31.648
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:31.648 --> 00:02:35.628
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:35.628 --> 00:02:42.970
+Changing the input data may change values and row counts without changing the intended definition of the metric.

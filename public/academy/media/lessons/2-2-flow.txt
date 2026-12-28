@@ -1,0 +1,44 @@
+Boolean filtering gates
+Unit 2 · 2-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Status gate
+The first gate tests whether an order is pending or cancelled. Either of these stored values passes the membership condition. A completed order does not qualify even if its date would pass.
+
+[00:00:11.125] Date gate
+The second gate compares a date to January first. Dates on or after that day pass, while earlier dates fail. For this report both gates must succeed because AND connects them.
+
+[00:00:21.750] Combined output
+The last diagram retains a record only if both conditions evaluate true. Parentheses around explicit OR comparisons can achieve the same logic as IN; IN simply makes this list more compact.
+
+[00:00:34.875] Trace the transformation
+The first branching gate accepts either of two statuses. The branches reconnect before the date gate, meaning both accepted statuses must meet the time rule. If the date applies to only one branch, the accepted population becomes different. Draw an input at each combination of status and date; the only pass paths are those where a permitted status and the required date condition both hold.
+
+[00:00:59.500] Try a changed business requirement
+Find completed or pending orders from February onward. Read the new requirement and predict how the query must change. The explicit parentheses apply the same date gate to both statuses.
+
+[00:01:11.000] Solve the new requirement
+The explicit parentheses apply the same date gate to both statuses. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT order_id,order_date,status FROM orders WHERE (status='completed' OR status='pending') AND order_date>='2026-02-01' ORDER BY order_date,order_id;
+
+[00:01:28.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:55.500] Run the new query · visible fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, order id is 110, and order date is 2026-02-02, and status is completed. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_date', 'status']
+110 | 2026-02-02 | completed
+111 | 2026-02-04 | completed
+112 | 2026-02-06 | pending
+113 | 2026-02-08 | completed
+114 | 2026-02-11 | completed
+
+[00:02:18.250] Check robustness · alternate fixture
+The practice engine returned 11 rows across 3 columns. In one returned row, order id is 110, and order date is 2026-02-02, and status is completed. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'order_date', 'status']
+110 | 2026-02-02 | completed
+111 | 2026-02-04 | completed
+112 | 2026-02-06 | pending
+113 | 2026-02-08 | completed
+114 | 2026-02-11 | completed

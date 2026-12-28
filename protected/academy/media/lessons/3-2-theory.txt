@@ -1,0 +1,40 @@
+CASE and first matching branch
+Unit 3 · 3-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, CASE: create business categories. Our learning objectives are: Write searched CASE expressions. Understand first-match behavior. Create clear and exhaustive classifications.
+
+[00:00:11.500] Turn conditions into meaningful labels
+A raw number often does not tell the whole story. An analyst may classify products as budget, standard or premium depending on price. SQL CASE is a conditional expression that returns a value based on a series of conditions. Write CASE WHEN price < 500 THEN 'Budget' WHEN price < 2000 THEN 'Standard' ELSE 'Premium' END. Each row is evaluated independently.
+
+[00:00:35.500] Turn conditions into meaningful labels · continued
+The result can appear in a SELECT list, ORDER BY or other contexts that accept expressions. CASE is not a command that changes table data.
+
+[00:00:44.250] Conditional labels
+CASE returns one value based on conditions. An analyst can turn raw numbers into Budget, Standard and Premium labels without changing the original data. Each row is evaluated separately.
+
+[00:00:56.500] First true branch wins
+A searched CASE checks WHEN conditions in sequence and returns the result of the first true branch. Put more specific conditions before broader ones when they overlap. For example, price < 2000 followed by price < 500 would wrongly classify all products under 500 as Standard in the example above. Plan categories with boundary values in mind: under 500, 500 through less than 2000, and at least 2000.
+
+[00:01:24.250] First true branch wins · continued
+If your categories overlap or have unexplained gaps, your report may misclassify records.
+
+[00:01:30.125] First true branch
+Searched CASE evaluates conditions in written order and stops at the first true branch. Place narrower conditions before broader overlapping conditions, or lower prices might accidentally receive a higher category label.
+
+[00:01:43.875] ELSE and unknown values
+ELSE provides an outcome when no WHEN condition is true. Without ELSE, a CASE with no match returns NULL. If an input may be NULL, explicitly handle it before numeric comparisons so that an unknown price does not become Premium simply because every comparison was unknown. Good reporting distinguishes Unknown from valid categories. This also helps readers identify data quality problems instead of mistakenly treating missingness as a business decision.
+
+[00:02:12.250] Simple CASE and searched CASE
+Simple CASE compares one expression to individual values, such as CASE status WHEN 'completed' THEN 'Finished' WHEN 'pending' THEN 'Open' ELSE 'Other' END. Searched CASE permits full conditions and is useful for ranges, combined predicates, and IS NULL checks. Both return an expression value for a row. Choose readable labels and make sure business definitions are documented. Later you will use conditional expressions inside SUM and COUNT to build metrics by category.
+
+[00:02:41.375] Missing values first
+A NULL price does not satisfy ordinary numeric comparisons. Check IS NULL explicitly before numerical rules and choose an appropriate ELSE branch so your category does not misrepresent unknown prices.
+SQL:
+CASE WHEN price IS NULL THEN 'Unknown' WHEN
+price < 500 THEN 'Budget' ELSE 'Premium'
+END
+
+[00:02:54.500] Professional reasoning · avoid common mistakes
+CASE is a conditional expression that returns a value. Simple CASE compares one expression with values; searched CASE evaluates Boolean predicates. Evaluation uses the first matching branch, so write overlapping conditions from narrow to broad and include an explicit ELSE when missingness matters. A category label is a business rule: document every threshold and what happens at the boundary. Do not rely on ELSE to mix unknown and genuine high values.

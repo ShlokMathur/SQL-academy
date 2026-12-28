@@ -1,0 +1,45 @@
+name: Deploy SQL Academy to GCP VM
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: academy-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # Only a manually approved production workflow on main may deploy.
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION }}
+      ZONE: ${{ vars.GCP_ZONE }}
+      INSTANCE: ${{ vars.GCP_INSTANCE }}
+      REGISTRY: ${{ vars.GCP_ARTIFACT_REPOSITORY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run verify && npm test
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Push immutable image and deploy by digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          for var in PROJECT REGION ZONE INSTANCE REGISTRY; do test -n "${!var}"; done
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REGISTRY/sql-academy"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE:$GITHUB_SHA" .
+          docker push "$IMAGE:$GITHUB_SHA"
+          DIGEST=$(gcloud artifacts docker images describe "$IMAGE:$GITHUB_SHA" --format='value(image_summary.digest)')
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gcloud compute ssh "$INSTANCE" --project="$PROJECT" --zone="$ZONE" --tunnel-through-iap --quiet --command="sudo /opt/sql-academy/deploy.sh '$IMAGE@$DIGEST'"

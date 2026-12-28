@@ -1,0 +1,39 @@
+Optimize without changing meaning
+Unit 9 · 9-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Query optimization without changing results. Our learning objectives are: Recognize search-friendly predicates. Avoid accidental multiplicative joins. Measure and validate performance changes.
+
+[00:00:13.250] Correctness before speed
+A fast incorrect query is worthless for a dashboard. Begin by defining the result grain, intended date range, NULL handling and business eligibility. Compare a simpler known-correct query with any proposed optimization on the same snapshot. To validate equality, compare row counts, sums and keys, not just whether the first few rows look similar. Use EXPLAIN QUERY PLAN and timings to investigate why an equivalent query performs better or worse.
+
+[00:00:41.500] Define correctness first
+Maya defines the report’s grain, metric, date range and eligibility before optimizing. An equivalent query must preserve relevant values, not merely return similar-looking rows or execute faster on a small trial.
+
+[00:00:55.875] Keep predicates index-friendly
+If order_date is YYYY-MM-DD text, a query for February can use order_date >= "2026-02-01" AND order_date < "2026-03-01" (use single quotes for string literals). Applying a function to every row, e.g. STRFTIME("%Y-%m",order_date), may prevent an ordinary index on order_date from being used effectively. An expression index can sometimes support such functions. Half-open date ranges are often easier to write correctly for both dates and timestamps. Match filter types to column types.
+
+[00:01:35.750] Search-friendly dates
+A half-open date range includes the starting boundary but excludes the next period. Direct comparisons can use a suitable ordinary index; wrapping every date in a function may hinder that access path.
+SQL:
+WHERE order_date >= '2026-01-01'
+ AND order_date < '2026-02-01'
+
+[00:01:48.500] Reduce row multiplication
+Joining many order items and many payments to every order can produce a product of child rows. If one order has three lines and two payments, the raw join can produce six rows. Before combining facts, aggregate each independently to order grain. This is not just a performance improvement; it prevents inflated revenues and counts. Join only necessary tables, select necessary columns, and filter relevant dates and statuses.
+
+[00:02:15.250] Reduce row multiplication · continued
+SQL optimizers can sometimes reorder operations; clear query structure is chiefly for correctness and maintainability.
+
+[00:02:23.875] Make results repeatable
+Avoid SELECT * in stable reporting interfaces because later schema changes can introduce unexpected columns. Specify ORDER BY when ordering matters and include tie-breakers. Explain assumptions in names and comments, for example successful_payment_total rather than ambiguous total. In real data environments, use representative benchmark queries, data access policies and query cost controls. BigQuery and Snowflake often prioritize partitioning or clustering strategies rather than traditional rowstore indexes.
+
+[00:02:58.500] Make results repeatable · continued
+Do not transfer an optimization blindly across platforms.
+
+[00:03:02.625] Preaggregate child facts
+Two independent child tables may multiply rows when joined directly through a parent. Aggregate both to parent grain before joining summaries. This preserves correctness and may reduce work; always measure the improvement.
+
+[00:03:16.375] Professional reasoning · avoid common mistakes
+Optimization means preserving the intended answer while reducing resource consumption. Sargable predicates can let an index constrain a range, such as a half-open timestamp interval, whereas applying a function to each indexed value may prevent some index use without appropriate expression indexing. Pre-aggregating independent child facts can avoid fanout. Check result equivalence and ordering assumptions before declaring an optimized query correct.

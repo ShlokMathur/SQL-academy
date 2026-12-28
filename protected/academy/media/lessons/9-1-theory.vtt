@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.236
+In this lesson, Schema design: entities, relationships and grain.
+
+2
+00:00:04.236 --> 00:00:07.832
+Our learning objectives are: Identify entities and keys.
+
+3
+00:00:07.832 --> 00:00:11.151
+Recognize one-to-many and many-to-many relationships.
+
+4
+00:00:11.151 --> 00:00:14.567
+Validate the grain of a report before joining tables.
+
+5
+00:00:14.625 --> 00:00:18.392
+A relational schema represents things and their relationships.
+
+6
+00:00:18.392 --> 00:00:25.593
+In a shop, a customer can place many orders, an order can include many products, and a product can appear in many orders.
+
+7
+00:00:25.593 --> 00:00:31.600
+A customer row represents exactly one customer; an order row represents exactly one order.
+
+8
+00:00:31.600 --> 00:00:33.489
+This definition is the grain.
+
+9
+00:00:33.489 --> 00:00:38.697
+When planning either a database or a report, write down the grain as a sentence first.
+
+10
+00:00:38.750 --> 00:00:43.894
+It determines which columns belong in the table and which combinations must be unique.
+
+11
+00:00:44.000 --> 00:00:48.065
+Zara starts schema design by defining what a row represents.
+
+12
+00:00:48.065 --> 00:00:56.345
+Customers contains one row per customer; orders contains one per order; order items contains one per transaction line.
+
+13
+00:00:56.375 --> 00:00:59.672
+A customer name and signup date belong in customers.
+
+14
+00:00:59.672 --> 00:01:02.543
+Order dates and order status belong in orders.
+
+15
+00:01:02.543 --> 00:01:07.355
+The orders.customer_id foreign key associates an order with the customer.
+
+16
+00:01:07.355 --> 00:01:14.706
+Changing the customer’s name once then updates the shared information rather than requiring every order to be changed.
+
+17
+00:01:14.706 --> 00:01:19.487
+Primary keys identify records, and foreign keys express relationships.
+
+18
+00:01:19.500 --> 00:01:27.524
+A one-to-many relationship means many child rows may link to one parent row; it does not mean every parent needs a child row.
+
+19
+00:01:27.625 --> 00:01:32.032
+One customer can place many orders, and one order contains many products.
+
+20
+00:01:32.032 --> 00:01:34.476
+A product can appear on multiple orders.
+
+21
+00:01:34.476 --> 00:01:39.278
+The order items bridge links customers’ purchases and products at line level.
+
+22
+00:01:39.375 --> 00:01:44.464
+An order can include several products, and any product can be sold in multiple orders.
+
+23
+00:01:44.464 --> 00:01:51.879
+A bridge or junction table, here order_items, resolves the many-to-many relationship with one row per order line.
+
+24
+00:01:51.879 --> 00:01:59.486
+Quantity and unit_price naturally belong on a line, and the sale-time unit_price may differ from today’s products.price.
+
+25
+00:01:59.486 --> 00:02:09.558
+Whether the item table key is (order_id,product_id) or a separate line_id depends on whether an order may contain repeated product lines.
+
+26
+00:02:09.625 --> 00:02:14.321
+Never assume a relationship is unique without checking the schema and data.
+
+27
+00:02:14.375 --> 00:02:20.787
+Joining orders to order_items makes the result one row per matched order line, not one row per order.
+
+28
+00:02:20.787 --> 00:02:24.276
+Counting COUNT(*) after the join counts lines.
+
+29
+00:02:24.276 --> 00:02:32.032
+If you want the number of orders, count distinct order IDs or aggregate lines to an order-level table before joining.
+
+30
+00:02:32.032 --> 00:02:37.762
+Similarly, joining two one-to-many child tables can multiply their row combinations.
+
+31
+00:02:37.762 --> 00:02:45.295
+Verify expected row counts and key uniqueness with small diagnostic queries before trusting business KPIs.
+
+32
+00:02:45.375 --> 00:02:49.931
+Joining orders to items produces one row per matched line, not per order.
+
+33
+00:02:49.931 --> 00:02:51.586
+COUNT star counts lines.
+
+34
+00:02:51.586 --> 00:02:57.903
+Count distinct order identifiers to measure how many represented orders appear in the joined data.
+
+35
+00:02:58.000 --> 00:03:01.724
+Schema design begins with business entities and event grain.
+
+36
+00:03:01.724 --> 00:03:05.277
+A customer, product and order each have distinct row meaning.
+
+37
+00:03:05.277 --> 00:03:12.137
+Order lines connect orders and products, representing a relationship with attributes such as quantity and price.
+
+38
+00:03:12.137 --> 00:03:16.245
+Store stable identifiers and define cardinality explicitly.
+
+39
+00:03:16.245 --> 00:03:20.588
+Decide which attributes belong to the entity and which belong to the event.
+
+40
+00:03:20.588 --> 00:03:25.455
+A schema can be technically valid while poorly aligned with reporting requirements.

@@ -1,0 +1,62 @@
+Fill missing sales days
+Unit 11 · 11-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A gap on Tuesday
+Arjun observes two Monday orders and four Wednesday orders. Tuesday is absent in an ordinary order count query. Maya wants a chart that displays all three calendar days.
+Preview rows: ['day', 'orders']
+Jan 5 | 2
+Jan 7 | 4
+
+[00:00:10.875] Generate every day
+The recursive expression first emits January fifth. It then advances one day at a time and stops after January seventh, using a bounded condition rather than an endless recursion.
+SQL:
+WITH RECURSIVE d(day) AS (
+ SELECT '2026-01-05' UNION ALL
+ SELECT date(day,'+1 day') FROM d
+ WHERE day<'2026-01-07'
+) SELECT day FROM d;
+
+[00:00:22.625] Left join the totals
+After joining the separate daily order counts, replace the unmatched count with zero. Tuesday now appears explicitly, making a three-day series with values two, zero and four.
+Preview rows: ['day', 'orders']
+Jan 5 | 2
+Jan 6 | 0
+Jan 7 | 4
+
+[00:00:33.375] Analyst walkthrough
+Generate dates from the minimum through maximum order date using a recursive query. Verify both endpoints and check for duplicates or gaps. Aggregate source orders by day and join to the complete series. The visible fixture begins with two orders on one date and zero on the next; the two-day average is one. The first six days are partial windows unless the report deliberately generates an earlier lookback interval.
+
+[00:00:58.750] Worked query 1 · Generate complete dates
+The anchor starts at first order date, the recurrence advances one day until the last date. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH RECURSIVE dates(day) AS (SELECT MIN(order_date) FROM orders WHERE order_date IS NOT NULL UNION ALL SELECT date(day,'+1 day') FROM dates WHERE day<(SELECT MAX(order_date) FROM orders)) SELECT day FROM dates WHERE day IS NOT NULL ORDER BY day;
+
+[00:01:12.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Construct repeated steps with a stopping condition. Verify the beginning and termination of the sequence. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:42.250] Worked query 1 · actual practice output
+The practice engine returned 64 rows across 1 column. In one returned row, day is 2026-01-03. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['day']
+2026-01-03
+2026-01-04
+2026-01-05
+2026-01-06
+2026-01-07
+
+[00:02:00.750] Worked query 2 · Rolling seven-calendar-day order counts
+Zero days are present, so this rolling frame represents calendar days; initial days use partial windows. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH RECURSIVE dates(day) AS (SELECT MIN(order_date) FROM orders UNION ALL SELECT date(day,'+1 day') FROM dates WHERE day<(SELECT MAX(order_date) FROM orders)), daily AS (SELECT order_date,COUNT(*) AS n FROM orders GROUP BY order_date), series AS (SELECT d.day,COALESCE(o.n,0) AS n FROM dates d LEFT JOIN daily o ON d.day=o.order_date WHERE d.day IS NOT NULL) SELECT day,n,ROUND(AVG(n) OVER(ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW),2) AS rolling_avg FROM series ORDER BY day;
+
+[00:02:16.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Construct repeated steps with a stopping condition. Verify the beginning and termination of the sequence. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population.
+
+[00:02:46.375] Worked query 2 · actual practice output
+The practice engine returned 64 rows across 3 columns. In one returned row, day is 2026-01-03, and n is 2, and rolling avg is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['day', 'n', 'rolling_avg']
+2026-01-03 | 2 | 2
+2026-01-04 | 0 | 1
+2026-01-05 | 1 | 1
+2026-01-06 | 0 | 0.75
+2026-01-07 | 0 | 0.6

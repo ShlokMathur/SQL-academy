@@ -1,0 +1,47 @@
+Layer metrics at the right grain
+Unit 6 · 6-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Raw illustrative line values
+Order ten has line amounts one hundred and two hundred. Order eleven has one line worth one hundred. Order twelve has two lines worth two hundred each. The goal is above-average orders.
+
+[00:00:11.250] First group, then benchmark
+The order value CTE sums item amounts into order totals of three hundred, one hundred and four hundred. The benchmark CTE averages those three totals, producing about two hundred sixty seven.
+
+[00:00:24.500] Filter the totals
+The final report includes order ten and order twelve because both exceed the benchmark. Averaging the five raw line amounts instead would answer a different question and provide a misleading comparison.
+Preview rows: ['Order', 'Value']
+10 | 300
+12 | 400
+
+[00:00:37.375] Trace the transformation
+A request travels through named blocks. The first block defines eligible records. The second groups line items into one row per order. A third computes a comparison or attaches related metadata. At each arrow, annotate the change in row grain: many lines become one order summary, while a projection keeps grain fixed. CTE names are signposts for readers rather than permanent tables.
+
+[00:01:02.250] Try a changed business requirement
+Find orders with at least 1000 in successful collections. Read the new requirement and predict how the query must change. One CTE filters attempts, another creates order grain, and the final filter applies to the summary.
+
+[00:01:16.875] Solve the new requirement
+One CTE filters attempts, another creates order grain, and the final filter applies to the summary. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH successful AS(SELECT order_id,amount FROM payments WHERE status='success'), sums AS(SELECT order_id,SUM(amount) AS collected FROM successful GROUP BY order_id) SELECT order_id,collected FROM sums WHERE collected>=1000 ORDER BY order_id;
+
+[00:01:36.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:08.625] Run the new query · visible fixture
+The practice engine returned 12 rows across 2 columns. In one returned row, order id is 101, and collected is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'collected']
+101 | 2320
+102 | 1060
+103 | 5250
+106 | 1290
+108 | 1860
+
+[00:02:27.875] Check robustness · alternate fixture
+The practice engine returned 11 rows across 2 columns. In one returned row, order id is 101, and collected is 1200. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'collected']
+101 | 1200
+102 | 3160
+103 | 6900
+107 | 1500
+108 | 1560

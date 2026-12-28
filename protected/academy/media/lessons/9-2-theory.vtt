@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.937
+In this lesson, Normalization and practical denormalization.
+
+2
+00:00:03.937 --> 00:00:09.560
+Our learning objectives are: Explain the purpose of first, second and third normal forms.
+
+3
+00:00:09.560 --> 00:00:12.260
+Spot update, insert and delete anomalies.
+
+4
+00:00:12.260 --> 00:00:16.039
+Decide when denormalization has a justified tradeoff.
+
+5
+00:00:16.125 --> 00:00:24.201
+Suppose a spreadsheet stores order_id, customer_name, customer_city, product, category and price all on each order line.
+
+6
+00:00:24.201 --> 00:00:28.138
+A customer with six lines has their city repeated six times.
+
+7
+00:00:28.138 --> 00:00:33.100
+A spelling change might update only five records and create inconsistent data.
+
+8
+00:00:33.100 --> 00:00:40.408
+Normalization organizes data into relationships based on dependencies so that each fact has an appropriate home.
+
+9
+00:00:40.408 --> 00:00:46.085
+It helps avoid update anomalies, insertion anomalies and accidental deletion of facts.
+
+10
+00:00:46.125 --> 00:00:49.486
+Imagine customer city repeated on each order line.
+
+11
+00:00:49.486 --> 00:00:54.469
+If the city changes, updating only some lines creates conflicting information.
+
+12
+00:00:54.469 --> 00:01:00.573
+Normalization organizes facts according to their dependencies and reduces such anomalies.
+
+13
+00:01:00.625 --> 00:01:12.072
+First normal form (1NF) asks that values be atomic for the intended schema: instead of a field like product_ids="2,5,7", store individual order
+
+14
+00:01:12.072 --> 00:01:13.193
+line rows.
+
+15
+00:01:13.193 --> 00:01:23.402
+Second normal form (2NF) requires 1NF and that every non-prime attribute be fully functionally dependent on every candidate key, not just part of
+
+16
+00:01:23.402 --> 00:01:24.716
+a composite key.
+
+17
+00:01:24.716 --> 00:01:32.548
+In a table keyed by (order_id,product_id), product_name depends on product_id alone, so store it in products.
+
+18
+00:01:32.625 --> 00:01:39.241
+A line’s quantity depends on both key parts in a model where each product appears only once per order.
+
+19
+00:01:39.250 --> 00:01:44.425
+First normal form favors atomic values rather than comma-separated lists.
+
+20
+00:01:44.425 --> 00:01:49.706
+Second normal form removes partial dependencies on composite candidate keys.
+
+21
+00:01:49.706 --> 00:01:54.722
+Product names depend on product identifiers, not an entire order-item key.
+
+22
+00:01:54.750 --> 00:02:00.351
+Third normal form (3NF) further removes problematic transitive dependencies.
+
+23
+00:02:00.351 --> 00:02:09.729
+If products have a category_id and the category_id determines category_name, storing both in every product row duplicates a separate category
+
+24
+00:02:09.729 --> 00:02:10.594
+fact.
+
+25
+00:02:10.594 --> 00:02:13.230
+Place category information in its own table.
+
+26
+00:02:13.230 --> 00:02:21.233
+More formally, for every nontrivial functional dependency X → A, X should be a superkey or A a prime attribute.
+
+27
+00:02:21.250 --> 00:02:27.823
+At the beginner level, focus on identifying a fact’s true determinant rather than memorizing a definition.
+
+28
+00:02:27.875 --> 00:02:37.039
+Analytical star schemas, cached summaries and materialized representations sometimes intentionally repeat descriptive fields to speed reads.
+
+29
+00:02:37.039 --> 00:02:43.451
+Denormalization trades simpler or faster reporting for greater storage and synchronization requirements.
+
+30
+00:02:43.451 --> 00:02:45.938
+Preserve facts at their real business grain.
+
+31
+00:02:45.938 --> 00:02:55.144
+For example, storing unit_price on an order line does not duplicate today’s product price incorrectly: it records the historical price actually
+
+32
+00:02:55.144 --> 00:02:56.052
+paid.
+
+33
+00:02:56.052 --> 00:03:03.436
+A normalized operational database can feed denormalized analytical tables via controlled data pipelines.
+
+34
+00:03:03.500 --> 00:03:07.864
+Third normal form addresses problematic transitive dependencies.
+
+35
+00:03:07.864 --> 00:03:15.599
+Analytical systems sometimes intentionally denormalize information for faster reporting, accepting maintenance costs.
+
+36
+00:03:15.599 --> 00:03:21.447
+Historical purchase price belongs on order lines, regardless of today’s catalog price.
+
+37
+00:03:21.500 --> 00:03:26.099
+Normalization organizes facts to reduce redundancy and anomalies.
+
+38
+00:03:26.099 --> 00:03:35.839
+First normal form requires atomic values under the chosen model; second normal form removes partial dependencies on part of a candidate key;
+
+39
+00:03:35.839 --> 00:03:41.184
+third normal form avoids inappropriate dependencies through non-key attributes.
+
+40
+00:03:41.184 --> 00:03:46.465
+Exact formal definitions depend on candidate keys and functional dependencies.
+
+41
+00:03:46.465 --> 00:03:56.217
+Denormalization can deliberately duplicate derived data to improve a measured workload, but demands consistency controls and a source of truth.

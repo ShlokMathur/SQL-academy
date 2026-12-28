@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.127
+In this lesson, Correlated subqueries and EXISTS.
+
+2
+00:00:03.127 --> 00:00:07.171
+Our learning objectives are: Compare against a local group benchmark.
+
+3
+00:00:07.171 --> 00:00:09.913
+Find existence without duplicating rows.
+
+4
+00:00:09.913 --> 00:00:12.071
+Understand NOT EXISTS and NULL.
+
+5
+00:00:12.125 --> 00:00:15.934
+A correlated subquery refers to a field from its outer query.
+
+6
+00:00:15.934 --> 00:00:22.048
+Imagine finding employees earning more than the average of their own department rather than the whole company.
+
+7
+00:00:22.048 --> 00:00:30.316
+As each outer employee is considered, an inner query computes AVG(salary) where the inner department equals the outer department.
+
+8
+00:00:30.316 --> 00:00:37.166
+Use separate table aliases inside and outside, e1 and e2, so the scope of each column is clear.
+
+9
+00:00:37.250 --> 00:00:41.145
+A correlated subquery uses a value from the current outer row.
+
+10
+00:00:41.145 --> 00:00:48.166
+Maya can compare a salary with its department average by referencing the outer employee’s department in the inner filter.
+
+11
+00:00:48.250 --> 00:00:57.201
+EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id) is true if the inner result has at least one row.
+
+12
+00:00:57.201 --> 00:01:04.765
+Although examples use SELECT 1, the actual selected quantity is irrelevant; the question is whether a row exists.
+
+13
+00:01:04.765 --> 00:01:10.302
+With EXISTS, the outer customer appears once even if there are five matching order rows.
+
+14
+00:01:10.302 --> 00:01:16.043
+A JOIN could create five rows instead, so EXISTS naturally answers a membership question.
+
+15
+00:01:16.125 --> 00:01:19.060
+Exists asks whether the subquery returns any row.
+
+16
+00:01:19.060 --> 00:01:22.122
+It does not copy matching rows into the output.
+
+17
+00:01:22.122 --> 00:01:27.821
+One customer therefore remains one customer, even if that customer placed many orders.
+
+18
+00:01:27.875 --> 00:01:37.167
+To find customers who have never ordered, use WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id).
+
+19
+00:01:37.167 --> 00:01:46.203
+NOT IN may surprise you: if the subquery list includes a NULL, an unmatched ID comparison can evaluate unknown and therefore be filtered out.
+
+20
+00:01:46.203 --> 00:01:50.652
+NOT EXISTS avoids this trap because it checks for a matching row directly.
+
+21
+00:01:50.652 --> 00:01:54.986
+A non-null outer customer key is a clear basis for the comparison.
+
+22
+00:01:55.000 --> 00:02:04.612
+Correlated logic does not guarantee the database executes an expensive full scan for every row; the planner can rewrite or optimize queries.
+
+23
+00:02:04.612 --> 00:02:07.312
+However, indexes on referenced keys can help.
+
+24
+00:02:07.312 --> 00:02:14.364
+Evaluate correctness first, then use EXPLAIN QUERY PLAN and realistic data size to investigate performance.
+
+25
+00:02:14.364 --> 00:02:22.879
+If the requirement is a single yes/no membership test, EXISTS states the intent more clearly than a JOIN followed by DISTINCT.
+
+26
+00:02:23.000 --> 00:02:26.255
+Not exists answers whether no matching row exists.
+
+27
+00:02:26.255 --> 00:02:30.064
+Not in can produce unknown if the tested list contains a null.
+
+28
+00:02:30.064 --> 00:02:34.120
+For reliable exclusion, use not exists with the intended key.
+
+29
+00:02:34.125 --> 00:02:39.876
+A correlated subquery references a column from the outer row, such as an employee department.
+
+30
+00:02:39.876 --> 00:02:45.968
+EXISTS asks whether any qualifying matching row exists, independent of its selected expression.
+
+31
+00:02:45.968 --> 00:02:52.358
+NOT EXISTS tests for absence; NOT IN can behave unexpectedly when the nested list contains NULL.
+
+32
+00:02:52.358 --> 00:03:00.041
+Distinguish an anti-join for any order from an anti-join for successful payment: absence depends on the predicate.

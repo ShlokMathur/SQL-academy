@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.916
+The illustrative customer directory has IDs one and two.
+
+2
+00:00:03.916 --> 00:00:07.811
+The order list references one, one, and an unknown ID three.
+
+3
+00:00:07.811 --> 00:00:11.376
+We need to retain only rows where the customer exists.
+
+4
+00:00:11.500 --> 00:00:16.077
+The on condition compares each order customer ID with the directory key.
+
+5
+00:00:16.077 --> 00:00:18.052
+Two records match customer one.
+
+6
+00:00:18.052 --> 00:00:22.791
+The record referencing three has no partner and is excluded by inner join.
+
+7
+00:00:22.875 --> 00:00:26.364
+Two matched order rows remain, both tied to customer one.
+
+8
+00:00:26.364 --> 00:00:29.704
+Customer two has no order partner and does not appear.
+
+9
+00:00:29.704 --> 00:00:34.059
+An inner join only keeps pairs satisfying the specified condition.
+
+10
+00:00:34.125 --> 00:00:36.953
+Two tables enter an equality matching gate.
+
+11
+00:00:36.953 --> 00:00:40.293
+A customer row with two matching orders creates two pairs.
+
+12
+00:00:40.293 --> 00:00:44.422
+A customer with no matching order creates no pair in an inner join.
+
+13
+00:00:44.422 --> 00:00:48.296
+A child with no matching customer also produces no pair.
+
+14
+00:00:48.296 --> 00:00:51.188
+After matching, select the necessary columns.
+
+15
+00:00:51.188 --> 00:00:59.404
+The output row count follows the number of matching combinations, not the larger or smaller input table size by default.
+
+16
+00:00:59.500 --> 00:01:02.008
+Add category to each matched item line.
+
+17
+00:01:02.008 --> 00:01:05.540
+Read the new requirement and predict how the query must change.
+
+18
+00:01:05.540 --> 00:01:10.449
+Product key controls the join; category is descriptive output, not a key.
+
+19
+00:01:10.500 --> 00:01:15.269
+Product key controls the join; category is descriptive output, not a key.
+
+20
+00:01:15.269 --> 00:01:21.148
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+21
+00:01:21.148 --> 00:01:27.807
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+22
+00:01:27.875 --> 00:01:33.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+23
+00:01:33.370 --> 00:01:37.136
+Retain row combinations satisfying the join predicate.
+
+24
+00:01:37.136 --> 00:01:39.367
+Verify relationship cardinality.
+
+25
+00:01:39.367 --> 00:01:45.182
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:01:45.182 --> 00:01:47.583
+Choose output expressions and their order.
+
+27
+00:01:47.583 --> 00:01:50.411
+Aliases clarify what each expression means.
+
+28
+00:01:50.411 --> 00:01:54.616
+Name the relation or prior query stage supplying input rows.
+
+29
+00:01:54.625 --> 00:01:58.242
+The practice engine returned 30 rows across 4 columns.
+
+30
+00:01:58.242 --> 00:02:06.510
+In one returned row, order id is 101, and product id is 1, and category is Stationery, and quantity is 1.
+
+31
+00:02:06.510 --> 00:02:10.128
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:10.128 --> 00:02:15.805
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:15.875 --> 00:02:19.727
+The practice engine returned 31 rows across 4 columns.
+
+34
+00:02:19.727 --> 00:02:27.270
+In one returned row, order id is 101, and product id is 2, and category is Books, and quantity is 1.
+
+35
+00:02:27.270 --> 00:02:30.887
+This panel shows a preview, not necessarily the full result.
+
+36
+00:02:30.887 --> 00:02:36.424
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+37
+00:02:36.424 --> 00:02:40.404
+This is the same SQL against a second fictional dataset.
+
+38
+00:02:40.404 --> 00:02:47.746
+Changing the input data may change values and row counts without changing the intended definition of the metric.

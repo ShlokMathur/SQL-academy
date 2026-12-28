@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.295
+Arjun is planning a loyalty campaign.
+
+2
+00:00:02.295 --> 00:00:11.599
+In this illustrative order list, customer one completed two orders, customer two completed one, and customer three has two pending orders only.
+
+3
+00:00:11.625 --> 00:00:18.592
+Maya filters completed rows first, groups the surviving rows by customer, and applies having count at least two.
+
+4
+00:00:18.592 --> 00:00:23.352
+This approach avoids letting pending orders qualify as repeat purchases.
+
+5
+00:00:23.375 --> 00:00:27.248
+Only customer one qualifies, with two completed purchases.
+
+6
+00:00:27.248 --> 00:00:31.804
+Customer two has one, and customer three has no completed purchases.
+
+7
+00:00:31.804 --> 00:00:36.820
+Arjun can target the qualifying buyer without overstating actual activity.
+
+8
+00:00:36.875 --> 00:00:41.879
+First count products in categories and test which groups contain multiple products.
+
+9
+00:00:41.879 --> 00:00:45.923
+A price filter belongs before grouping if it defines eligibility.
+
+10
+00:00:45.923 --> 00:00:50.287
+Then calculate the independent count of completed orders per customer.
+
+11
+00:00:50.287 --> 00:00:54.011
+Only after that count exists can we require repeat buyers.
+
+12
+00:00:54.011 --> 00:00:56.988
+Validate one customer exactly at the cutoff.
+
+13
+00:00:56.988 --> 00:01:03.135
+If you filter the underlying rows too aggressively, the group count no longer answers the same question.
+
+14
+00:01:03.250 --> 00:01:08.361
+GROUP BY constructs category groups; HAVING keeps groups with two or more source products.
+
+15
+00:01:08.361 --> 00:01:10.037
+Read the query on the board.
+
+16
+00:01:10.037 --> 00:01:16.823
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:16.875 --> 00:01:22.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:22.370 --> 00:01:24.792
+Create one summary row per grouping key.
+
+19
+00:01:24.792 --> 00:01:28.559
+Check that the metric uses the intended input population.
+
+20
+00:01:28.559 --> 00:01:33.094
+Filter the grouped result using a condition applied after aggregation.
+
+21
+00:01:33.094 --> 00:01:35.495
+Choose output expressions and their order.
+
+22
+00:01:35.495 --> 00:01:38.323
+Aliases clarify what each expression means.
+
+23
+00:01:38.323 --> 00:01:42.528
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:42.625 --> 00:01:46.114
+The practice engine returned 3 rows across 2 columns.
+
+25
+00:01:46.114 --> 00:01:49.860
+In one returned row, category is Clothing, and products is 2.
+
+26
+00:01:49.860 --> 00:01:53.477
+This panel shows a preview, not necessarily the full result.
+
+27
+00:01:53.477 --> 00:01:59.154
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:01:59.250 --> 00:02:04.958
+The status filter operates first, so pending or cancelled orders cannot qualify a buyer.
+
+29
+00:02:04.958 --> 00:02:06.634
+Read the query on the board.
+
+30
+00:02:06.634 --> 00:02:13.421
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+31
+00:02:13.500 --> 00:02:18.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+32
+00:02:18.995 --> 00:02:25.641
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+33
+00:02:25.641 --> 00:02:28.064
+Create one summary row per grouping key.
+
+34
+00:02:28.064 --> 00:02:31.831
+Check that the metric uses the intended input population.
+
+35
+00:02:31.831 --> 00:02:36.365
+Filter the grouped result using a condition applied after aggregation.
+
+36
+00:02:36.365 --> 00:02:38.767
+Choose output expressions and their order.
+
+37
+00:02:38.767 --> 00:02:41.735
+Aliases clarify what each expression means.
+
+38
+00:02:41.750 --> 00:02:45.282
+The practice engine returned 6 rows across 2 columns.
+
+39
+00:02:45.282 --> 00:02:50.094
+In one returned row, customer id is 1, and completed orders is 4.
+
+40
+00:02:50.094 --> 00:02:53.711
+This panel shows a preview, not necessarily the full result.
+
+41
+00:02:53.711 --> 00:02:59.389
+If the query has no outer ordering clause, the displayed first row is not a promised order.

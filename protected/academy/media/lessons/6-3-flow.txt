@@ -1,0 +1,38 @@
+Union and its relatives
+Unit 6 · 6-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Source lists
+Consider two illustrative lists. List A contains one, one and two. List B contains two and three. Each uses a single compatible identifier column, making set operations straightforward to compare.
+
+[00:00:12.625] Stack with or without repeats
+Union all appends list B after list A conceptually and retains five rows, including repeats. Union removes identical selected tuples and retains three IDs, one, two and three.
+
+[00:00:25.125] Find shared and exclusive
+Intersect produces two because it appears in both inputs. Except, with A on the left, returns one because it appears only in A. Except with reversed operands would instead return three.
+
+[00:00:36.625] Trace the transformation
+Two compatible inputs flow into a vertical stack. Under UNION ALL every row survives, including identical tuples. Under UNION the stack passes through a uniqueness gate. INTERSECT emits only common tuples, and EXCEPT subtracts those present on the right from the left. A visual pair of sets makes overlap explicit, but SQL set operations compare all selected fields, not only the first identifier.
+
+[00:01:02.750] Try a changed business requirement
+Find customers with pending orders but no completed orders. Read the new requirement and predict how the query must change. EXCEPT subtracts distinct right-side customer identifiers from the distinct left-side set.
+
+[00:01:16.000] Solve the new requirement
+EXCEPT subtracts distinct right-side customer identifiers from the distinct left-side set. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT customer_id FROM orders WHERE status='pending' EXCEPT SELECT customer_id FROM orders WHERE status='completed' ORDER BY customer_id;
+
+[00:01:34.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:01.750] Run the new query · visible fixture
+The practice engine returned 2 rows across 1 column. In one returned row, customer id is 8. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id']
+8
+9
+
+[00:02:17.375] Check robustness · alternate fixture
+The practice engine returned 2 rows across 1 column. In one returned row, customer id is 8. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id']
+8
+9

@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.943
+Arjun wants pending and cancelled orders dated on or after January first, twenty twenty six.
+
+2
+00:00:05.943 --> 00:00:11.833
+Both statuses are allowed, but older orders must be excluded even when their status is pending.
+
+3
+00:00:11.875 --> 00:00:16.794
+Maya uses IN for the two permitted status values and AND for the date condition.
+
+4
+00:00:16.794 --> 00:00:21.767
+A row must satisfy both predicates, so a matching status alone is not enough.
+
+5
+00:00:21.875 --> 00:00:27.540
+Illustrative pending and cancelled records dated January second and third pass the filter.
+
+6
+00:00:27.540 --> 00:00:34.391
+An older pending order would be excluded, as would a January completed order, regardless of the matching date.
+
+7
+00:00:34.500 --> 00:00:39.333
+Start with the allowed status population, then add the date or price constraint.
+
+8
+00:00:39.333 --> 00:00:42.695
+Test these filters individually before combining them.
+
+9
+00:00:42.695 --> 00:00:49.427
+A common bug allows all completed orders to bypass the date restriction when an OR branch is not grouped.
+
+10
+00:00:49.427 --> 00:00:54.409
+A pair of parentheses around the status alternatives resolves that interpretation.
+
+11
+00:00:54.409 --> 00:01:01.559
+An analyst should test a completed old order, a pending recent order, and an excluded status on the same date.
+
+12
+00:01:01.625 --> 00:01:04.346
+Each row matches at least one listed status.
+
+13
+00:01:04.346 --> 00:01:06.022
+Read the query on the board.
+
+14
+00:01:06.022 --> 00:01:12.809
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:12.875 --> 00:01:18.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:18.370 --> 00:01:25.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+17
+00:01:25.016 --> 00:01:27.418
+Choose output expressions and their order.
+
+18
+00:01:27.418 --> 00:01:30.246
+Aliases clarify what each expression means.
+
+19
+00:01:30.246 --> 00:01:34.451
+Name the relation or prior query stage supplying input rows.
+
+20
+00:01:34.500 --> 00:01:38.032
+The practice engine returned 5 rows across 2 columns.
+
+21
+00:01:38.032 --> 00:01:42.823
+In one returned row, order id is 104, and status is pending.
+
+22
+00:01:42.823 --> 00:01:46.440
+This panel shows a preview, not necessarily the full result.
+
+23
+00:01:46.440 --> 00:01:52.117
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+24
+00:01:52.125 --> 00:01:58.174
+The band includes 100 and 1000, while the additional rule excludes exactly 500.
+
+25
+00:01:58.174 --> 00:01:59.850
+Read the query on the board.
+
+26
+00:01:59.850 --> 00:02:06.637
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:06.750 --> 00:02:12.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:12.245 --> 00:02:18.891
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+29
+00:02:18.891 --> 00:02:21.293
+Choose output expressions and their order.
+
+30
+00:02:21.293 --> 00:02:24.121
+Aliases clarify what each expression means.
+
+31
+00:02:24.121 --> 00:02:28.326
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:28.375 --> 00:02:32.056
+The practice engine returned 7 rows across 3 columns.
+
+33
+00:02:32.056 --> 00:02:38.212
+In one returned row, product id is 1, and name is Notebook, and price is 120.
+
+34
+00:02:38.212 --> 00:02:41.830
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:41.830 --> 00:02:47.507
+If the query has no outer ordering clause, the displayed first row is not a promised order.

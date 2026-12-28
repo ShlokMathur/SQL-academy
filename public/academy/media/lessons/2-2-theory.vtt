@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.785
+In this lesson, AND, OR, NOT, IN and BETWEEN.
+
+2
+00:00:02.785 --> 00:00:06.275
+Our learning objectives are: Combine multiple conditions.
+
+3
+00:00:06.275 --> 00:00:08.548
+Use parentheses to control logic.
+
+4
+00:00:08.548 --> 00:00:10.983
+Apply lists and inclusive ranges.
+
+5
+00:00:11.000 --> 00:00:14.084
+AND keeps a row only if both conditions are true.
+
+6
+00:00:14.084 --> 00:00:22.053
+For example, you may be interested in completed orders made in January, requiring status = 'completed' AND a date condition.
+
+7
+00:00:22.053 --> 00:00:27.356
+OR keeps a row when at least one condition is true, such as pending OR cancelled orders.
+
+8
+00:00:27.356 --> 00:00:29.053
+NOT negates a condition.
+
+9
+00:00:29.053 --> 00:00:36.331
+Real business definitions often contain several requirements; write each requirement separately, then combine them.
+
+10
+00:00:36.375 --> 00:00:42.522
+A common error is to replace AND with OR and accidentally expand a small target population.
+
+11
+00:00:42.625 --> 00:00:47.842
+AND requires both conditions to be true while OR requires at least one true condition.
+
+12
+00:00:47.842 --> 00:00:53.968
+When a business definition has several requirements, separate the predicates before combining their logic.
+
+13
+00:00:54.000 --> 00:00:56.295
+SQL evaluates AND before OR.
+
+14
+00:00:56.295 --> 00:01:05.864
+Consider status = 'pending' OR status = 'cancelled' AND order_date &gt;= '2026-01-01'.
+
+15
+00:01:05.864 --> 00:01:09.225
+This does not impose the date rule on all pending orders.
+
+16
+00:01:09.225 --> 00:01:22.421
+If you want the date restriction to apply to both statuses, use (status = 'pending' OR status = 'cancelled') AND order_date &gt;= '2026-01-01'.
+
+17
+00:01:22.421 --> 00:01:24.460
+Parentheses are cheap insurance.
+
+18
+00:01:24.460 --> 00:01:30.777
+Even when the language would evaluate correctly without them, make the intended business logic explicit.
+
+19
+00:01:30.875 --> 00:01:33.170
+SQL evaluates AND before OR.
+
+20
+00:01:33.170 --> 00:01:41.971
+Parentheses can make a date restriction apply to both desired statuses, preventing older pending orders from slipping into a report that should
+
+21
+00:01:41.971 --> 00:01:44.000
+include recent records only.
+
+22
+00:01:44.125 --> 00:01:50.857
+Instead of writing status = 'pending' OR status = 'cancelled', write status IN ('pending', 'cancelled').
+
+23
+00:01:50.857 --> 00:01:52.938
+IN expresses membership in a list.
+
+24
+00:01:52.938 --> 00:01:57.409
+It is clearer and reduces the chance of misspelled repeated column names.
+
+25
+00:01:57.409 --> 00:02:04.717
+NOT IN checks non-membership but deserves care with NULL: unknown values do not become a straightforward true result.
+
+26
+00:02:04.717 --> 00:02:11.056
+For nullable lists or subqueries, use NULL-aware logic; later lessons will cover NOT EXISTS.
+
+27
+00:02:11.125 --> 00:02:19.158
+BETWEEN x AND y includes both endpoints, equivalent to &gt;= x AND &lt;= y where values are comparable.
+
+28
+00:02:19.158 --> 00:02:24.632
+For date-only strings stored in ISO format, BETWEEN can express inclusive dates.
+
+29
+00:02:24.632 --> 00:02:40.324
+For timestamp data, a safer standard is a half-open range such as order_date &gt;= '2026-01-01' AND order_date &lt; '2026-02-01' because it includes
+
+30
+00:02:40.324 --> 00:02:42.554
+all times on January 31.
+
+31
+00:02:42.554 --> 00:02:45.629
+This also works for ISO date-only values.
+
+32
+00:02:45.750 --> 00:02:51.641
+Decide which convention fits the actual data format rather than blindly using month names.
+
+33
+00:02:51.750 --> 00:02:56.178
+IN expresses membership in a list instead of repeating equality conditions.
+
+34
+00:02:56.178 --> 00:03:04.330
+BETWEEN includes both endpoints for comparable values; a half open date range can include an entire calendar period safely.
+
+35
+00:03:04.375 --> 00:03:12.536
+AND combines conditions so both must be true; OR allows either to be true; NOT reverses truth while unknown remains unknown.
+
+36
+00:03:12.536 --> 00:03:19.140
+Parentheses communicate intent and prevent precedence mistakes because AND binds more tightly than OR.
+
+37
+00:03:19.140 --> 00:03:23.836
+IN is an exact membership test for listed values, not a substring search.
+
+38
+00:03:23.875 --> 00:03:32.762
+BETWEEN includes both endpoints; for timestamp ranges, half-open date intervals are often clearer because they avoid assuming what the last
+
+39
+00:03:32.762 --> 00:03:34.343
+instant of a day is.

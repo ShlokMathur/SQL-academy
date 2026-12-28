@@ -1,0 +1,45 @@
+Primary keys and relationships
+Unit 1 · 1-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Primary keys, foreign keys and relationships. Our learning objectives are: Identify unique identifiers. Recognize one-to-many relationships. Distinguish identifiers from descriptions.
+
+[00:00:13.125] Why names do not identify a person
+Two customers may both be named Rahul Sharma, and a customer’s name may change over time. A database needs a stable way to distinguish them. A primary key is a column or combination of columns that uniquely identifies a row in the table. In our customers table, customer_id is an integer primary key. A new record must not reuse an existing customer identifier.
+
+[00:00:36.750] Why names do not identify a person · continued
+IDs should be treated as labels rather than as numbers with meaningful totals. Adding customer IDs does not answer any sensible business question.
+
+[00:00:46.500] Names can repeat
+Two people can share a name and their names may change. A primary key uniquely identifies a row, so a stable customer identifier is more reliable than a display name.
+
+[00:00:57.375] Relationships link the tables
+An order belongs to a customer. Instead of copying the customer’s name and city onto every order record, the orders table stores customer_id. This column logically points to customers.customer_id. A foreign key is a rule that declares one table’s column must reference an existing eligible key in another table, though a column can have a logical relationship without a declared or enforced foreign-key constraint.
+
+[00:01:23.875] Relationships link the tables · continued
+Our sample schema illustrates the relationship through matching identifiers. Later you will learn how to join these tables and verify whether referential integrity is intact.
+
+[00:01:35.000] Connect tables
+Orders contain a customer identifier that logically points to a customer record. A declared foreign key can enforce such a relationship, but matching identifiers alone do not prove a constraint exists.
+
+[00:01:48.250] One-to-one, one-to-many and many-to-many
+One customer can have several orders, while each order normally refers to one customer: this is a one-to-many relationship. A many-to-many relationship occurs when one order contains multiple products and one product is sold in many orders. order_items provides the link by storing order_id and product_id alongside quantity and unit_price. Its rows represent line items rather than entire orders.
+
+[00:02:14.750] One-to-one, one-to-many and many-to-many · continued
+Do not count line-item rows as orders without considering how many lines one order has. In a one-to-one relationship each key corresponds to at most one matching row on the other side.
+
+[00:02:26.625] Inspect identifiers and plan a question
+When a report asks for order count by customer, pause and decide the grain. You need order records with identifiers that connect to customers later. Names are not safe join keys simply because they look readable. The pair of tables, the direction of the relationship and whether the key is unique determine whether combining records duplicates data. For now, look at IDs from each table separately to understand the relationship.
+
+[00:02:52.750] Inspect identifiers and plan a question · continued
+The next step in the course will teach grouping and joins; recognizing cardinality now makes those skills easier.
+
+[00:02:59.750] Count the grain
+One customer may place many orders, and one order may contain many products. Counting line item records as orders can inflate purchase counts, so identify what one row means.
+
+[00:03:10.625] Professional reasoning · avoid common mistakes
+A primary key uniquely identifies records and cannot be duplicated. A foreign key expresses that values in one table refer to a key in another, subject to declared nullability and enforcement. A composite key may contain several columns. A many-to-many relationship uses a junction table because multiple orders contain multiple products. Never join on descriptive names when stable identifiers exist. A name may change, but the customer ID should remain consistent.
+
+[00:03:41.250] Professional reasoning · avoid common mistakes · continued
+A foreign key does not mean the child contains exactly one record per parent.

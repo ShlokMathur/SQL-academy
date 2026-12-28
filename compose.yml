@@ -1,0 +1,19 @@
+services:
+  academy:
+    build: .
+    image: ${ACADEMY_IMAGE:-sql-academy:local}
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - academy-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  academy-data:

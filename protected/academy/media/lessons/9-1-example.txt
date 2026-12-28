@@ -1,0 +1,56 @@
+Line count versus order count
+Unit 9 · 9-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Business question
+Arjun asks how many orders his fictional shop received. Order one includes two product lines and order two has one. The dataset represents two orders through three item records.
+Preview rows: ['Order', 'Product']
+1 | Pen
+1 | Pad
+2 | Pen
+
+[00:00:10.875] Compare SQL counts
+Maya joins orders to order items. COUNT star measures the number of joined item rows. COUNT DISTINCT over the order identifier ignores repeated identities and counts the orders represented in the join.
+SQL:
+SELECT COUNT(*) AS lines,
+ COUNT(DISTINCT o.order_id) AS orders
+FROM orders o JOIN order_items i
+ ON o.order_id=i.order_id;
+
+[00:00:23.875] Choose the metric
+The result is three lines but only two distinct orders. Arjun uses the latter metric for his request. To include orders without any matching items, query orders directly or preserve them explicitly.
+Preview rows: ['Lines', 'Orders']
+3 | 2
+
+[00:00:36.500] Analyst walkthrough
+Count orders while preserving all customers with left join; compare a customer with no purchases to a repeat buyer. Next check both joined item row count and distinct order count. They differ legitimately because the detail data has more than one line for some orders. An analyst can detect an accidental grain change before it reaches a dashboard by calculating both of these counts.
+
+[00:01:00.625] Worked query 1 · Check how many orders each customer owns
+The LEFT JOIN includes zero-order customers. COUNT(o.order_id) ignores the NULL placeholder. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.customer_id, c.name, COUNT(o.order_id) AS order_count FROM customers c LEFT JOIN orders o ON c.customer_id=o.customer_id GROUP BY c.customer_id,c.name ORDER BY c.customer_id;
+
+[00:01:15.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:43.625] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and name is Aarav, and order count is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name', 'order_count']
+1 | Aarav | 4
+2 | Diya | 3
+3 | Kabir | 3
+4 | Meera | 1
+5 | Riya | 2
+
+[00:02:01.875] Worked query 2 · Compare joined row grain with order grain
+The row count measures order lines, while distinct_orders counts orders with matching line items. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT COUNT(*) AS joined_lines,COUNT(DISTINCT o.order_id) AS distinct_orders FROM orders o JOIN order_items i ON o.order_id=i.order_id;
+
+[00:02:16.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:37.500] Worked query 2 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, joined lines is 30, and distinct orders is 20.
+Preview rows: ['joined_lines', 'distinct_orders']
+30 | 20

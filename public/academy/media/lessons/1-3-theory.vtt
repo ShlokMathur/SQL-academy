@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.809
+In this lesson, Primary keys, foreign keys and relationships.
+
+2
+00:00:03.809 --> 00:00:07.747
+Our learning objectives are: Identify unique identifiers.
+
+3
+00:00:07.747 --> 00:00:10.233
+Recognize one-to-many relationships.
+
+4
+00:00:10.233 --> 00:00:13.031
+Distinguish identifiers from descriptions.
+
+5
+00:00:13.125 --> 00:00:18.577
+Two customers may both be named Rahul Sharma, and a customer’s name may change over time.
+
+6
+00:00:18.577 --> 00:00:21.661
+A database needs a stable way to distinguish them.
+
+7
+00:00:21.661 --> 00:00:28.201
+A primary key is a column or combination of columns that uniquely identifies a row in the table.
+
+8
+00:00:28.201 --> 00:00:32.629
+In our customers table, customer_id is an integer primary key.
+
+9
+00:00:32.629 --> 00:00:36.642
+A new record must not reuse an existing customer identifier.
+
+10
+00:00:36.750 --> 00:00:41.711
+IDs should be treated as labels rather than as numbers with meaningful totals.
+
+11
+00:00:41.711 --> 00:00:46.386
+Adding customer IDs does not answer any sensible business question.
+
+12
+00:00:46.500 --> 00:00:49.541
+Two people can share a name and their names may change.
+
+13
+00:00:49.541 --> 00:00:57.267
+A primary key uniquely identifies a row, so a stable customer identifier is more reliable than a display name.
+
+14
+00:00:57.375 --> 00:00:59.286
+An order belongs to a customer.
+
+15
+00:00:59.286 --> 00:01:06.146
+Instead of copying the customer’s name and city onto every order record, the orders table stores customer_id.
+
+16
+00:01:06.146 --> 00:01:10.062
+This column logically points to customers.customer_id.
+
+17
+00:01:10.062 --> 00:01:18.927
+A foreign key is a rule that declares one table’s column must reference an existing eligible key in another table, though a column can have a
+
+18
+00:01:18.927 --> 00:01:23.836
+logical relationship without a declared or enforced foreign-key constraint.
+
+19
+00:01:23.875 --> 00:01:28.580
+Our sample schema illustrates the relationship through matching identifiers.
+
+20
+00:01:28.580 --> 00:01:34.876
+Later you will learn how to join these tables and verify whether referential integrity is intact.
+
+21
+00:01:35.000 --> 00:01:40.153
+Orders contain a customer identifier that logically points to a customer record.
+
+22
+00:01:40.153 --> 00:01:48.135
+A declared foreign key can enforce such a relationship, but matching identifiers alone do not prove a constraint exists.
+
+23
+00:01:48.250 --> 00:01:56.113
+One customer can have several orders, while each order normally refers to one customer: this is a one-to-many relationship.
+
+24
+00:01:56.113 --> 00:02:05.383
+A many-to-many relationship occurs when one order contains multiple products and one product is sold in many orders. order_items provides the
+
+25
+00:02:05.383 --> 00:02:10.622
+link by storing order_id and product_id alongside quantity and unit_price.
+
+26
+00:02:10.622 --> 00:02:14.678
+Its rows represent line items rather than entire orders.
+
+27
+00:02:14.750 --> 00:02:20.501
+Do not count line-item rows as orders without considering how many lines one order has.
+
+28
+00:02:20.501 --> 00:02:26.519
+In a one-to-one relationship each key corresponds to at most one matching row on the other side.
+
+29
+00:02:26.625 --> 00:02:31.202
+When a report asks for order count by customer, pause and decide the grain.
+
+30
+00:02:31.202 --> 00:02:35.374
+You need order records with identifiers that connect to customers later.
+
+31
+00:02:35.374 --> 00:02:39.120
+Names are not safe join keys simply because they look readable.
+
+32
+00:02:39.120 --> 00:02:47.217
+The pair of tables, the direction of the relationship and whether the key is unique determine whether combining records duplicates data.
+
+33
+00:02:47.217 --> 00:02:52.660
+For now, look at IDs from each table separately to understand the relationship.
+
+34
+00:02:52.750 --> 00:02:59.686
+The next step in the course will teach grouping and joins; recognizing cardinality now makes those skills easier.
+
+35
+00:02:59.750 --> 00:03:04.370
+One customer may place many orders, and one order may contain many products.
+
+36
+00:03:04.370 --> 00:03:10.623
+Counting line item records as orders can inflate purchase counts, so identify what one row means.
+
+37
+00:03:10.625 --> 00:03:15.138
+A primary key uniquely identifies records and cannot be duplicated.
+
+38
+00:03:15.138 --> 00:03:23.214
+A foreign key expresses that values in one table refer to a key in another, subject to declared nullability and enforcement.
+
+39
+00:03:23.214 --> 00:03:26.128
+A composite key may contain several columns.
+
+40
+00:03:26.128 --> 00:03:32.710
+A many-to-many relationship uses a junction table because multiple orders contain multiple products.
+
+41
+00:03:32.710 --> 00:03:37.074
+Never join on descriptive names when stable identifiers exist.
+
+42
+00:03:37.074 --> 00:03:41.237
+A name may change, but the customer ID should remain consistent.
+
+43
+00:03:41.250 --> 00:03:46.117
+A foreign key does not mean the child contains exactly one record per parent.

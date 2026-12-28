@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.047
+An illustrative payments table has three records with amounts fifty, thirty and twenty.
+
+2
+00:00:05.047 --> 00:00:06.765
+Every record has a status.
+
+3
+00:00:06.765 --> 00:00:12.208
+We want only successful payments available through one reusable report definition.
+
+4
+00:00:12.250 --> 00:00:15.334
+The view selects records whose status equals success.
+
+5
+00:00:15.334 --> 00:00:18.375
+This produces two payment records, not one total.
+
+6
+00:00:18.375 --> 00:00:23.583
+Its grain stays at payment level and the underlying payment table remains unchanged.
+
+7
+00:00:23.625 --> 00:00:28.736
+A downstream report aggregates the view, giving a count of two and a total of seventy.
+
+8
+00:00:28.736 --> 00:00:36.098
+Separating the common filter from downstream calculations makes the shared reporting definition easier to maintain.
+
+9
+00:00:36.125 --> 00:00:40.788
+A source table flows through a named query definition to a view consumer.
+
+10
+00:00:40.788 --> 00:00:44.704
+The view exposes only selected fields and eligible rows.
+
+11
+00:00:44.704 --> 00:00:53.889
+Separately, a schema modification adds a column to the table structure; the engine must provide an acceptable value for existing rows under the
+
+12
+00:00:53.889 --> 00:00:55.309
+example's default.
+
+13
+00:00:55.309 --> 00:00:58.137
+Read back the schema and records after adding it.
+
+14
+00:00:58.137 --> 00:01:03.324
+These are different transformations: one defines a report, one changes structure.
+
+15
+00:01:03.375 --> 00:01:07.014
+Expose pending order identifiers through a temporary view.
+
+16
+00:01:07.014 --> 00:01:10.546
+Read the new requirement and predict how the query must change.
+
+17
+00:01:10.546 --> 00:01:18.058
+A latest query uses the reusable view definition; this does not copy or permanently change the orders table.
+
+18
+00:01:18.125 --> 00:01:25.497
+A latest query uses the reusable view definition; this does not copy or permanently change the orders table.
+
+19
+00:01:25.497 --> 00:01:31.376
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:31.376 --> 00:01:38.034
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:38.125 --> 00:01:43.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:43.620 --> 00:01:48.922
+Define a reusable temporary view in this connection, not permanently copied records.
+
+23
+00:01:48.922 --> 00:01:55.569
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+24
+00:01:55.569 --> 00:02:01.384
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+25
+00:02:01.384 --> 00:02:03.785
+Choose output expressions and their order.
+
+26
+00:02:03.785 --> 00:02:06.753
+Aliases clarify what each expression means.
+
+27
+00:02:06.875 --> 00:02:10.364
+The practice engine returned 3 rows across 2 columns.
+
+28
+00:02:10.364 --> 00:02:15.475
+In one returned row, order id is 104, and customer id is 3.
+
+29
+00:02:15.475 --> 00:02:19.092
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:19.092 --> 00:02:24.770
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:24.875 --> 00:02:28.364
+The practice engine returned 3 rows across 2 columns.
+
+32
+00:02:28.364 --> 00:02:33.475
+In one returned row, order id is 104, and customer id is 3.
+
+33
+00:02:33.475 --> 00:02:37.092
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:37.092 --> 00:02:42.630
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:42.630 --> 00:02:46.610
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:46.610 --> 00:02:53.951
+Changing the input data may change values and row counts without changing the intended definition of the metric.

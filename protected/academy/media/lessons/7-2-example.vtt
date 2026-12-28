@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.111
+Arjun wants exactly two featured items in the fictional stationery category.
+
+2
+00:00:05.111 --> 00:00:08.515
+Notebook costs eight; pen and marker each cost five.
+
+3
+00:00:08.515 --> 00:00:11.632
+A smaller product identifier should win any tie.
+
+4
+00:00:11.750 --> 00:00:17.394
+Maya ranks rows within each category, ordering price descending then identifier ascending.
+
+5
+00:00:17.394 --> 00:00:20.926
+A common table expression calculates unique positions.
+
+6
+00:00:20.926 --> 00:00:24.577
+The outer query keeps rows whose position is at most two.
+
+7
+00:00:24.625 --> 00:00:27.218
+Notebook ranks first and pen ranks second.
+
+8
+00:00:27.218 --> 00:00:30.665
+Marker ties on price but has a larger identifier.
+
+9
+00:00:30.665 --> 00:00:36.236
+ROW_NUMBER matches the requirement for exactly two products when enough products exist.
+
+10
+00:00:36.250 --> 00:00:39.761
+Rank catalog prices and compare RANK with DENSE_RANK.
+
+11
+00:00:39.761 --> 00:00:46.450
+The visible fixture may have no price ties, but a second fixture can demonstrate why testing ties matters.
+
+12
+00:00:46.450 --> 00:00:55.145
+For the highest-paid employee per department, ROW_NUMBER with salary descending then employee ID gives exactly one representative.
+
+13
+00:00:55.145 --> 00:01:00.853
+If business wants all tied highest employees, rank by salary alone and filter rank one.
+
+14
+00:01:00.853 --> 00:01:05.207
+Do not add employee ID to the ranking key when ties should be preserved.
+
+15
+00:01:05.250 --> 00:01:08.078
+Both functions give tied prices the same rank.
+
+16
+00:01:08.078 --> 00:01:10.586
+RANK may leave gaps, DENSE_RANK does not.
+
+17
+00:01:10.586 --> 00:01:12.262
+Read the query on the board.
+
+18
+00:01:12.262 --> 00:01:19.049
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+19
+00:01:19.125 --> 00:01:24.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+20
+00:01:24.620 --> 00:01:30.434
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:30.434 --> 00:01:32.836
+Choose output expressions and their order.
+
+22
+00:01:32.836 --> 00:01:35.664
+Aliases clarify what each expression means.
+
+23
+00:01:35.664 --> 00:01:39.869
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:39.875 --> 00:01:43.428
+The practice engine returned 10 rows across 5 columns.
+
+25
+00:01:43.428 --> 00:01:53.424
+In one returned row, product id is 4, and name is Keyboard, and price is 2200, and price rank is 1, and dense price rank is 1.
+
+26
+00:01:53.424 --> 00:01:57.042
+This panel shows a preview, not necessarily the full result.
+
+27
+00:01:57.042 --> 00:02:02.719
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:02.750 --> 00:02:08.885
+ROW_NUMBER gives one deterministic winner per department; the smallest ID breaks a salary tie.
+
+29
+00:02:08.885 --> 00:02:10.561
+Read the query on the board.
+
+30
+00:02:10.561 --> 00:02:17.347
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+31
+00:02:17.375 --> 00:02:22.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+32
+00:02:22.870 --> 00:02:29.516
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+33
+00:02:29.516 --> 00:02:33.582
+A separate logical window is maintained for each partition key.
+
+34
+00:02:33.582 --> 00:02:36.623
+The input rows remain individual output rows.
+
+35
+00:02:36.623 --> 00:02:42.438
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+36
+00:02:42.438 --> 00:02:47.975
+A common table expression names an intermediate stage for this SQL statement.
+
+37
+00:02:47.975 --> 00:02:50.431
+Check its grain before later references.
+
+38
+00:02:50.500 --> 00:02:54.075
+The practice engine returned 5 rows across 4 columns.
+
+39
+00:02:54.075 --> 00:03:02.663
+In one returned row, employee id is 3, and name is Tara, and department is Engineering, and salary is 95000.
+
+40
+00:03:02.663 --> 00:03:06.280
+This panel shows a preview, not necessarily the full result.
+
+41
+00:03:06.280 --> 00:03:11.957
+If the query has no outer ordering clause, the displayed first row is not a promised order.

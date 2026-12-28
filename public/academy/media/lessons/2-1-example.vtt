@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.871
+Arjun needs products priced at least five hundred.
+
+2
+00:00:02.871 --> 00:00:09.709
+In these fictional prices, three hundred fails while exactly five hundred and seven hundred meet the requirement.
+
+3
+00:00:09.709 --> 00:00:11.781
+At least includes the boundary.
+
+4
+00:00:11.875 --> 00:00:15.343
+Maya writes WHERE price greater than or equal to five hundred.
+
+5
+00:00:15.343 --> 00:00:23.154
+Numeric literals need no quotes, and the equals part matters because the business includes items priced exactly five hundred.
+
+6
+00:00:23.250 --> 00:00:26.569
+The fictional result includes products twelve and thirteen.
+
+7
+00:00:26.569 --> 00:00:30.527
+Product eleven is absent because its price is below the threshold.
+
+8
+00:00:30.527 --> 00:00:34.327
+All three product rows still exist in the original table.
+
+9
+00:00:34.375 --> 00:00:39.934
+Maya counts the unfiltered population before examining eligible completed orders.
+
+10
+00:00:39.934 --> 00:00:46.346
+This provides a consistency check: the number retained by the filter cannot exceed the source population.
+
+11
+00:00:46.346 --> 00:00:53.035
+The line value expression uses quantity times the historical unit price, not the current catalog price.
+
+12
+00:00:53.035 --> 00:00:58.146
+Check a line with value exactly at the threshold and compare it with another just below.
+
+13
+00:00:58.146 --> 00:01:03.119
+Be explicit about whether a threshold applies per item, per line or per order.
+
+14
+00:01:03.125 --> 00:01:07.809
+Only the completed state qualifies; pending and cancelled orders do not.
+
+15
+00:01:07.809 --> 00:01:09.485
+Read the query on the board.
+
+16
+00:01:09.485 --> 00:01:16.272
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:16.375 --> 00:01:21.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:21.870 --> 00:01:28.516
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:28.516 --> 00:01:30.918
+Choose output expressions and their order.
+
+20
+00:01:30.918 --> 00:01:33.746
+Aliases clarify what each expression means.
+
+21
+00:01:33.746 --> 00:01:37.951
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:38.000 --> 00:01:41.831
+The practice engine returned 15 rows across 3 columns.
+
+23
+00:01:41.831 --> 00:01:51.763
+In one returned row, order id is 101, and order date is 2026-01-03, and status is completed.
+
+24
+00:01:51.763 --> 00:01:55.380
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:55.380 --> 00:02:01.057
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:02:01.125 --> 00:02:04.828
+The expression tests each line item value individually.
+
+27
+00:02:04.828 --> 00:02:06.504
+Read the query on the board.
+
+28
+00:02:06.504 --> 00:02:13.290
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:13.375 --> 00:02:18.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:18.870 --> 00:02:25.516
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+31
+00:02:25.516 --> 00:02:27.918
+Choose output expressions and their order.
+
+32
+00:02:27.918 --> 00:02:30.746
+Aliases clarify what each expression means.
+
+33
+00:02:30.746 --> 00:02:34.951
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:35.000 --> 00:02:38.809
+The practice engine returned 18 rows across 4 columns.
+
+35
+00:02:38.809 --> 00:02:47.973
+In one returned row, order id is 101, and product id is 4, and quantity is 1, and unit price is 2200.
+
+36
+00:02:47.973 --> 00:02:51.591
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:51.591 --> 00:02:57.268
+If the query has no outer ordering clause, the displayed first row is not a promised order.

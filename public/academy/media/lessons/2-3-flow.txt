@@ -1,0 +1,46 @@
+A LIKE pattern match
+Unit 2 · 2-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Read the pattern
+The pattern percent a percent searches for text containing a. The first wildcard allows any leading characters and the second allows any trailing characters, including no characters on either side.
+
+[00:00:12.125] Test sample names
+In these fictional names, Maya and Arjun match the pattern because each contains that letter, using SQLite's ordinary ASCII case insensitive LIKE behavior. Dev has no letter a and fails.
+
+[00:00:24.750] Output of WHERE
+The final filter keeps names matching the text pattern. Unlike exact equality it allows partial text. A NULL name would yield unknown and would not qualify for the result.
+SQL:
+SELECT product_id, name FROM products WHERE
+name LIKE '%a%';
+
+[00:00:35.500] Trace the transformation
+A row enters a missingness gate first. NULL is routed to the unknown path; known text enters the pattern check. Percent symbols around a literal allow characters on both sides, so it expresses contains. An underscore restricts the match to exactly one character for each underscore. The path terminates with either true or false for known text, whereas unknown remains a third possibility.
+
+[00:00:59.000] Try a changed business requirement
+Locate missing cities and known cities beginning with D. Read the new requirement and predict how the query must change. Handle unknown values and prefix matching as distinct branches.
+
+[00:01:10.125] Solve the new requirement
+Handle unknown values and prefix matching as distinct branches. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT customer_id,city FROM customers WHERE city IS NULL OR city LIKE 'D%' ORDER BY customer_id;
+
+[00:01:26.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:54.375] Run the new query · visible fixture
+The practice engine returned 4 rows across 2 columns. In one returned row, customer id is 1, and city is Delhi. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'city']
+1 | Delhi
+4 | Delhi
+8 | NULL
+10 | Delhi
+
+[00:02:11.250] Check robustness · alternate fixture
+The practice engine returned 5 rows across 2 columns. In one returned row, customer id is 3, and city is Delhi. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'city']
+3 | Delhi
+4 | Delhi
+8 | NULL
+10 | Delhi
+11 | Delhi

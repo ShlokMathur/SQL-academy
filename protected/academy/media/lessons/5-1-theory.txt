@@ -1,0 +1,35 @@
+Matching relational keys
+Unit 5 · 5-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Relationships and INNER JOIN. Our learning objectives are: Identify primary and foreign keys. Match rows using ON. Predict one-to-many result grain.
+
+[00:00:10.625] Why relations exist
+A store does not need to repeat the customer name and city in every order record. It stores one customer row, then references customer_id on orders. That is a relational relationship: a primary key identifies a row, and a foreign key refers to the key in another table. A join reconstructs the information you need for a question without permanently duplicating it across the source tables.
+
+[00:00:34.875] Why split tables?
+Imagine copying a customer name and address into every purchase record. A single address change could require many edits. Relational databases store customers separately and connect orders using identifiers.
+
+[00:00:48.375] Reading INNER JOIN
+INNER JOIN returns matching row pairs. In SELECT o.order_id,c.name FROM orders AS o INNER JOIN customers AS c ON o.customer_id=c.customer_id, each qualifying order joins to the customer with the same ID. Customer rows without orders and order rows without a matching customer do not appear. JOIN without an explicit type is generally interpreted as INNER JOIN. Use aliases to avoid ambiguity when both tables share column names.
+
+[00:01:19.000] Match identifiers
+An inner join pairs rows whenever the condition after on is true. Aliases clarify which table supplies each field, especially when both contain a column with the same name.
+SQL:
+SELECT o.order_id,c.name
+FROM orders o
+JOIN customers c
+ ON o.customer_id=c.customer_id;
+
+[00:01:29.750] One-to-one, one-to-many and many-to-many
+If every order has exactly one customer, each order matches one customer row. But one customer can match many orders. Joining customers as the left table does not make the output one row per customer, because matching child rows multiply it. A many-to-many relationship frequently uses a bridge table such as order_items, connecting orders with products. Know the grain before aggregating.
+
+[00:01:54.250] Check for unexpected results
+Run SELECT COUNT(*) on each source and the joined result; counts can increase or decrease. A missing ON condition yields a Cartesian product, pairing each left row with every right row. Matching on customer name instead of ID can accidentally combine different people with the same name. Match stable keys and, for composite keys, include all necessary key columns. Never assume matching column names alone prove a valid relationship.
+
+[00:02:22.125] Result grain
+Customer one might have three orders, so that customer’s name appears three times in the joined result. The output represents matching order rows, not one row per customer.
+
+[00:02:32.750] Professional reasoning · avoid common mistakes
+INNER JOIN keeps matching row combinations based on the join predicate. A parent can match many child rows, so the resulting cardinality is not necessarily one row per parent. Explicit table aliases clarify which IDs refer to which entity. Joining with the wrong condition may return rows that look plausible but are unrelated. Before combining, inspect key definitions, uniqueness and expected match counts.

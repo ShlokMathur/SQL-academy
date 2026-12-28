@@ -1,0 +1,45 @@
+Schema, types and NULL
+Unit 1 · 1-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Schema, data types and NULL. Our learning objectives are: Read a table schema. Distinguish numeric, text and date data. Understand missing values without confusing them with zero.
+
+[00:00:12.250] A schema is a contract
+Imagine a blank admission form. Every student receives a form with the same fields even though each fills in different information. A schema is the database version of that form: it defines the column names, declared types and rules. A schema can describe more than tables, but start by focusing on what each table stores and what each row means.
+
+[00:00:33.625] A schema is a contract · continued
+Knowing the schema prevents typos such as asking for a customer_email column when the database actually stores customer_id, name, city and signup_date. A data dictionary adds business definitions to the technical schema.
+
+[00:00:48.375] The blank form
+Zara calls a schema the blank form that every record follows. It defines the column names, declared types and rules, making a table easier to inspect and understand.
+
+[00:00:59.000] Types tell us what data means
+INTEGER represents whole numbers, REAL represents decimal numeric values, and TEXT stores character sequences. Dates in this course are represented as ISO text such as 2026-01-05 rather than a dedicated DATE storage class. SQLite is flexible about storage and uses type affinity: a declared column type influences storage but is not always a rigid restriction.
+
+[00:01:26.750] Types tell us what data means · continued
+A numeric product price can be multiplied by quantity; a string name is usually displayed, compared or searched. A postal code should often be text despite containing digits, because arithmetic on it is pointless and leading zeros can matter.
+
+[00:01:42.375] Types and affinity
+SQLite can store whole numbers, real numbers and text values. Declared column types guide how values are stored through affinity, but inspect actual values whenever stored behavior surprises you.
+
+[00:01:55.125] NULL means the value is unknown or absent
+A customer may have no recorded city. SQL uses NULL to represent missing or unknown information. NULL is not the number 0, the empty string or the four-character word NULL. A price of zero describes a free product, while NULL means its price is not recorded or known. Treating both as identical can make a business report misleading.
+
+[00:02:16.500] NULL means the value is unknown or absent · continued
+NULL supports special checks and behaves differently in calculations; we will learn those in later lessons. Look for missingness without inventing values.
+
+[00:02:25.625] Inspect a table instead of guessing
+SQLite provides PRAGMA table_info(table_name) to list a table’s columns, declared types, not-null indicators, defaults and primary-key positions. This is a SQLite-specific introspection command; other databases expose similar information using information_schema or DESCRIBE. The typeof(expression) function reveals SQLite’s actual runtime storage class for a particular value. A declared REAL column can yield a real storage class, but a NULL cell still has storage class null.
+
+[00:02:58.625] Inspect a table instead of guessing · continued
+Use these tools when a calculation or comparison behaves unexpectedly.
+
+[00:03:03.875] Missing is unknown
+A product with price zero is free, while a product with NULL price has no known price. Never replace missing values with zero without a clear business definition allowing that substitution.
+
+[00:03:15.500] Professional reasoning · avoid common mistakes
+The schema is a contract between writers and readers of data. It describes expected columns, types and rules. SQLite has dynamic typing, so a declared type gives affinity rather than universally prohibiting other stored types. Inspect actual values when arithmetic produces surprising results. Compare an unknown city with an empty string: both may need cleaning, but one represents a missing value and one is a known string of length zero.
+
+[00:03:44.125] Professional reasoning · avoid common mistakes · continued
+A zero price is another known value; substituting zero for unknown prices can understate a total and hide a missingness problem.

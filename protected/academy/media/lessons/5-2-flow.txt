@@ -1,0 +1,44 @@
+ON versus WHERE
+Unit 5 · 5-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Three different buyers
+Customer one completed an order. Customer two has a pending order. Customer three has no orders. The reporting rule asks for every customer, with completed orders counted when available.
+
+[00:00:11.875] Restrict the match
+Adding completed status inside the left join on clause means customer two has no qualifying match, and so does customer three. Both buyers remain with null order ID values.
+
+[00:00:23.500] What WHERE changes
+If instead the completed status condition is in where, buyers two and three are removed. The report now hides non-completers. Always ask whether the filter is for matching or retention.
+
+[00:00:34.375] Trace the transformation
+Each left row enters a matching gate. Matching children produce pairs; if none qualify, the system emits one NULL-extended row for that parent. Now aggregate by parent ID. Counting the right-side key counts only matched children. Moving a right-side filter from ON to WHERE adds a later gate and may drop the NULL-extended row. This is a change in population, not a stylistic rewrite.
+
+[00:00:58.125] Try a changed business requirement
+Count pending orders while retaining every customer. Read the new requirement and predict how the query must change. Status belongs inside ON to keep customers with no pending orders.
+
+[00:01:09.375] Solve the new requirement
+Status belongs inside ON to keep customers with no pending orders. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT c.customer_id,COUNT(o.order_id) AS pending_orders FROM customers c LEFT JOIN orders o ON c.customer_id=o.customer_id AND o.status='pending' GROUP BY c.customer_id ORDER BY c.customer_id;
+
+[00:01:26.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:54.875] Run the new query · visible fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, customer id is 1, and pending orders is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'pending_orders']
+1 | 0
+2 | 0
+3 | 1
+4 | 0
+5 | 0
+
+[00:02:12.375] Check robustness · alternate fixture
+The practice engine returned 11 rows across 2 columns. In one returned row, customer id is 1, and pending orders is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'pending_orders']
+1 | 0
+2 | 0
+3 | 1
+4 | 0
+5 | 0

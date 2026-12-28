@@ -1,0 +1,4 @@
+# Replace this example hostname with your purchased domain, after DNS resolves.
+sql.example.com {
+  reverse_proxy 127.0.0.1:8080
+}

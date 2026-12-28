@@ -1,0 +1,30 @@
+Revenue versus cash
+Unit 10 · 10-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Time-based revenue and reconciliation. Our learning objectives are: Separate transaction date from order date. Build daily or monthly payment summaries. Reconcile one-to-many relationships.
+
+[00:00:12.750] Pick the right date
+The date on an order represents ordering activity. The date on a payment represents cash collection timing. A late payment could be in a different month from the order, so an order-based sales report and a cash-collection report can legitimately disagree. State whether the reporting month is based on order_date or paid_date. Never silently mix dates.
+
+[00:00:33.875] Two timelines
+An order booked in January can be paid in February. Order-based gross sales and cash collection are therefore different metrics, with distinct dates even for the same purchase.
+
+[00:00:44.625] Success and failures
+A payment table can record failed attempts as well as successes. Count successful payments by filtering status='success'. A failed payment is not collection. Multiple successful payments for one order could mean an installment, duplicate or partially paid order; in a real database, transactional identifiers and business rules are required. Our sample analysis sums the successful records as recorded.
+
+[00:01:10.875] Filter payment attempts
+Payments may include failures or multiple successes. A failed attempt contributes nothing to collected cash. Multiple successes need business rules if installments or duplicate transaction records are possible.
+
+[00:01:24.375] Control one-to-many multiplication
+If you need order sales and cash receipts next to each other, first group each fact table by order_id to one row, then join those totals to orders. If an order has no payments, LEFT JOIN keeps it. Treat a missing payment total as zero only when that is the chosen convention. Two sources represent different measures, so do not compare them without defining eligibility, tax and refund rules.
+
+[00:01:48.875] Reconcile using a difference
+Make a QA report with expected order value, successful payment amount and their difference; a nonzero difference is a candidate for investigation, not necessarily an error. A separate total by order status can show whether incomplete orders have successful payments. Include rounded values for display, not prematurely for calculation.
+
+[00:02:10.875] Investigate differences
+A difference between order value and collected money is a signal to investigate, not proof of a database bug. Timing, taxes, discounts, refunds, or partial payments may explain it.
+
+[00:02:22.625] Professional reasoning · avoid common mistakes
+Cash collections and order value are different facts that may occur in different time periods. Select payment date for collection reporting and order date for booking reporting unless definitions say otherwise. Include only qualifying payment states and keep unsuccessful attempts visible for operational metrics when appropriate. Aggregate line and payment data separately before reconciling at order grain. A difference is a signal requiring investigation, not proof of lost revenue.

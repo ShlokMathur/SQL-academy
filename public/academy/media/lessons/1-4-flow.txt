@@ -1,0 +1,51 @@
+Projection and duplicate removal
+Unit 1 · 1-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Start with records
+The starting fictional table includes three customer rows with identifiers and cities. A campaign location list needs only the city field rather than a list of all the customer records.
+Preview rows: ['customer_id', 'city']
+101 | Delhi
+102 | Delhi
+103 | Pune
+
+[00:00:11.750] Project and collapse
+The first arrow chooses city, giving Delhi, Delhi and Pune. The second collapses the repeated selected city value, leaving two distinct results. Finally the alias labels the output column.
+
+[00:00:23.375] Result and storage
+The last box contains the two unique city values without changing stored records. If additional fields were selected, uniqueness would be based on the entire selected row, not only city.
+Preview rows: ['customer_city']
+Delhi
+Pune
+
+[00:00:34.875] Trace the transformation
+Visualize the columns as vertical strips and rows as horizontal slips. Projecting a column leaves every slip in place. Renaming changes the heading only. Deduplicating compares all chosen fields. Put the same city on two slips with different dates: selecting city alone collapses them, while selecting city and date preserves both. The final uniqueness key is the selected tuple, not the original table primary key.
+
+[00:01:00.750] Try a changed business requirement
+What unique combinations of category and price exist? Read the new requirement and predict how the query must change. Selecting more fields changes the tuple compared by DISTINCT.
+
+[00:01:11.625] Solve the new requirement
+Selecting more fields changes the tuple compared by DISTINCT. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT DISTINCT category, price FROM products ORDER BY category,price;
+
+[00:01:28.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Retain one copy of each selected combination, not automatically one record per customer or entity. Define ordering at this point; a window order and an outer result order serve different purposes. Name the relation or prior query stage supplying input rows.
+
+[00:01:50.250] Run the new query · visible fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, category is Books, and price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'price']
+Books | 550
+Clothing | 650
+Clothing | 1500
+Electronics | 800
+Electronics | 1600
+
+[00:02:07.500] Check robustness · alternate fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, category is Books, and price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['category', 'price']
+Books | 550
+Clothing | 650
+Clothing | 1500
+Electronics | 800
+Electronics | 1750

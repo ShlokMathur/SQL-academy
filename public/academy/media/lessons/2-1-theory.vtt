@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.913
+In this lesson, WHERE: compare and filter rows.
+
+2
+00:00:02.913 --> 00:00:06.104
+Our learning objectives are: Choose rows using WHERE.
+
+3
+00:00:06.104 --> 00:00:07.972
+Use comparison operators.
+
+4
+00:00:07.972 --> 00:00:11.153
+Distinguish row filters from selected columns.
+
+5
+00:00:11.250 --> 00:00:14.142
+Imagine looking at every order in an online shop.
+
+6
+00:00:14.142 --> 00:00:20.341
+SELECT order_id, status decides which columns to show, but it does not choose relevant orders.
+
+7
+00:00:20.341 --> 00:00:23.126
+WHERE selects rows that satisfy your condition.
+
+8
+00:00:23.126 --> 00:00:27.277
+To see only completed orders, add WHERE status = 'completed'.
+
+9
+00:00:27.277 --> 00:00:31.909
+The result contains only matching rows and the source remains unchanged.
+
+10
+00:00:32.000 --> 00:00:40.323
+You can filter using a column that is not selected, such as asking only for product names of products costing more than 500.
+
+11
+00:00:40.375 --> 00:00:45.038
+SELECT chooses the columns to display while WHERE decides which rows qualify.
+
+12
+00:00:45.038 --> 00:00:50.566
+A product query can filter using price even when that price is not shown to the reader.
+
+13
+00:00:50.625 --> 00:00:59.810
+Use = for equality, &lt;&gt; or != for inequality, &gt; and &lt; for greater or less than, and &gt;= or &lt;= for inclusive comparisons.
+
+14
+00:00:59.810 --> 00:01:08.889
+Read the boundary carefully: price &gt; 500 excludes a product costing exactly 500; price &gt;= 500 includes it.
+
+15
+00:01:08.889 --> 00:01:16.666
+In SQL a text value is written in single quotes, such as 'completed', whereas numeric values are generally unquoted.
+
+16
+00:01:16.666 --> 00:01:21.362
+Do not confuse assignment in programming with comparison in SQL.
+
+17
+00:01:21.375 --> 00:01:24.215
+A WHERE expression is evaluated for each row.
+
+18
+00:01:24.250 --> 00:01:29.233
+A price greater than five hundred excludes a product priced exactly five hundred.
+
+19
+00:01:29.233 --> 00:01:31.869
+Greater than or equal includes that boundary.
+
+20
+00:01:31.869 --> 00:01:35.519
+Read business phrases such as above and at least carefully.
+
+21
+00:01:35.625 --> 00:01:38.304
+WHERE is not limited to literal comparisons.
+
+22
+00:01:38.304 --> 00:01:47.468
+For an order item, quantity * unit_price describes the line value, and you can request items WHERE quantity * unit_price &gt; 1000.
+
+23
+00:01:47.468 --> 00:01:53.090
+This condition calculates a value for each individual item before deciding whether to keep it.
+
+24
+00:01:53.090 --> 00:02:01.413
+Such expressions are powerful, but the question must specify the grain: the line total is not necessarily the full order total.
+
+25
+00:02:01.500 --> 00:02:05.044
+Later we will group order items to obtain order totals.
+
+26
+00:02:05.125 --> 00:02:10.001
+Always test your filter with examples just below, on and just above a threshold.
+
+27
+00:02:10.001 --> 00:02:17.437
+If your query returns no rows, inspect a few records without the filter and make sure the condition matches actual values.
+
+28
+00:02:17.437 --> 00:02:24.041
+Text comparisons can depend on case, collation and database settings; use the exact stored values first.
+
+29
+00:02:24.041 --> 00:02:28.417
+Remember that WHERE retains only rows whose predicate evaluates true.
+
+30
+00:02:28.500 --> 00:02:36.844
+NULL comparisons are not ordinary true or false comparisons, so a value that is unknown may disappear from a filtered result.
+
+31
+00:02:36.875 --> 00:02:39.170
+WHERE may calculate a value for each row.
+
+32
+00:02:39.170 --> 00:02:48.282
+Quantity multiplied by unit price gives a line value, so filtering the expression finds large item rows rather than entire orders.
+
+33
+00:02:48.375 --> 00:02:51.352
+WHERE retains rows whose condition evaluates true.
+
+34
+00:02:51.352 --> 00:02:55.311
+A predicate can compare a field, literal or computed expression.
+
+35
+00:02:55.311 --> 00:02:57.435
+It is not a command to hide a column.
+
+36
+00:02:57.435 --> 00:03:05.340
+Pay careful attention to inclusive and exclusive boundaries: at least five hundred means greater than or equal to five hundred.
+
+37
+00:03:05.340 --> 00:03:10.484
+A status string is a categorical label and must be compared using a quoted literal.
+
+38
+00:03:10.500 --> 00:03:15.345
+Check both sides of a threshold using an example that sits exactly on it.

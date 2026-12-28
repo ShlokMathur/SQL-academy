@@ -1,0 +1,42 @@
+Create trustworthy tables
+Unit 8 · 8-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, CREATE TABLE, data types and constraints. Our learning objectives are: Create a table with a specific purpose. Choose data types and constraints. Understand how primary and foreign keys protect relationships.
+
+[00:00:13.375] Define structure before entering data
+DDL stands for Data Definition Language. CREATE TABLE declares a table with named columns and their types. A table is like a filing cabinet with a prescribed form for each record. When designing an inventory table, ask which fields are essential, which identify a record, and which may be missing. In SQLite, INTEGER represents integers, REAL represents floating-point numbers, TEXT stores strings and BLOB stores binary data.
+
+[00:00:40.750] Define structure before entering data · continued
+SQLite uses type affinity and ordinary tables do not strictly enforce types in the same way as many enterprise database engines.
+
+[00:00:49.875] Define structure
+Zara defines named columns and their types before data arrives. CREATE TABLE declares this structure. Ordinary SQLite tables use type affinity rather than requiring every value to strictly match a declared type.
+
+[00:01:04.000] Primary and unique keys
+A primary key identifies one row. INTEGER PRIMARY KEY is especially useful in SQLite because it is an alias for the rowid in an ordinary rowid table. UNIQUE enforces uniqueness of a column or combination of columns. A candidate identifier should be stable rather than a mutable field such as a person’s name. Two employees might have exactly the same name, so employee_id is a better key.
+
+[00:01:30.250] Primary and unique keys · continued
+SQLite generally allows multiple NULL values in a UNIQUE constraint; use NOT NULL too if missing values are invalid.
+
+[00:01:38.375] Choose stable keys
+A primary key identifies a row. Names can repeat, so use a stable identifier. UNIQUE rejects duplicate nonmissing values, and NOT NULL requires that a value actually exists.
+
+[00:01:50.375] Constraints make mistakes harder
+NOT NULL requires a value, CHECK validates an expression and DEFAULT provides a value when a column is omitted during INSERT. CHECK(quantity >= 0) prevents negative stock quantities; if the column must never be missing, add NOT NULL because a CHECK that evaluates to NULL is not a violation in SQLite.
+
+[00:02:11.000] Constraints make mistakes harder · continued
+A foreign key refers to a parent key, such as orders.customer_id referencing customers.customer_id; enable foreign key enforcement with PRAGMA foreign_keys=ON before a transaction. Do not rely only on application-side validation.
+
+[00:02:27.500] Safe practice scope
+DDL can change or delete database structures. In the Academy editor, use a TEMP table for exercises; it exists only in the current database connection and does not alter the original dataset. In real systems, test schema changes in a non-production environment and use migrations reviewed by database maintainers. Always verify the structure and data after a change.
+
+[00:02:51.750] Safe practice scope · continued
+Other databases may support different types and syntax, so check the target dialect before porting SQLite statements.
+
+[00:02:59.500] Protect integrity
+CHECK validates conditions; DEFAULT supplies omitted values. Since NULL can pass a CHECK in SQLite, use NOT NULL when needed. Foreign keys express valid relationships and require enforcement enabled.
+
+[00:03:12.500] Professional reasoning · avoid common mistakes
+Data definition language establishes structure. A primary key identifies one row, UNIQUE prevents selected duplicate values, NOT NULL rejects missing values, and CHECK enforces a stated condition. NULL and constraints have engine-specific semantics, so explicitly specify required fields. A foreign key requires matching parent records when enforced; SQLite foreign-key enforcement must be considered separately. Use a temporary sandbox to learn structure without modifying shared source data.

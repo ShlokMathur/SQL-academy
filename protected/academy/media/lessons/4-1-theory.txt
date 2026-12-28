@@ -1,0 +1,30 @@
+Five ways to summarize
+Unit 4 · 4-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, COUNT, SUM, AVG, MIN and MAX. Our learning objectives are: Distinguish row counts from non-null counts. Calculate totals, averages and extremes. Understand a single aggregate output.
+
+[00:00:13.000] The need for aggregates
+Imagine a grocery receipt with twenty separate items. If someone asks the total bill, you do not hand them twenty individual prices; you add the money together. Likewise a database with one million order rows is useful only when you can summarize it. Aggregate functions combine values from multiple input rows to produce an answer. Without GROUP BY, all qualifying rows form one group and the result normally contains one row.
+
+[00:00:40.000] From detail to answer
+Maya has hundreds of price records. Rather than reading each one, she requests a summary. An aggregate takes a collection of qualifying rows and turns it into a useful measure.
+
+[00:00:50.500] The five functions
+COUNT(*) counts every qualifying row, including those containing missing values. COUNT(column) counts the rows where that expression is not NULL. SUM adds non-null numbers; AVG divides the sum by the number of non-null values, not necessarily all rows. MIN and MAX return extremes, and with ISO-format dates can identify the earliest and latest date. If no rows qualify, COUNT returns zero but the other four return NULL.
+
+[00:01:20.125] Choose a function
+Count tells you how many rows or values exist. Sum adds numeric values. Average measures the mean. Minimum and maximum identify the smallest and largest qualifying values.
+
+[00:01:32.000] Filtering before measuring
+A query such as SELECT COUNT(*) FROM orders WHERE status = 'completed' first discards pending and cancelled orders. The aggregate then counts the rows that survived. Thus COUNT(*) is not a count of unique buyers; customers can order repeatedly. Think carefully about what one row in the source represents, and name each metric in a way that reflects that grain.
+
+[00:01:55.625] Precision, nulls and interpretation
+For money, SUM(quantity * unit_price) adds each line amount. AVG(price) calculates an unweighted mean of catalog prices; it is not the average amount customers actually pay. Round only the final displayed result when precision matters. Do not substitute zero for a NULL price unless missing genuinely means zero. With division, multiply the numerator by 1.0 to prevent SQLite integer truncation when both inputs are integers.
+
+[00:02:26.125] Missing is not zero
+Count star includes every row. Count of a column skips missing values, as does average. When all rows are filtered out, count is zero but sum normally returns null.
+
+[00:02:36.375] Professional reasoning · avoid common mistakes
+Aggregation changes grain from individual records to a summary. COUNT star counts input rows, COUNT of a column counts non-null values, and COUNT DISTINCT counts unique non-null values. SUM, AVG, MIN and MAX usually ignore NULL; an empty eligible set has a distinct meaning, and some aggregate outputs are NULL while counts are zero. Always ask whether the metric counts rows, entities, units or amounts.

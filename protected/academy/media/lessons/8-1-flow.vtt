@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.895
+Two candidate rows arrive at a fictional inventory table.
+
+2
+00:00:03.895 --> 00:00:09.923
+One has identifier one and quantity five; the other has identifier two and negative three.
+
+3
+00:00:09.923 --> 00:00:13.061
+The table has a nonnegative quantity constraint.
+
+4
+00:00:13.125 --> 00:00:17.276
+The first candidate passes its identifier, name and quantity checks.
+
+5
+00:00:17.276 --> 00:00:19.549
+The second fails the quantity constraint.
+
+6
+00:00:19.549 --> 00:00:26.378
+Database validation protects the data regardless of which application submitted the attempted insert.
+
+7
+00:00:26.500 --> 00:00:30.949
+Insert the valid candidate separately, then attempt the invalid candidate.
+
+8
+00:00:30.949 --> 00:00:33.372
+SQLite rejects the latter statement.
+
+9
+00:00:33.372 --> 00:00:39.817
+Query the table to confirm that exactly the previously accepted, valid record remains in storage.
+
+10
+00:00:39.875 --> 00:00:43.322
+A candidate inventory record enters constraint gates.
+
+11
+00:00:43.322 --> 00:00:51.739
+First required fields must be present; then the identifier must be acceptable under its key constraint; then the quantity must meet the check
+
+12
+00:00:51.739 --> 00:00:52.583
+rule.
+
+13
+00:00:52.583 --> 00:00:55.091
+Only valid candidates reach stored rows.
+
+14
+00:00:55.091 --> 00:00:57.642
+The schema exists even when there are no rows.
+
+15
+00:00:57.642 --> 00:01:03.148
+A metadata query examines the gates themselves rather than the inventory values.
+
+16
+00:01:03.250 --> 00:01:07.486
+Create a sandbox table with nonnegative quantities, including zero.
+
+17
+00:01:07.486 --> 00:01:11.018
+Read the new requirement and predict how the query must change.
+
+18
+00:01:11.018 --> 00:01:13.974
+The zero quantity is valid and differs from NULL.
+
+19
+00:01:13.974 --> 00:01:16.323
+The check prevents negative quantities.
+
+20
+00:01:16.375 --> 00:01:19.331
+The zero quantity is valid and differs from NULL.
+
+21
+00:01:19.331 --> 00:01:21.540
+The check prevents negative quantities.
+
+22
+00:01:21.540 --> 00:01:27.419
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+23
+00:01:27.419 --> 00:01:34.078
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+24
+00:01:34.125 --> 00:01:39.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+25
+00:01:39.620 --> 00:01:45.072
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+26
+00:01:45.072 --> 00:01:48.945
+Insert the demonstration values into the temporary structure.
+
+27
+00:01:48.945 --> 00:01:51.709
+Inspect the target column order and constraints.
+
+28
+00:01:51.709 --> 00:01:57.524
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+29
+00:01:57.524 --> 00:01:59.925
+Choose output expressions and their order.
+
+30
+00:01:59.925 --> 00:02:02.893
+Aliases clarify what each expression means.
+
+31
+00:02:03.000 --> 00:02:06.425
+The practice engine returned 2 rows across 2 columns.
+
+32
+00:02:06.425 --> 00:02:10.341
+In one returned row, item id is 1, and quantity is 4.
+
+33
+00:02:10.341 --> 00:02:13.959
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:13.959 --> 00:02:19.636
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:19.750 --> 00:02:23.175
+The practice engine returned 2 rows across 2 columns.
+
+36
+00:02:23.175 --> 00:02:27.091
+In one returned row, item id is 1, and quantity is 4.
+
+37
+00:02:27.091 --> 00:02:30.709
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:30.709 --> 00:02:36.246
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+39
+00:02:36.246 --> 00:02:40.226
+This is the same SQL against a second fictional dataset.
+
+40
+00:02:40.226 --> 00:02:47.567
+Changing the input data may change values and row counts without changing the intended definition of the metric.

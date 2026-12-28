@@ -1,0 +1,52 @@
+How grouping works
+Unit 4 · 4-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A mixed employee list
+Zara receives four illustrative employees with department and salary. Three are in sales and one is in engineering. She wants salary averages per department, not a company average.
+Preview rows: ['Dept', 'Salary']
+Sales | 40
+Engineering | 90
+Sales | 50
+Sales | 60
+
+[00:00:11.250] Bucket then summarize
+Group by department partitions salaries into independent buckets. Sales contains forty, fifty and sixty; engineering contains ninety. Average calculates a separate mean for every department that appears.
+
+[00:00:24.250] Compare departments fairly
+Sales has an illustrative average of fifty, and engineering ninety. The final result contains two rows because two departments exist. It is not one row per employee anymore.
+Preview rows: ['Dept', 'AVG']
+Sales | 50
+Engineering | 90
+
+[00:00:35.125] Trace the transformation
+Sort slips into baskets labeled by the grouping key. Rows with the same status enter the same basket. Each basket independently counts or adds its values, resulting in one row for each existing key. A missing key may form its own basket. Adding another column to GROUP BY splits baskets into finer groups. This is a grain change; it modifies what a result row means.
+
+[00:00:58.000] Try a changed business requirement
+Report catalog size and minimum price per category. Read the new requirement and predict how the query must change. One row per category; price summaries refer to the product grain.
+
+[00:01:09.250] Solve the new requirement
+One row per category; price summaries refer to the product grain. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT category,COUNT(*) AS product_count,MIN(price) AS lowest FROM products GROUP BY category ORDER BY category;
+
+[00:01:25.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:52.875] Run the new query · visible fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, category is Books, and product count is 1, and lowest is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'product_count', 'lowest']
+Books | 1 | 550
+Clothing | 2 | 650
+Electronics | 3 | 800
+Grocery | 1 | 450
+Home | 2 | 300
+
+[00:02:11.875] Check robustness · alternate fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, category is Books, and product count is 1, and lowest is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['category', 'product_count', 'lowest']
+Books | 1 | 550
+Clothing | 2 | 650
+Electronics | 3 | 800
+Grocery | 1 | 450
+Home | 2 | 300

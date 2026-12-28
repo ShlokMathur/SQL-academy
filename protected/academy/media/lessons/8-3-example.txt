@@ -1,0 +1,55 @@
+Pretend wallet transfer
+Unit 8 · 8-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Initial balances
+Arjun uses fictional tokens for a transaction exercise. Wallet one holds one hundred tokens and wallet two holds forty. A transfer of twenty should preserve the combined total of one hundred forty.
+Preview rows: ['Wallet', 'Tokens']
+1 | 100
+2 | 40
+
+[00:00:12.625] Make both changes
+Zara creates a temporary table and begins a transaction. One update deducts twenty from wallet one, and another adds twenty to wallet two. She commits both statements together.
+SQL:
+CREATE TEMP TABLE wallets(id INTEGER,balance INTEGER);
+INSERT INTO wallets VALUES(1,100),(2,40);
+BEGIN;
+UPDATE wallets SET balance=balance-20 WHERE id=1;
+UPDATE wallets SET balance=balance+20 WHERE id=2;
+COMMIT; SELECT * FROM wallets;
+
+[00:00:23.250] Check the total
+The resulting balances are eighty and sixty, still totaling one hundred forty. This demonstrates the intended invariant. Real financial applications require additional concurrency controls, validation, auditability and appropriate permissions.
+Preview rows: ['Wallet', 'Tokens']
+1 | 80
+2 | 60
+
+[00:00:38.625] Analyst walkthrough
+Start inventory at ten, then change the temporary quantity inside a transaction and roll back. The final result should restore the starting value. In the wallet demonstration, debit twenty units from one temporary wallet and credit twenty to another inside the same transaction before commit. The total stays one hundred forty units. Test a failed debit as a separate case and ensure no partial update is accepted.
+
+[00:01:04.250] Worked query 1 · Rollback an inventory adjustment
+After rollback, quantity is 10 again because the update was inside the transaction. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+CREATE TEMP TABLE lab_stock(id INTEGER PRIMARY KEY,qty INTEGER); INSERT INTO lab_stock VALUES(1,10); BEGIN; UPDATE lab_stock SET qty=6 WHERE id=1; ROLLBACK; SELECT id,qty FROM lab_stock;
+
+[00:01:17.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Check the update predicate before changing the intended rows in the temporary sandbox. Open a transaction around the intended sequence of writes.
+
+[00:01:44.500] Worked query 1 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, id is 1, and qty is 10.
+Preview rows: ['id', 'qty']
+1 | 10
+
+[00:01:51.875] Worked query 2 · Commit a transfer between pretend wallets
+The final balances are 80 and 60 and the combined total is still 140. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+CREATE TEMP TABLE lab_wallets(id INTEGER PRIMARY KEY,balance INTEGER CHECK(balance>=0)); INSERT INTO lab_wallets VALUES(1,100),(2,40); BEGIN; UPDATE lab_wallets SET balance=balance-20 WHERE id=1; UPDATE lab_wallets SET balance=balance+20 WHERE id=2; COMMIT; SELECT id,balance FROM lab_wallets ORDER BY id;
+
+[00:02:06.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Check the update predicate before changing the intended rows in the temporary sandbox. Open a transaction around the intended sequence of writes.
+
+[00:02:32.625] Worked query 2 · actual practice output
+The practice engine returned 2 rows across 2 columns. In one returned row, id is 1, and balance is 80. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['id', 'balance']
+1 | 80
+2 | 60

@@ -1,0 +1,39 @@
+# SQL Academy — quick reference (SQLite)
+
+A compact reference, not an exhaustive SQL manual. Use fictional data only in the practice editor. SQL syntax differs across database engines.
+
+## Query structure
+SELECT city, COUNT(*) AS people
+FROM customers
+WHERE city IS NOT NULL
+GROUP BY city
+HAVING COUNT(*) > 1
+ORDER BY people DESC, city
+LIMIT 5;
+
+FROM/JOIN: select row sources. WHERE: filter rows. GROUP BY: establish groups. HAVING: filter aggregated groups. SELECT: choose expressions. ORDER BY: order results. LIMIT: cap result rows (SQLite).
+
+## NULL and counts
+- NULL is unknown or missing, not 0 or an empty string. Use IS NULL / IS NOT NULL.
+- COUNT(*) counts rows; COUNT(column) excludes NULL; COUNT(DISTINCT column) counts unique non-NULL values.
+- NULLIF(denominator, 0) prevents an invalid division; use a real-valued numerator for decimal division.
+- COALESCE(value, fallback) substitutes a fallback where valid for your metric.
+
+## Joins and grain
+INNER JOIN keeps matching rows. LEFT JOIN keeps every left row, filling missing right values with NULL. A one-to-many join multiplies rows; aggregate detail first when you need one row per entity.
+
+## Date boundaries
+WHERE signup_date >= '2026-01-01' AND signup_date < '2026-02-01'
+A half-open range covers January without an ambiguous last-day time boundary (for consistently encoded ISO date/timestamp strings in this SQLite fixture).
+
+## Window functions
+ROW_NUMBER() OVER (PARTITION BY city ORDER BY signup_date, customer_id) AS rn
+ROW_NUMBER is one sequence per partition; RANK ties and leaves gaps; DENSE_RANK ties and leaves no gaps. Add a deterministic tie-breaker when you need a single row.
+
+## Validate before reporting
+1. Define the question, grain, period and denominator.
+2. Inspect duplicate/NULL cases and join relationships.
+3. Compare intermediate counts; check edge cases and order.
+4. Reconcile totals with an independent definition. A query that runs is not automatically a correct metric.
+
+Source: SQL Academy original learning preview. Full course: /academy/

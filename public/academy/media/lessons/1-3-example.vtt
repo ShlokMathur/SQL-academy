@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.071
+Arjun sees two order records with customer one hundred one and asks whether they represent two people.
+
+2
+00:00:06.071 --> 00:00:13.199
+Maya explains that order identifiers distinguish purchases, while customer identifiers identify people.
+
+3
+00:00:13.250 --> 00:00:17.529
+Maya selects order ID alongside customer ID from orders.
+
+4
+00:00:17.529 --> 00:00:25.425
+Displaying both shows which order records refer to the same person without relying on customer names that might be repeated.
+
+5
+00:00:25.500 --> 00:00:32.701
+These fictional records show two orders linked to customer one hundred one and another linked to customer one hundred two.
+
+6
+00:00:32.701 --> 00:00:36.651
+Three order records therefore represent two distinct customers.
+
+7
+00:00:36.750 --> 00:00:40.879
+Follow an order to its customer, and an order item to its product.
+
+8
+00:00:40.879 --> 00:00:47.846
+Ask whether a single order can include two products; that explains why item rows repeat order identifiers.
+
+9
+00:00:47.846 --> 00:00:51.613
+If an analyst counts item rows as orders, totals inflate.
+
+10
+00:00:51.613 --> 00:00:54.825
+Inspect key uniqueness on the parent before joining.
+
+11
+00:00:54.825 --> 00:01:00.907
+The key offers a way back to a record; the relationship tells you the business meaning and cardinality.
+
+12
+00:01:01.000 --> 00:01:06.452
+Each customer_id identifies one record even if two people have the same name.
+
+13
+00:01:06.452 --> 00:01:08.128
+Read the query on the board.
+
+14
+00:01:08.128 --> 00:01:14.915
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:15.000 --> 00:01:20.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:20.495 --> 00:01:22.896
+Choose output expressions and their order.
+
+17
+00:01:22.896 --> 00:01:25.724
+Aliases clarify what each expression means.
+
+18
+00:01:25.724 --> 00:01:29.929
+Name the relation or prior query stage supplying input rows.
+
+19
+00:01:30.000 --> 00:01:33.404
+The practice engine returned 10 rows across 2 columns.
+
+20
+00:01:33.404 --> 00:01:37.491
+In one returned row, customer id is 1, and name is Aarav.
+
+21
+00:01:37.491 --> 00:01:41.108
+This panel shows a preview, not necessarily the full result.
+
+22
+00:01:41.108 --> 00:01:46.785
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+23
+00:01:46.875 --> 00:01:49.234
+Several rows may share customer_id.
+
+24
+00:01:49.234 --> 00:01:52.723
+This tells you that one customer can have multiple orders.
+
+25
+00:01:52.723 --> 00:01:54.399
+Read the query on the board.
+
+26
+00:01:54.399 --> 00:02:01.186
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:01.250 --> 00:02:06.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:06.745 --> 00:02:09.146
+Choose output expressions and their order.
+
+29
+00:02:09.146 --> 00:02:11.974
+Aliases clarify what each expression means.
+
+30
+00:02:11.974 --> 00:02:16.179
+Name the relation or prior query stage supplying input rows.
+
+31
+00:02:16.250 --> 00:02:19.846
+The practice engine returned 20 rows across 2 columns.
+
+32
+00:02:19.846 --> 00:02:25.021
+In one returned row, order id is 101, and customer id is 1.
+
+33
+00:02:25.021 --> 00:02:28.638
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:28.638 --> 00:02:34.315
+If the query has no outer ordering clause, the displayed first row is not a promised order.

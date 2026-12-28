@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.239
+Arjun wants to know how many completed orders his shop received and how many people bought.
+
+2
+00:00:05.239 --> 00:00:09.593
+Maya notices that one customer appears twice in this tiny example.
+
+3
+00:00:09.625 --> 00:00:16.570
+Maya filters to completed orders, counts the eligible rows, then counts distinct customer identifiers.
+
+4
+00:00:16.570 --> 00:00:22.717
+The same filtered population supports two separate metrics without confusing orders with people.
+
+5
+00:00:22.750 --> 00:00:25.642
+Three completed rows correspond to two buyers.
+
+6
+00:00:25.642 --> 00:00:29.366
+Customer one ordered twice, and customer three ordered once.
+
+7
+00:00:29.366 --> 00:00:35.811
+Maya reports both measures because order frequency and customer adoption answer different questions.
+
+8
+00:00:35.875 --> 00:00:44.164
+The first report counts completed orders and distinct buyers, demonstrating two business measures from the same filtered population.
+
+9
+00:00:44.164 --> 00:00:47.334
+Do not calculate the buyer count by counting orders.
+
+10
+00:00:47.334 --> 00:00:54.108
+In the second report, sum historical line values at order grain before attaching them to completed orders.
+
+11
+00:00:54.108 --> 00:00:56.851
+Check one order manually from the line table.
+
+12
+00:00:56.851 --> 00:01:04.064
+For a real business, taxes, refunds, discounts and currencies would require additional definitions and data.
+
+13
+00:01:04.125 --> 00:01:06.804
+The filter defines eligible orders first.
+
+14
+00:01:06.804 --> 00:01:09.738
+These two distinct metrics share the population.
+
+15
+00:01:09.738 --> 00:01:11.414
+Read the query on the board.
+
+16
+00:01:11.414 --> 00:01:18.201
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:18.250 --> 00:01:23.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:23.745 --> 00:01:30.391
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:30.391 --> 00:01:32.793
+Choose output expressions and their order.
+
+20
+00:01:32.793 --> 00:01:35.621
+Aliases clarify what each expression means.
+
+21
+00:01:35.621 --> 00:01:39.826
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:39.875 --> 00:01:43.407
+The practice engine returned 1 row across 2 columns.
+
+23
+00:01:43.407 --> 00:01:47.975
+In one returned row, completed orders is 15, and buyers is 6.
+
+24
+00:01:48.000 --> 00:01:50.977
+Aggregate lines at order grain before joining.
+
+25
+00:01:50.977 --> 00:01:56.579
+COALESCE means a missing line total is shown as 0 under this explicit convention.
+
+26
+00:01:56.579 --> 00:01:58.255
+Read the query on the board.
+
+27
+00:01:58.255 --> 00:02:05.041
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:02:05.125 --> 00:02:10.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:10.620 --> 00:02:16.178
+Match qualifying records while retaining each left row even when the right side has no match.
+
+30
+00:02:16.178 --> 00:02:22.825
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+31
+00:02:22.825 --> 00:02:25.248
+Create one summary row per grouping key.
+
+32
+00:02:25.248 --> 00:02:29.014
+Check that the metric uses the intended input population.
+
+33
+00:02:29.014 --> 00:02:34.552
+A common table expression names an intermediate stage for this SQL statement.
+
+34
+00:02:34.552 --> 00:02:37.008
+Check its grain before later references.
+
+35
+00:02:37.125 --> 00:02:40.870
+The practice engine returned 15 rows across 2 columns.
+
+36
+00:02:40.870 --> 00:02:47.282
+In one returned row, order id is 101, and order value is 2320.
+
+37
+00:02:47.282 --> 00:02:50.900
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:50.900 --> 00:02:56.577
+If the query has no outer ordering clause, the displayed first row is not a promised order.

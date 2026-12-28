@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.337
+Start with three fictional payroll rows.
+
+2
+00:00:02.337 --> 00:00:05.016
+Each employee has a department and salary.
+
+3
+00:00:05.016 --> 00:00:10.181
+The target report must preserve all three employees, not just the two department names.
+
+4
+00:00:10.250 --> 00:00:18.283
+Partition by department creates one Sales window containing two salaries, and one Support window containing a single salary.
+
+5
+00:00:18.283 --> 00:00:22.958
+Calculate each average separately while remembering each original record.
+
+6
+00:00:23.000 --> 00:00:26.553
+Return every employee with their department average attached.
+
+7
+00:00:26.553 --> 00:00:33.489
+There are still three rows in the result, illustrating the main difference between this calculation and a grouped report.
+
+8
+00:00:33.500 --> 00:00:39.208
+Employees remain individual cards while the window collects a selected set around each card.
+
+9
+00:00:39.208 --> 00:00:43.657
+With no partition, every employee receives the same company benchmark.
+
+10
+00:00:43.657 --> 00:00:49.387
+With department partitions, cards move into separate groups and receive their respective benchmarks.
+
+11
+00:00:49.387 --> 00:00:52.044
+Unlike GROUP BY, the cards remain visible.
+
+12
+00:00:52.044 --> 00:00:57.380
+The output now has an additional average column, but the row grain remains employee.
+
+13
+00:00:57.500 --> 00:01:00.520
+Compare salary with the minimum in the same department.
+
+14
+00:01:00.520 --> 00:01:04.052
+Read the new requirement and predict how the query must change.
+
+15
+00:01:04.052 --> 00:01:10.071
+Window aggregates preserve individual employees rather than returning one row per department.
+
+16
+00:01:10.125 --> 00:01:16.004
+Window aggregates preserve individual employees rather than returning one row per department.
+
+17
+00:01:16.004 --> 00:01:21.882
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+18
+00:01:21.882 --> 00:01:28.541
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+19
+00:01:28.625 --> 00:01:34.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+20
+00:01:34.120 --> 00:01:38.185
+A separate logical window is maintained for each partition key.
+
+21
+00:01:38.185 --> 00:01:41.226
+The input rows remain individual output rows.
+
+22
+00:01:41.226 --> 00:01:47.041
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:47.041 --> 00:01:49.442
+Choose output expressions and their order.
+
+24
+00:01:49.442 --> 00:01:52.270
+Aliases clarify what each expression means.
+
+25
+00:01:52.270 --> 00:01:56.476
+Name the relation or prior query stage supplying input rows.
+
+26
+00:01:56.500 --> 00:01:59.989
+The practice engine returned 10 rows across 4 columns.
+
+27
+00:01:59.989 --> 00:02:10.369
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and department minimum is 75000.
+
+28
+00:02:10.369 --> 00:02:13.987
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:13.987 --> 00:02:19.664
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:19.750 --> 00:02:23.239
+The practice engine returned 10 rows across 4 columns.
+
+31
+00:02:23.239 --> 00:02:33.619
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and department minimum is 75000.
+
+32
+00:02:33.619 --> 00:02:37.237
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:37.237 --> 00:02:42.774
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:42.774 --> 00:02:46.754
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:46.754 --> 00:02:54.095
+Changing the input data may change values and row counts without changing the intended definition of the metric.

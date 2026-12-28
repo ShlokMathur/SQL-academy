@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Start with an illustrative city string that includes a leading and trailing blank space.
+
+2
+00:00:04.940 --> 00:00:10.383
+These blanks may interfere with a report whose labels should all follow the same formatting rule.
+
+3
+00:00:10.500 --> 00:00:15.035
+The first arrow applies TRIM, yielding Delhi with the outer spaces removed.
+
+4
+00:00:15.035 --> 00:00:17.265
+The next applies UPPER, giving DELHI.
+
+5
+00:00:17.265 --> 00:00:22.601
+The nested expression performs those transformations on each selected city value.
+
+6
+00:00:22.625 --> 00:00:26.733
+The final query presents raw city alongside normalized city.
+
+7
+00:00:26.733 --> 00:00:35.129
+NULL inputs remain missing, and the transformations shown by the diagram occur in the result rather than permanently correcting the stored
+
+8
+00:00:35.129 --> 00:00:36.369
+database.
+
+9
+00:00:36.375 --> 00:00:41.208
+A raw text value flows through a trimming operation, then case normalization.
+
+10
+00:00:41.208 --> 00:00:45.530
+At every stage, preserve the original alongside the transformed value.
+
+11
+00:00:45.530 --> 00:00:52.859
+If an input is NULL, route through an explicit missingness branch before concatenation when a display label requires it.
+
+12
+00:00:52.859 --> 00:00:59.710
+The result is a reproducible report transformation, not an irreversible modification of source records.
+
+13
+00:00:59.750 --> 00:01:02.493
+Create two-letter uppercase labels for display.
+
+14
+00:01:02.493 --> 00:01:06.025
+Read the new requirement and predict how the query must change.
+
+15
+00:01:06.025 --> 00:01:07.445
+Labels can collide.
+
+16
+00:01:07.445 --> 00:01:11.117
+Preserve IDs as the actual record identifiers.
+
+17
+00:01:11.125 --> 00:01:12.545
+Labels can collide.
+
+18
+00:01:12.545 --> 00:01:16.077
+Preserve IDs as the actual record identifiers.
+
+19
+00:01:16.077 --> 00:01:21.956
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:21.956 --> 00:01:28.614
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:28.625 --> 00:01:34.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:34.120 --> 00:01:39.934
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:39.934 --> 00:01:42.336
+Choose output expressions and their order.
+
+24
+00:01:42.336 --> 00:01:45.164
+Aliases clarify what each expression means.
+
+25
+00:01:45.164 --> 00:01:49.369
+Name the relation or prior query stage supplying input rows.
+
+26
+00:01:49.375 --> 00:01:52.864
+The practice engine returned 10 rows across 3 columns.
+
+27
+00:01:52.864 --> 00:01:58.252
+In one returned row, customer id is 1, and name is Aarav, and label is AA.
+
+28
+00:01:58.252 --> 00:02:01.870
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:01.870 --> 00:02:07.547
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:07.625 --> 00:02:11.370
+The practice engine returned 11 rows across 3 columns.
+
+31
+00:02:11.370 --> 00:02:16.758
+In one returned row, customer id is 1, and name is Aarav, and label is AA.
+
+32
+00:02:16.758 --> 00:02:20.376
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:20.376 --> 00:02:25.913
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:25.913 --> 00:02:29.893
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:29.893 --> 00:02:37.234
+Changing the input data may change values and row counts without changing the intended definition of the metric.

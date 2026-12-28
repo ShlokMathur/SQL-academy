@@ -1,0 +1,42 @@
+Window frames
+Unit 7 · 7-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Running totals and window frames. Our learning objectives are: Calculate a cumulative total. Understand the difference between ROWS and RANGE. Build a rolling moving average.
+
+[00:00:11.250] A running total answers “so far”
+A finance team reviewing monthly revenue often wants the total revenue up to each date rather than the separate revenue for that date. In SQL, SUM(amount) OVER(ORDER BY paid_date) accumulates earlier rows in the sequence. For a daily result, first aggregate successful payments into one row per day, then apply a cumulative window on those daily totals. This prevents multiple payment rows on the same day from producing misleading daily report rows.
+
+[00:00:40.250] Running versus daily
+Daily revenue describes money collected on a particular date. Cumulative revenue describes the total so far. Aggregate at daily grain before applying an ordered window sum across dates.
+
+[00:00:52.000] Order and frame are distinct
+Window ORDER BY establishes the sequence. A frame defines which rows in that sequence are visible to each calculation. A cumulative frame is ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. Starting at the first row and ending at the current row creates a growing sum. A rolling frame such as ROWS BETWEEN 2 PRECEDING AND CURRENT ROW sees at most three records.
+
+[00:01:14.875] Order and frame are distinct · continued
+It refers to rows, not calendar days; if a date is missing, a three-row window could span more than three days.
+
+[00:01:21.875] Frame boundaries
+The frame identifies which rows each calculation sees. Unbounded preceding through current row gives a running total. Two preceding through current row gives up to three observed records.
+SQL:
+ROWS BETWEEN 2 PRECEDING
+AND CURRENT ROW
+
+[00:01:33.250] Why the default frame can surprise you
+When an ordered aggregate window has no explicit frame, SQLite defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. RANGE includes peer rows having the same window ORDER BY values; so two payments on the same date can appear to jump together in a running total. Explicit ROWS with a stable tiebreaker gives a step-by-step accumulation.
+
+[00:01:55.375] Why the default frame can surprise you · continued
+Use the daily-aggregated dataset when the desired grain is a day, and a payment_id tie-breaker if the grain is an individual payment.
+
+[00:02:04.125] Partitions reset your calculation
+Use PARTITION BY customer_id if each customer needs their own cumulative purchase history, or PARTITION BY department for a cumulative payroll by employee order. Without it, the sum continues across all rows. Always ask “Should the total reset?” and “Is the frame about records or time?” A two-step CTE clarifies grouping before windowing.
+
+[00:02:27.125] Partitions reset your calculation · continued
+Finally, consider NULL amounts: SUM ignores NULL, and when there are no non-NULL values it returns NULL rather than zero.
+
+[00:02:35.625] The default frame
+A row is not necessarily a calendar day. SQLite defaults to RANGE for ordered aggregate windows, including equal ordering peers. Specify ROWS and stable ordering for precise row-by-row totals.
+
+[00:02:48.500] Professional reasoning · avoid common mistakes
+A running sum has a window order and a frame. An explicit ROWS frame defines preceding rows and current row, whereas RANGE frames have peer/value semantics that can behave differently under ties. A rolling three-record average is not automatically three calendar days. Aggregate to one row per date first for daily metrics, and use a complete date series when missing dates should count as zero. Window partitions reset the calculation.

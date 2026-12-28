@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.071
+Maya is calculating a percentage from successful outcomes divided by eligible outcomes.
+
+2
+00:00:06.071 --> 00:00:13.796
+The illustrative population has no records, so both counts are zero and the percentage is mathematically undefined.
+
+3
+00:00:13.875 --> 00:00:17.471
+The first arrow applies NULLIF to the denominator and zero.
+
+4
+00:00:17.471 --> 00:00:19.979
+Because they match, the function returns NULL.
+
+5
+00:00:19.979 --> 00:00:25.272
+The division then yields NULL rather than suggesting a meaningful or measurable rate.
+
+6
+00:00:25.375 --> 00:00:29.163
+The final result displays the undefined percentage as NULL.
+
+7
+00:00:29.163 --> 00:00:34.530
+Do not interpret it as zero percent, because there was no eligible population to measure.
+
+8
+00:00:34.530 --> 00:00:38.159
+The defensive NULLIF pattern works across many dialects.
+
+9
+00:00:38.250 --> 00:00:46.219
+A date moves through a parsing gate and into two routes: one derives its reporting label and one applies a calendar modifier.
+
+10
+00:00:46.219 --> 00:00:52.098
+A reference date and event date move into an elapsed-days calculation with a documented sign.
+
+11
+00:00:52.098 --> 00:00:56.099
+A ratio calculation first sends its denominator through NULLIF.
+
+12
+00:00:56.099 --> 00:01:02.277
+When zero, the final arithmetic has no numeric result; when nonzero, divide like normal.
+
+13
+00:01:02.277 --> 00:01:05.629
+The output carries enough context to interpret it honestly.
+
+14
+00:01:05.750 --> 00:01:08.983
+Schedule a follow-up thirty calendar days after signup.
+
+15
+00:01:08.983 --> 00:01:12.515
+Read the new requirement and predict how the query must change.
+
+16
+00:01:12.515 --> 00:01:17.361
+Use a day modifier rather than adding a month, because calendar month lengths differ.
+
+17
+00:01:17.375 --> 00:01:22.080
+Use a day modifier rather than adding a month, because calendar month lengths differ.
+
+18
+00:01:22.080 --> 00:01:27.959
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:27.959 --> 00:01:34.618
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:34.625 --> 00:01:40.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:40.120 --> 00:01:45.934
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:45.934 --> 00:01:48.336
+Choose output expressions and their order.
+
+23
+00:01:48.336 --> 00:01:51.164
+Aliases clarify what each expression means.
+
+24
+00:01:51.164 --> 00:01:55.369
+Name the relation or prior query stage supplying input rows.
+
+25
+00:01:55.375 --> 00:01:58.864
+The practice engine returned 10 rows across 3 columns.
+
+26
+00:01:58.864 --> 00:02:11.634
+In one returned row, customer id is 1, and signup date is 2026-01-01, and followup is 2026-01-31.
+
+27
+00:02:11.634 --> 00:02:15.251
+This panel shows a preview, not necessarily the full result.
+
+28
+00:02:15.251 --> 00:02:20.928
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:02:21.000 --> 00:02:24.745
+The practice engine returned 11 rows across 3 columns.
+
+30
+00:02:24.745 --> 00:02:37.515
+In one returned row, customer id is 1, and signup date is 2026-01-01, and followup is 2026-01-31.
+
+31
+00:02:37.515 --> 00:02:41.132
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:41.132 --> 00:02:46.669
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:46.669 --> 00:02:50.649
+This is the same SQL against a second fictional dataset.
+
+34
+00:02:50.649 --> 00:02:57.991
+Changing the input data may change values and row counts without changing the intended definition of the metric.

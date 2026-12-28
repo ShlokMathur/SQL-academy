@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.425
+Arjun wants salaries compared with department averages.
+
+2
+00:00:03.425 --> 00:00:09.645
+His illustrative Sales employees earn forty and sixty, while Support has one employee earning thirty.
+
+3
+00:00:09.645 --> 00:00:11.675
+Keep all three records visible.
+
+4
+00:00:11.750 --> 00:00:17.842
+Maya selects names and salaries, then calculates average salary over a partition by department.
+
+5
+00:00:17.842 --> 00:00:23.477
+The window does not combine records, so individual salaries remain available for comparison.
+
+6
+00:00:23.500 --> 00:00:26.499
+Both Sales employees receive benchmark fifty.
+
+7
+00:00:26.499 --> 00:00:28.132
+Support receives thirty.
+
+8
+00:00:28.132 --> 00:00:35.111
+Ben earns more than the Sales average, and Arjun sees that fact directly without losing any employee records.
+
+9
+00:00:35.125 --> 00:00:40.364
+Compare each employee's salary to the company average without collapsing the employee rows.
+
+10
+00:00:40.364 --> 00:00:44.898
+The second query changes the benchmark to an average within each department.
+
+11
+00:00:44.898 --> 00:00:48.622
+Verify one department manually from the displayed salaries.
+
+12
+00:00:48.622 --> 00:00:55.824
+Because the benchmark repeats alongside each employee, do not sum repeated averages when building a department report.
+
+13
+00:00:55.824 --> 00:01:00.861
+A window function is different from a grouped aggregate even when both use AVG.
+
+14
+00:01:00.875 --> 00:01:07.778
+The AVG result appears beside each employee; it is identical on each row because there is no partition.
+
+15
+00:01:07.778 --> 00:01:09.454
+Read the query on the board.
+
+16
+00:01:09.454 --> 00:01:16.240
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:16.250 --> 00:01:21.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:21.745 --> 00:01:27.559
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+19
+00:01:27.559 --> 00:01:29.961
+Choose output expressions and their order.
+
+20
+00:01:29.961 --> 00:01:32.789
+Aliases clarify what each expression means.
+
+21
+00:01:32.789 --> 00:01:36.994
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:37.000 --> 00:01:40.489
+The practice engine returned 10 rows across 4 columns.
+
+23
+00:01:40.489 --> 00:01:51.445
+In one returned row, employee id is 1, and name is Nisha, and salary is 120000, and company avg is 72500.
+
+24
+00:01:51.445 --> 00:01:55.063
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:55.063 --> 00:02:00.740
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:02:00.750 --> 00:02:02.981
+Each department has its own average.
+
+27
+00:02:02.981 --> 00:02:07.259
+ORDER BY at the end controls display rather than partition membership.
+
+28
+00:02:07.259 --> 00:02:08.935
+Read the query on the board.
+
+29
+00:02:08.935 --> 00:02:15.722
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:15.750 --> 00:02:21.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:21.245 --> 00:02:25.310
+A separate logical window is maintained for each partition key.
+
+32
+00:02:25.310 --> 00:02:28.351
+The input rows remain individual output rows.
+
+33
+00:02:28.351 --> 00:02:34.166
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+34
+00:02:34.166 --> 00:02:36.567
+Choose output expressions and their order.
+
+35
+00:02:36.567 --> 00:02:39.395
+Aliases clarify what each expression means.
+
+36
+00:02:39.395 --> 00:02:43.601
+Name the relation or prior query stage supplying input rows.
+
+37
+00:02:43.625 --> 00:02:47.114
+The practice engine returned 10 rows across 4 columns.
+
+38
+00:02:47.114 --> 00:03:00.332
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and dept avg is 81666.67.
+
+39
+00:03:00.332 --> 00:03:03.949
+This panel shows a preview, not necessarily the full result.
+
+40
+00:03:03.949 --> 00:03:09.626
+If the query has no outer ordering clause, the displayed first row is not a promised order.

@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.167
+In this lesson, WHERE versus HAVING.
+
+2
+00:00:02.167 --> 00:00:06.296
+Our learning objectives are: Apply row predicates before grouping.
+
+3
+00:00:06.296 --> 00:00:08.271
+Filter group metrics with HAVING.
+
+4
+00:00:08.271 --> 00:00:10.364
+Read logical query order.
+
+5
+00:00:10.375 --> 00:00:13.523
+Imagine sorting shopping receipts into city folders.
+
+6
+00:00:13.523 --> 00:00:18.356
+A WHERE rule says ignore cancelled receipts before placing anything in a folder.
+
+7
+00:00:18.356 --> 00:00:22.763
+A HAVING rule says keep only folders containing at least three receipts.
+
+8
+00:00:22.763 --> 00:00:28.364
+WHERE filters individual source rows; HAVING filters the grouped result after aggregation.
+
+9
+00:00:28.364 --> 00:00:34.660
+Do not confuse the two, even if both clauses use comparison operators such as &gt;=.
+
+10
+00:00:34.750 --> 00:00:37.621
+Maya sorts receipts into folders by customer.
+
+11
+00:00:37.621 --> 00:00:44.770
+Where tells her which receipts are allowed into a folder, such as completed orders only, before any counting takes place.
+
+12
+00:00:44.875 --> 00:00:53.698
+A simplified logical sequence for a typical query is FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY and LIMIT.
+
+13
+00:00:53.698 --> 00:00:58.808
+SQL is written with SELECT first but interpreted according to its dependencies.
+
+14
+00:00:58.808 --> 00:01:05.519
+COUNT(*) has no group result to evaluate at WHERE time, so WHERE COUNT(*) &gt; 2 is invalid.
+
+15
+00:01:05.519 --> 00:01:09.328
+HAVING COUNT(*) &gt; 2 works after groups are created.
+
+16
+00:01:09.328 --> 00:01:15.752
+Database optimizers may execute a different physical plan without changing the logical result.
+
+17
+00:01:15.875 --> 00:01:20.708
+Having evaluates each finished folder, after its aggregate has been calculated.
+
+18
+00:01:20.708 --> 00:01:27.196
+A rule such as at least two completed orders belongs here because no single order knows its group count.
+
+19
+00:01:27.250 --> 00:01:36.350
+If you count completed orders per customer and retain customers with multiple completed orders, use WHERE status = 'completed' followed by GROUP
+
+20
+00:01:36.350 --> 00:01:40.629
+BY customer_id then HAVING COUNT(*) &gt;= 2.
+
+21
+00:01:40.629 --> 00:01:44.822
+Without WHERE, the metric includes all statuses, changing the result.
+
+22
+00:01:44.822 --> 00:01:54.669
+Replacing HAVING COUNT(*) with WHERE status or a row identifier is not equivalent: no individual row knows how many sibling rows share its
+
+23
+00:01:54.669 --> 00:01:55.781
+customer.
+
+24
+00:01:55.875 --> 00:01:58.532
+HAVING works on one output group at a time.
+
+25
+00:01:58.532 --> 00:02:04.155
+To identify total spend greater than a limit, write HAVING SUM(amount) &gt; a_limit.
+
+26
+00:02:04.155 --> 00:02:13.447
+Avoid copying non-aggregate row conditions into HAVING; even where SQLite allows it, the expression may evaluate a representative group row
+
+27
+00:02:13.447 --> 00:02:15.422
+rather than every original row.
+
+28
+00:02:15.422 --> 00:02:24.619
+COUNT(*) and SUM(1) are similar on non-empty groups, but COUNT(*) expresses your intended row count most directly.
+
+29
+00:02:24.625 --> 00:02:28.434
+Read from and where first, then group by, then having, then select.
+
+30
+00:02:28.434 --> 00:02:37.440
+The database may optimize execution differently, but the logical distinction prevents invalid aggregate conditions and inflated metrics.
+
+31
+00:02:37.500 --> 00:02:40.307
+WHERE filters individual rows before grouping.
+
+32
+00:02:40.307 --> 00:02:43.689
+HAVING filters groups after aggregate computation.
+
+33
+00:02:43.689 --> 00:02:50.848
+Use WHERE for conditions such as completed status; use HAVING for thresholds such as at least two completed orders.
+
+34
+00:02:50.848 --> 00:02:52.759
+Both can be used in one query.
+
+35
+00:02:52.759 --> 00:02:58.211
+Mixing their purposes can alter the qualifying population or lead to invalid syntax.
+
+36
+00:02:58.211 --> 00:03:05.019
+Write the business definition in words, emphasizing whether the condition applies to each record or to the group.

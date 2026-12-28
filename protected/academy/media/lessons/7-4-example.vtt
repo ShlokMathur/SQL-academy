@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.849
+Arjun wants to understand repeat purchases.
+
+2
+00:00:02.849 --> 00:00:07.384
+Fictional customer ten places orders on January first, fourth and tenth.
+
+3
+00:00:07.384 --> 00:00:12.101
+We will calculate elapsed days between consecutive orders for that customer.
+
+4
+00:00:12.125 --> 00:00:16.788
+Maya partitions orders by customer and sorts by date and identifier.
+
+5
+00:00:16.788 --> 00:00:24.172
+LAG retrieves the previous order date, then Julian day subtraction calculates elapsed days between the two dates.
+
+6
+00:00:24.250 --> 00:00:27.761
+The first order has no previous order, so its gap is NULL.
+
+7
+00:00:27.761 --> 00:00:32.445
+January fourth is three days later and January tenth is six days later.
+
+8
+00:00:32.445 --> 00:00:34.858
+Comparisons stay customer-specific.
+
+9
+00:00:34.875 --> 00:00:40.434
+The order history example uses customer partition and date plus order ID ordering.
+
+10
+00:00:40.434 --> 00:00:44.968
+The first order has NULL previous date, and the second gets its preceding order.
+
+11
+00:00:44.968 --> 00:00:47.839
+Check this within a customer whose dates are visible.
+
+12
+00:00:47.839 --> 00:00:55.638
+In daily revenue comparison, previous means the previous recorded payment date, not yesterday if no payment was recorded.
+
+13
+00:00:55.638 --> 00:01:00.376
+A NULL previous amount or a zero denominator makes growth undefined.
+
+14
+00:01:00.500 --> 00:01:05.248
+The first order in each customer’s sequence has NULL previous_date and days_since.
+
+15
+00:01:05.248 --> 00:01:06.924
+Read the query on the board.
+
+16
+00:01:06.924 --> 00:01:13.711
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:13.750 --> 00:01:19.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:19.245 --> 00:01:23.310
+A separate logical window is maintained for each partition key.
+
+19
+00:01:23.310 --> 00:01:26.351
+The input rows remain individual output rows.
+
+20
+00:01:26.351 --> 00:01:32.166
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:32.166 --> 00:01:37.703
+A common table expression names an intermediate stage for this SQL statement.
+
+22
+00:01:37.703 --> 00:01:40.019
+Check its grain before later references.
+
+23
+00:01:40.019 --> 00:01:42.421
+Choose output expressions and their order.
+
+24
+00:01:42.421 --> 00:01:45.389
+Aliases clarify what each expression means.
+
+25
+00:01:45.500 --> 00:01:49.181
+The practice engine returned 20 rows across 5 columns.
+
+26
+00:01:49.181 --> 00:02:02.100
+In one returned row, customer id is 1, and order id is 101, and order date is 2026-01-03, and previous date is NULL, and days since
+
+27
+00:02:02.100 --> 00:02:03.029
+is NULL.
+
+28
+00:02:03.029 --> 00:02:06.647
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:06.647 --> 00:02:12.324
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:12.375 --> 00:02:14.840
+Previous recorded date revenue is used.
+
+31
+00:02:14.840 --> 00:02:17.114
+Missing calendar dates are not filled in.
+
+32
+00:02:17.114 --> 00:02:18.790
+Read the query on the board.
+
+33
+00:02:18.790 --> 00:02:25.576
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+34
+00:02:25.625 --> 00:02:31.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+35
+00:02:31.120 --> 00:02:37.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+36
+00:02:37.766 --> 00:02:40.189
+Create one summary row per grouping key.
+
+37
+00:02:40.189 --> 00:02:43.956
+Check that the metric uses the intended input population.
+
+38
+00:02:43.956 --> 00:02:49.770
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+39
+00:02:49.770 --> 00:02:55.308
+A common table expression names an intermediate stage for this SQL statement.
+
+40
+00:02:55.308 --> 00:02:57.764
+Check its grain before later references.
+
+41
+00:02:57.875 --> 00:03:01.770
+The practice engine returned 14 rows across 4 columns.
+
+42
+00:03:01.770 --> 00:03:13.622
+In one returned row, paid date is 2026-01-03, and revenue is 3380, and prev is NULL, and growth pct is NULL.
+
+43
+00:03:13.622 --> 00:03:17.239
+This panel shows a preview, not necessarily the full result.
+
+44
+00:03:17.239 --> 00:03:22.916
+If the query has no outer ordering clause, the displayed first row is not a promised order.

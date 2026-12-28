@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.663
+An illustrative training table has Asha at seventy and Ben at sixty-five.
+
+2
+00:00:04.663 --> 00:00:06.680
+Ben needs ten additional points.
+
+3
+00:00:06.680 --> 00:00:12.315
+Preview identifier two with a SELECT before changing values in the temporary table.
+
+4
+00:00:12.375 --> 00:00:15.502
+Update the matching record by adding ten to its score.
+
+5
+00:00:15.502 --> 00:00:17.604
+The WHERE predicate isolates Ben.
+
+6
+00:00:17.604 --> 00:00:23.900
+If we removed the predicate, both scores would change, which violates the intended business requirement.
+
+7
+00:00:24.000 --> 00:00:27.617
+Asha remains at seventy, and Ben now has seventy-five.
+
+8
+00:00:27.617 --> 00:00:30.723
+The correct output demonstrates the targeted change.
+
+9
+00:00:30.723 --> 00:00:36.400
+For real production work, retain a tested rollback strategy and appropriate write permissions.
+
+10
+00:00:36.500 --> 00:00:41.120
+The script first establishes a temporary table, then inserts complete rows.
+
+11
+00:00:41.120 --> 00:00:47.148
+UPDATE sends only rows whose predicate passes through a modification gate; all other rows remain.
+
+12
+00:00:47.148 --> 00:00:51.555
+DELETE removes the selected candidate rows from the temporary table.
+
+13
+00:00:51.555 --> 00:00:54.489
+A verification SELECT returns the current state.
+
+14
+00:00:54.489 --> 00:01:01.319
+In production, the preview, transaction, backup and review stages are as important as the syntax itself.
+
+15
+00:01:01.375 --> 00:01:05.291
+Update one cart row and delete another in a temporary sandbox.
+
+16
+00:01:05.291 --> 00:01:08.823
+Read the new requirement and predict how the query must change.
+
+17
+00:01:08.823 --> 00:01:16.122
+Verify that each DML predicate identifies the intended row and that only the remaining item is returned.
+
+18
+00:01:16.125 --> 00:01:23.284
+Verify that each DML predicate identifies the intended row and that only the remaining item is returned.
+
+19
+00:01:23.284 --> 00:01:29.162
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:29.162 --> 00:01:35.821
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:35.875 --> 00:01:41.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:41.370 --> 00:01:46.822
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+23
+00:01:46.822 --> 00:01:50.695
+Insert the demonstration values into the temporary structure.
+
+24
+00:01:50.695 --> 00:01:53.459
+Inspect the target column order and constraints.
+
+25
+00:01:53.459 --> 00:01:58.783
+Check the update predicate before changing the intended rows in the temporary sandbox.
+
+26
+00:01:58.783 --> 00:02:04.802
+Verify the delete predicate so the demonstration only removes the intended temporary record.
+
+27
+00:02:04.875 --> 00:02:08.407
+The practice engine returned 1 row across 2 columns.
+
+28
+00:02:08.407 --> 00:02:12.036
+In one returned row, id is 2, and quantity is 5.
+
+29
+00:02:12.125 --> 00:02:15.657
+The practice engine returned 1 row across 2 columns.
+
+30
+00:02:15.657 --> 00:02:19.146
+In one returned row, id is 2, and quantity is 5.
+
+31
+00:02:19.146 --> 00:02:23.126
+This is the same SQL against a second fictional dataset.
+
+32
+00:02:23.126 --> 00:02:30.468
+Changing the input data may change values and row counts without changing the intended definition of the metric.

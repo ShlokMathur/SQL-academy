@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.449
+Arjun requests a printable list of customer identifiers and names.
+
+2
+00:00:04.449 --> 00:00:11.065
+He does not need every available field, so Maya knows which table to read and which columns to select.
+
+3
+00:00:11.125 --> 00:00:14.721
+Maya writes SELECT customer ID, name FROM customers.
+
+4
+00:00:14.721 --> 00:00:19.128
+The comma separates the two output columns, and FROM specifies the table.
+
+5
+00:00:19.128 --> 00:00:22.842
+This query reads all customer rows without changing any.
+
+6
+00:00:22.875 --> 00:00:26.791
+The fictional rows show Asha and Dev with separate identifiers.
+
+7
+00:00:26.791 --> 00:00:34.132
+The selected columns are narrower than the original table, but all the available customer rows remain in the result.
+
+8
+00:00:34.250 --> 00:00:40.577
+Maya first asks which business entity the report is about, then inspects the columns rather than guessing.
+
+9
+00:00:40.577 --> 00:00:47.074
+She could select every column while exploring, but a smaller projection is easier to review and safer to share.
+
+10
+00:00:47.074 --> 00:00:53.007
+Keep the identifier even when the requested label is a person's name, since names may repeat.
+
+11
+00:00:53.125 --> 00:01:02.054
+If the second example shows the same customer identifier several times, that is not automatically a defect; the query is at order grain.
+
+12
+00:01:02.054 --> 00:01:05.897
+Compare the row counts before claiming any data quality issue.
+
+13
+00:01:06.000 --> 00:01:07.783
+Read the column headers first.
+
+14
+00:01:07.783 --> 00:01:14.067
+For every result row, identify the customer’s identifier, name, location and signup date.
+
+15
+00:01:14.067 --> 00:01:16.276
+The original table is unchanged.
+
+16
+00:01:16.276 --> 00:01:17.952
+Read the query on the board.
+
+17
+00:01:17.952 --> 00:01:24.739
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:24.750 --> 00:01:30.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:30.245 --> 00:01:32.646
+Choose output expressions and their order.
+
+20
+00:01:32.646 --> 00:01:35.474
+Aliases clarify what each expression means.
+
+21
+00:01:35.474 --> 00:01:39.679
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:39.750 --> 00:01:43.239
+The practice engine returned 10 rows across 4 columns.
+
+23
+00:01:43.239 --> 00:01:53.641
+In one returned row, customer id is 1, and name is Aarav, and city is Delhi, and signup date is 2026-01-01.
+
+24
+00:01:53.641 --> 00:01:57.258
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:57.258 --> 00:02:02.935
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:02:03.000 --> 00:02:05.337
+The output has three selected columns.
+
+27
+00:02:05.337 --> 00:02:13.115
+Compare the meaning of customer_id with order_id: the first identifies the person, the second identifies the order.
+
+28
+00:02:13.115 --> 00:02:14.791
+Read the query on the board.
+
+29
+00:02:14.791 --> 00:02:21.577
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:21.625 --> 00:02:27.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:27.120 --> 00:02:29.521
+Choose output expressions and their order.
+
+32
+00:02:29.521 --> 00:02:32.349
+Aliases clarify what each expression means.
+
+33
+00:02:32.349 --> 00:02:36.554
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:36.625 --> 00:02:40.221
+The practice engine returned 20 rows across 3 columns.
+
+35
+00:02:40.221 --> 00:02:47.102
+In one returned row, order id is 101, and customer id is 1, and status is completed.
+
+36
+00:02:47.102 --> 00:02:50.720
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:50.720 --> 00:02:56.397
+If the query has no outer ordering clause, the displayed first row is not a promised order.

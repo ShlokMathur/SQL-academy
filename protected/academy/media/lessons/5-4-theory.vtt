@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.785
+In this lesson, Joining without double counting.
+
+2
+00:00:02.785 --> 00:00:05.485
+Our learning objectives are: Spot fanout.
+
+3
+00:00:05.485 --> 00:00:07.140
+Aggregate before joining.
+
+4
+00:00:07.140 --> 00:00:09.212
+Use reconciliation tests.
+
+5
+00:00:09.250 --> 00:00:13.337
+Imagine order 10 has two item lines and three payment records.
+
+6
+00:00:13.337 --> 00:00:20.367
+Joining all three tables by order_id yields six rows: each item pairs with each payment for that order.
+
+7
+00:00:20.367 --> 00:00:26.310
+Summing item quantity repeats items three times; summing payment amounts repeats payments twice.
+
+8
+00:00:26.310 --> 00:00:27.751
+This is called fanout.
+
+9
+00:00:27.751 --> 00:00:36.181
+The joins can be syntactically valid and still produce wildly wrong revenue, making fanout a dangerous business analytics mistake.
+
+10
+00:00:36.250 --> 00:00:43.345
+An order with two item records and three payment attempts can become six rows when both children are joined directly.
+
+11
+00:00:43.345 --> 00:00:47.273
+Each item pairs with each payment, multiplying both measures.
+
+12
+00:00:47.375 --> 00:00:52.400
+Decide whether you need one row per order, customer or product before joining.
+
+13
+00:00:52.400 --> 00:00:58.834
+If a key is unique on one side and repeated on the other, matching rows multiply at the repeated side.
+
+14
+00:00:58.834 --> 00:01:03.176
+When both child tables repeat the key, a many-to-many output may appear.
+
+15
+00:01:03.176 --> 00:01:13.130
+COUNT(DISTINCT o.order_id) may fix an order count, but SUM(DISTINCT p.amount) is not a general correction; two legitimately equal payments would
+
+16
+00:01:13.130 --> 00:01:14.818
+collapse into one amount.
+
+17
+00:01:14.875 --> 00:01:18.343
+Count distinct order ID may repair one order count.
+
+18
+00:01:18.343 --> 00:01:27.455
+But sum distinct on payment amounts could incorrectly drop two independent payments of equal value, undercounting legitimate collected revenue.
+
+19
+00:01:27.500 --> 00:01:32.419
+A safe solution is to first compute each metric at the desired join grain.
+
+20
+00:01:32.419 --> 00:01:42.351
+For item value per order: SELECT order_id,SUM(quantity*unit_price) AS line_value FROM order_items GROUP BY order_id.
+
+21
+00:01:42.351 --> 00:01:52.795
+For successful payment amount per order: SELECT order_id,SUM(amount) AS paid_value FROM payments WHERE status='success' GROUP BY order_id.
+
+22
+00:01:52.795 --> 00:01:55.921
+Join these unique-order summary tables to orders.
+
+23
+00:01:55.921 --> 00:01:59.977
+The one-to-one summary joins no longer multiply the metrics.
+
+24
+00:02:00.000 --> 00:02:02.359
+Check that grouped summary keys are unique.
+
+25
+00:02:02.359 --> 00:02:11.224
+Compare the total of item_value in your joined report with the independent sum from order_items under the same filters; do the analogous check
+
+26
+00:02:11.224 --> 00:02:12.495
+for payment amount.
+
+27
+00:02:12.495 --> 00:02:18.821
+Use COALESCE(amount,0) when an unmatched summary genuinely represents zero recorded amounts.
+
+28
+00:02:18.821 --> 00:02:26.653
+Note that revenue based on items and money collected are different business measures, even if both are denominated in currency.
+
+29
+00:02:26.750 --> 00:02:32.479
+Summarize items at order ID grain and payments at order ID grain independently.
+
+30
+00:02:32.479 --> 00:02:35.969
+Then join both unique order summaries to the orders table.
+
+31
+00:02:35.969 --> 00:02:39.129
+This prevents unwanted combinations of details.
+
+32
+00:02:39.250 --> 00:02:45.321
+A fanout occurs when independently repeating child relations are joined at a shared parent key.
+
+33
+00:02:45.321 --> 00:02:54.037
+If an order has two lines and three payment attempts, the combination has six rows; summing line values now repeats each line three times.
+
+34
+00:02:54.037 --> 00:03:00.683
+DISTINCT monetary amounts is not a general repair because legitimate rows may share the same number.
+
+35
+00:03:00.683 --> 00:03:05.721
+Aggregate each child to the intended grain before joining independent summaries.

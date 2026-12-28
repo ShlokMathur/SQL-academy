@@ -1,0 +1,36 @@
+Safe row mutations
+Unit 8 · 8-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, INSERT, UPDATE and DELETE. Our learning objectives are: Insert, modify and delete records. Use precise WHERE filters. Preview mutation targets and verify results.
+
+[00:00:11.875] DML changes records, not structure
+Data Manipulation Language includes INSERT, UPDATE and DELETE. INSERT creates new rows. UPDATE changes values in existing rows. DELETE removes existing records. In contrast CREATE and ALTER are structural operations. Begin with a simple record-level action in a temporary table. In production, writes are typically protected by permissions, transactions, auditing and application rules, and should be carried out only by authorized users.
+
+[00:00:40.000] Three commands
+INSERT adds records, UPDATE changes existing values, and DELETE removes records. These are data manipulation operations. CREATE TABLE instead defines structure. Practice changes in a disposable database first.
+
+[00:00:54.250] INSERT with a column list
+INSERT INTO table(column1,column2) VALUES(value1,value2) is safer than relying on a table’s implicit column order. A missing column uses its default or NULL if allowed. If the target has a NOT NULL constraint and no default, omitting it fails. When copying data from a SELECT, verify the selected columns align in count and meaning with the destination columns. An INSERT operation may add multiple rows with one statement.
+
+[00:01:22.625] Specify target columns
+An explicit INSERT column list makes the statement easier to read and safer when table definitions evolve. Values must align with the specified columns, and omitted values must be permitted.
+SQL:
+INSERT INTO lab_cart(id,item,quantity)
+VALUES(1,'Tea',2);
+
+[00:01:35.000] UPDATE and DELETE need a scope
+UPDATE lab_table SET amount=80 WHERE id=1 changes only matching rows. Without WHERE it changes every row. DELETE FROM lab_table WHERE id=1 removes matching rows; without WHERE it removes every row in that table. Before executing a write, run a SELECT using exactly the same WHERE condition and inspect the result. Verify the targeted identifiers and the expected number of rows. In production, also handle concurrent changes and business rules.
+
+[00:02:06.500] NULLs and verification
+Predicates involving NULL require care: WHERE city IS NULL finds missing cities but WHERE city = NULL finds no matches. UPDATE can compute new values using existing values such as quantity=quantity+2; if quantity were NULL, the arithmetic result would also be NULL. After each mutation, run a SELECT to check outcome.
+
+[00:02:28.000] NULLs and verification · continued
+The training editor starts with sandbox data, so it is safe to demonstrate changes in temporary tables without risking actual customer data.
+
+[00:02:37.000] Scope the change
+Without WHERE, an UPDATE or DELETE targets all rows. Preview the same filter using SELECT, verify the matching identifiers and expected count, then execute the authorized write and verify the result.
+
+[00:02:50.625] Professional reasoning · avoid common mistakes
+INSERT creates rows, UPDATE modifies selected rows, and DELETE removes selected rows. Explicit target columns make inserts easier to review. A missing WHERE in UPDATE or DELETE can affect every record, so preview the intended predicate through SELECT in production and follow approval procedures. An arithmetic update using a NULL field generally remains NULL, so define how unknown values should be treated. Practice all writes only in temporary sandbox tables.

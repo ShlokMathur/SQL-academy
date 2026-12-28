@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.633
+Zara has three orders.
+
+2
+00:00:01.633 --> 00:00:08.173
+One received two successful attempts, another received a failure only, and the last has no attempts.
+
+3
+00:00:08.173 --> 00:00:10.779
+The report must count paid orders once each.
+
+4
+00:00:10.875 --> 00:00:19.143
+For every order, execute a correlated existence check looking for any payment whose order key matches and whose status is success.
+
+5
+00:00:19.143 --> 00:00:22.495
+Return one logical flag for the entire order.
+
+6
+00:00:22.500 --> 00:00:27.227
+The first order receives flag one, and the remaining orders receive flag zero.
+
+7
+00:00:27.227 --> 00:00:33.971
+Summing flags counts one order with successful payment, while counting every order gives a denominator of three.
+
+8
+00:00:34.000 --> 00:00:40.369
+Translate a stakeholder request into a definition block: entity, metric, scope and acceptance check.
+
+9
+00:00:40.369 --> 00:00:45.416
+Employees flow into department baskets for headcount and average recorded salary.
+
+10
+00:00:45.416 --> 00:00:50.761
+Orders independently enter an existence gate checking qualifying payment attempts.
+
+11
+00:00:50.761 --> 00:00:53.483
+Group the Boolean indicators by order status.
+
+12
+00:00:53.483 --> 00:01:00.035
+The output feeds a business recommendation only after reviewing data limits and validating the result.
+
+13
+00:01:00.125 --> 00:01:05.044
+Report team size and employees with no manager recorded by department.
+
+14
+00:01:05.044 --> 00:01:08.576
+Read the new requirement and predict how the query must change.
+
+15
+00:01:08.576 --> 00:01:17.581
+Missing manager does not automatically mean an invalid record: it may legitimately describe a top-level employee or need investigation.
+
+16
+00:01:17.625 --> 00:01:26.490
+Missing manager does not automatically mean an invalid record: it may legitimately describe a top-level employee or need investigation.
+
+17
+00:01:26.490 --> 00:01:32.369
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+18
+00:01:32.369 --> 00:01:39.028
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+19
+00:01:39.125 --> 00:01:44.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+20
+00:01:44.620 --> 00:01:47.042
+Create one summary row per grouping key.
+
+21
+00:01:47.042 --> 00:01:50.809
+Check that the metric uses the intended input population.
+
+22
+00:01:50.809 --> 00:01:55.002
+Evaluate the branches in written order, taking the first matching result.
+
+23
+00:01:55.002 --> 00:02:00.817
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:02:00.817 --> 00:02:03.218
+Choose output expressions and their order.
+
+25
+00:02:03.218 --> 00:02:06.186
+Aliases clarify what each expression means.
+
+26
+00:02:06.250 --> 00:02:09.846
+The practice engine returned 5 rows across 3 columns.
+
+27
+00:02:09.846 --> 00:02:16.130
+In one returned row, department is Engineering, and employees is 3, and no manager is 0.
+
+28
+00:02:16.130 --> 00:02:19.747
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:19.747 --> 00:02:25.425
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:25.500 --> 00:02:29.096
+The practice engine returned 5 rows across 3 columns.
+
+31
+00:02:29.096 --> 00:02:35.380
+In one returned row, department is Engineering, and employees is 3, and no manager is 0.
+
+32
+00:02:35.380 --> 00:02:38.997
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:38.997 --> 00:02:44.535
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:44.535 --> 00:02:48.515
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:48.515 --> 00:02:55.856
+Changing the input data may change values and row counts without changing the intended definition of the metric.

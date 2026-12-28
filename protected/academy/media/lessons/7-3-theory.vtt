@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.913
+In this lesson, Running totals and window frames.
+
+2
+00:00:02.913 --> 00:00:06.488
+Our learning objectives are: Calculate a cumulative total.
+
+3
+00:00:06.488 --> 00:00:09.167
+Understand the difference between ROWS and RANGE.
+
+4
+00:00:09.167 --> 00:00:11.175
+Build a rolling moving average.
+
+5
+00:00:11.250 --> 00:00:19.283
+A finance team reviewing monthly revenue often wants the total revenue up to each date rather than the separate revenue for that date.
+
+6
+00:00:19.283 --> 00:00:25.823
+In SQL, SUM(amount) OVER(ORDER BY paid_date) accumulates earlier rows in the sequence.
+
+7
+00:00:25.823 --> 00:00:34.262
+For a daily result, first aggregate successful payments into one row per day, then apply a cumulative window on those daily totals.
+
+8
+00:00:34.262 --> 00:00:40.195
+This prevents multiple payment rows on the same day from producing misleading daily report rows.
+
+9
+00:00:40.250 --> 00:00:44.123
+Daily revenue describes money collected on a particular date.
+
+10
+00:00:44.123 --> 00:00:47.250
+Cumulative revenue describes the total so far.
+
+11
+00:00:47.250 --> 00:00:51.925
+Aggregate at daily grain before applying an ordered window sum across dates.
+
+12
+00:00:52.000 --> 00:00:54.679
+Window ORDER BY establishes the sequence.
+
+13
+00:00:54.679 --> 00:00:59.469
+A frame defines which rows in that sequence are visible to each calculation.
+
+14
+00:00:59.469 --> 00:01:04.239
+A cumulative frame is ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+
+15
+00:01:04.239 --> 00:01:08.645
+Starting at the first row and ending at the current row creates a growing sum.
+
+16
+00:01:08.645 --> 00:01:14.792
+A rolling frame such as ROWS BETWEEN 2 PRECEDING AND CURRENT ROW sees at most three records.
+
+17
+00:01:14.875 --> 00:01:21.875
+It refers to rows, not calendar days; if a date is missing, a three-row window could span more than three days.
+
+18
+00:01:21.875 --> 00:01:25.343
+The frame identifies which rows each calculation sees.
+
+19
+00:01:25.343 --> 00:01:28.960
+Unbounded preceding through current row gives a running total.
+
+20
+00:01:28.960 --> 00:01:33.230
+Two preceding through current row gives up to three observed records.
+
+21
+00:01:33.250 --> 00:01:41.283
+When an ordered aggregate window has no explicit frame, SQLite defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+
+22
+00:01:41.283 --> 00:01:50.405
+RANGE includes peer rows having the same window ORDER BY values; so two payments on the same date can appear to jump together in a running total.
+
+23
+00:01:50.405 --> 00:01:55.293
+Explicit ROWS with a stable tiebreaker gives a step-by-step accumulation.
+
+24
+00:01:55.375 --> 00:02:04.082
+Use the daily-aggregated dataset when the desired grain is a day, and a payment_id tie-breaker if the grain is an individual payment.
+
+25
+00:02:04.125 --> 00:02:14.334
+Use PARTITION BY customer_id if each customer needs their own cumulative purchase history, or PARTITION BY department for a cumulative payroll by
+
+26
+00:02:14.334 --> 00:02:15.562
+employee order.
+
+27
+00:02:15.562 --> 00:02:18.369
+Without it, the sum continues across all rows.
+
+28
+00:02:18.369 --> 00:02:27.033
+Always ask “Should the total reset?” and “Is the frame about records or time?” A two-step CTE clarifies grouping before windowing.
+
+29
+00:02:27.125 --> 00:02:35.512
+Finally, consider NULL amounts: SUM ignores NULL, and when there are no non-NULL values it returns NULL rather than zero.
+
+30
+00:02:35.625 --> 00:02:38.325
+A row is not necessarily a calendar day.
+
+31
+00:02:38.325 --> 00:02:43.884
+SQLite defaults to RANGE for ordered aggregate windows, including equal ordering peers.
+
+32
+00:02:43.884 --> 00:02:48.473
+Specify ROWS and stable ordering for precise row-by-row totals.
+
+33
+00:02:48.500 --> 00:02:51.221
+A running sum has a window order and a frame.
+
+34
+00:02:51.221 --> 00:03:01.111
+An explicit ROWS frame defines preceding rows and current row, whereas RANGE frames have peer/value semantics that can behave differently under
+
+35
+00:03:01.111 --> 00:03:02.083
+ties.
+
+36
+00:03:02.083 --> 00:03:06.639
+A rolling three-record average is not automatically three calendar days.
+
+37
+00:03:06.639 --> 00:03:14.181
+Aggregate to one row per date first for daily metrics, and use a complete date series when missing dates should count as zero.
+
+38
+00:03:14.181 --> 00:03:17.064
+Window partitions reset the calculation.

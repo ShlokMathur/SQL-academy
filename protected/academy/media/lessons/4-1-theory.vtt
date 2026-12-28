@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.340
+In this lesson, COUNT, SUM, AVG, MIN and MAX.
+
+2
+00:00:03.340 --> 00:00:07.597
+Our learning objectives are: Distinguish row counts from non-null counts.
+
+3
+00:00:07.597 --> 00:00:10.447
+Calculate totals, averages and extremes.
+
+4
+00:00:10.447 --> 00:00:12.967
+Understand a single aggregate output.
+
+5
+00:00:13.000 --> 00:00:16.297
+Imagine a grocery receipt with twenty separate items.
+
+6
+00:00:16.297 --> 00:00:22.368
+If someone asks the total bill, you do not hand them twenty individual prices; you add the money together.
+
+7
+00:00:22.368 --> 00:00:28.225
+Likewise a database with one million order rows is useful only when you can summarize it.
+
+8
+00:00:28.225 --> 00:00:33.571
+Aggregate functions combine values from multiple input rows to produce an answer.
+
+9
+00:00:33.571 --> 00:00:39.931
+Without GROUP BY, all qualifying rows form one group and the result normally contains one row.
+
+10
+00:00:40.000 --> 00:00:42.188
+Maya has hundreds of price records.
+
+11
+00:00:42.188 --> 00:00:45.123
+Rather than reading each one, she requests a summary.
+
+12
+00:00:45.123 --> 00:00:50.437
+An aggregate takes a collection of qualifying rows and turns it into a useful measure.
+
+13
+00:00:50.500 --> 00:00:56.165
+COUNT(*) counts every qualifying row, including those containing missing values.
+
+14
+00:00:56.165 --> 00:00:59.932
+COUNT(column) counts the rows where that expression is not NULL.
+
+15
+00:00:59.932 --> 00:01:08.072
+SUM adds non-null numbers; AVG divides the sum by the number of non-null values, not necessarily all rows.
+
+16
+00:01:08.072 --> 00:01:15.273
+MIN and MAX return extremes, and with ISO-format dates can identify the earliest and latest date.
+
+17
+00:01:15.273 --> 00:01:20.055
+If no rows qualify, COUNT returns zero but the other four return NULL.
+
+18
+00:01:20.125 --> 00:01:23.209
+Count tells you how many rows or values exist.
+
+19
+00:01:23.209 --> 00:01:25.077
+Sum adds numeric values.
+
+20
+00:01:25.077 --> 00:01:26.646
+Average measures the mean.
+
+21
+00:01:26.646 --> 00:01:31.876
+Minimum and maximum identify the smallest and largest qualifying values.
+
+22
+00:01:32.000 --> 00:01:40.225
+A query such as SELECT COUNT(*) FROM orders WHERE status = 'completed' first discards pending and cancelled orders.
+
+23
+00:01:40.225 --> 00:01:43.117
+The aggregate then counts the rows that survived.
+
+24
+00:01:43.117 --> 00:01:48.719
+Thus COUNT(*) is not a count of unique buyers; customers can order repeatedly.
+
+25
+00:01:48.719 --> 00:01:55.548
+Think carefully about what one row in the source represents, and name each metric in a way that reflects that grain.
+
+26
+00:01:55.625 --> 00:02:00.373
+For money, SUM(quantity * unit_price) adds each line amount.
+
+27
+00:02:00.373 --> 00:02:08.257
+AVG(price) calculates an unweighted mean of catalog prices; it is not the average amount customers actually pay.
+
+28
+00:02:08.257 --> 00:02:12.194
+Round only the final displayed result when precision matters.
+
+29
+00:02:12.194 --> 00:02:17.070
+Do not substitute zero for a NULL price unless missing genuinely means zero.
+
+30
+00:02:17.070 --> 00:02:26.012
+With division, multiply the numerator by 1.0 to prevent SQLite integer truncation when both inputs are integers.
+
+31
+00:02:26.125 --> 00:02:28.078
+Count star includes every row.
+
+32
+00:02:28.078 --> 00:02:31.504
+Count of a column skips missing values, as does average.
+
+33
+00:02:31.504 --> 00:02:36.264
+When all rows are filtered out, count is zero but sum normally returns null.
+
+34
+00:02:36.375 --> 00:02:40.419
+Aggregation changes grain from individual records to a summary.
+
+35
+00:02:40.419 --> 00:02:48.538
+COUNT star counts input rows, COUNT of a column counts non-null values, and COUNT DISTINCT counts unique non-null values.
+
+36
+00:02:48.538 --> 00:02:58.939
+SUM, AVG, MIN and MAX usually ignore NULL; an empty eligible set has a distinct meaning, and some aggregate outputs are NULL while counts are
+
+37
+00:02:58.939 --> 00:02:59.847
+zero.
+
+38
+00:02:59.847 --> 00:03:04.458
+Always ask whether the metric counts rows, entities, units or amounts.

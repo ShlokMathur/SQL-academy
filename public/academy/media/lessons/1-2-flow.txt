@@ -1,0 +1,47 @@
+Declared type to actual value
+Unit 1 · 1-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Schema first
+Begin with the declared price column, which has REAL affinity in this dataset. The declaration describes storage preference, but it does not prove that every recorded cell contains a known numeric value.
+
+[00:00:12.250] Two example cells
+The illustrated cells differ: one contains forty nine point five, while another is NULL. The first is a known price; the second is unknown rather than a free product.
+Preview rows: ['price', 'storage']
+49.5 | real
+NULL | null
+
+[00:00:22.500] Inspect and interpret
+The diagram applies typeof to each stored value. Compare the declared type with the runtime storage class and investigate unexpected results before reporting a price or making an arithmetic calculation.
+
+[00:00:35.625] Trace the transformation
+Imagine three cells flowing through a type check: a valid decimal, a missing value and a text label. The schema gate tells you what the column is meant to hold, while the runtime gate identifies the class of each cell. Route suspicious strings to a review queue. Do not fix unknowns by silently converting them to zero. A safe pipeline preserves the raw value, classifies it, then applies an explicit business-approved transformation.
+
+[00:01:02.250] Try a changed business requirement
+Identify actual storage classes for city values. Read the new requirement and predict how the query must change. NULL is a separate storage class. Displaying an unknown city does not repair its source value.
+
+[00:01:15.125] Solve the new requirement
+NULL is a separate storage class. Displaying an unknown city does not repair its source value. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT city, typeof(city) AS stored_type FROM customers;
+
+[00:01:33.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:48.500] Run the new query · visible fixture
+The practice engine returned 10 rows across 2 columns. In one returned row, city is Delhi, and stored type is text. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['city', 'stored_type']
+Delhi | text
+Mumbai | text
+Bangalore | text
+Delhi | text
+Pune | text
+
+[00:02:05.000] Check robustness · alternate fixture
+The practice engine returned 11 rows across 2 columns. In one returned row, city is Pune, and stored type is text. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['city', 'stored_type']
+Pune | text
+Mumbai | text
+Delhi | text
+Delhi | text
+Pune | text

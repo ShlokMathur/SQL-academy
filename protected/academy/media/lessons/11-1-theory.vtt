@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.703
+In this lesson, Gaps, islands and consecutive activity.
+
+2
+00:00:03.703 --> 00:00:07.789
+Our learning objectives are: Identify true consecutive days.
+
+3
+00:00:07.789 --> 00:00:10.212
+Build a stable group key with row numbers.
+
+4
+00:00:10.212 --> 00:00:12.860
+Find user streaks without double counting.
+
+5
+00:00:12.875 --> 00:00:18.476
+An island is a stretch of consecutive observations, separated from the next stretch by a gap.
+
+6
+00:00:18.476 --> 00:00:23.374
+Imagine one customer logs in on January 1, 2, 3, 7 and 8.
+
+7
+00:00:23.374 --> 00:00:26.031
+They have islands [1,2,3] and [7,8].
+
+8
+00:00:26.031 --> 00:00:30.630
+The problem is to discover these stretches without manually checking every day.
+
+9
+00:00:30.630 --> 00:00:36.990
+Real datasets include repeat events on the same day, so begin by deduplicating date records.
+
+10
+00:00:37.000 --> 00:00:40.788
+A customer visits on Monday, Tuesday, Wednesday, and Saturday.
+
+11
+00:00:40.788 --> 00:00:44.576
+The first three days form one island, and Saturday starts another.
+
+12
+00:00:44.576 --> 00:00:48.077
+Missing dates separate the consecutive activity stretches.
+
+13
+00:00:48.125 --> 00:00:52.596
+Within each customer, sort the distinct dates and assign ROW_NUMBER from 1.
+
+14
+00:00:52.596 --> 00:00:56.426
+Julian day numbers rise by exactly one per calendar day.
+
+15
+00:00:56.426 --> 00:01:06.081
+For consecutive dates, the expression JULIANDAY(event_date) minus the row number stays constant: if both numbers increase by 1, their difference
+
+16
+00:01:06.081 --> 00:01:07.288
+cannot change.
+
+17
+00:01:07.288 --> 00:01:12.986
+After a missing day, the Julian number moves more than the row number, creating a new island key.
+
+18
+00:01:13.000 --> 00:01:16.319
+Give each distinct date a row number within that customer.
+
+19
+00:01:16.319 --> 00:01:19.189
+Subtract the row number from its Julian day number.
+
+20
+00:01:19.189 --> 00:01:23.736
+Consecutive dates advance both numbers equally, preserving their difference.
+
+21
+00:01:23.750 --> 00:01:29.458
+The island key is not globally unique because different customers may have overlapping dates.
+
+22
+00:01:29.458 --> 00:01:35.294
+Partition ROW_NUMBER by customer_id and group by both customer_id and island key.
+
+23
+00:01:35.294 --> 00:01:42.517
+MIN(date) gives the first active day, MAX(date) the last, COUNT(*) the number of consecutive dates.
+
+24
+00:01:42.517 --> 00:01:46.466
+Because duplicate dates were removed, that count is the streak length.
+
+25
+00:01:46.500 --> 00:01:49.840
+The longest historic streak is different from a current streak.
+
+26
+00:01:49.840 --> 00:01:59.537
+The longest is a maximum over all islands; a current streak requires a defined as-of date and condition that the island ends today, or yesterday
+
+27
+00:01:59.537 --> 00:02:00.979
+under the business rule.
+
+28
+00:02:00.979 --> 00:02:07.583
+Time zone, weekends, and missing tracking records also influence what counts as consecutive activity.
+
+29
+00:02:07.583 --> 00:02:10.124
+These exercises use calendar dates.
+
+30
+00:02:10.125 --> 00:02:13.486
+Group by both customer identifier and island key.
+
+31
+00:02:13.486 --> 00:02:18.256
+Count the distinct dates, and find the minimum and maximum to describe each streak.
+
+32
+00:02:18.256 --> 00:02:20.904
+The longest streak is a separate maximum.
+
+33
+00:02:21.000 --> 00:02:26.345
+A gaps-and-islands pattern groups consecutive values into uninterrupted sequences.
+
+34
+00:02:26.345 --> 00:02:32.992
+Deduplicate user-day records before numbering; multiple daily events must not inflate a calendar-day streak.
+
+35
+00:02:32.992 --> 00:02:41.687
+When consecutive calendar dates increase by one and row numbers increase by one, their numeric difference remains constant across an island.
+
+36
+00:02:41.687 --> 00:02:44.621
+Partition by user to prevent mixing histories.
+
+37
+00:02:44.621 --> 00:02:47.781
+Date gaps then create new island identifiers.

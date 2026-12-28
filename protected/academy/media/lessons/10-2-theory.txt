@@ -1,0 +1,30 @@
+Cohorts and retention
+Unit 10 · 10-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Cohorts, activation and retention. Our learning objectives are: Form signup cohorts. Measure activation at customer grain. Compute a day-window retention rate including inactive users.
+
+[00:00:13.125] What is a cohort?
+A cohort is a group of users who start at the same time, such as customers who signed up in January. Instead of comparing all new and established users together, we follow each group from its own starting point. Cohorts help answer whether a newer onboarding experience improved activation independently of a change in total traffic.
+
+[00:00:33.750] Group starting dates
+A cohort groups customers by when they joined, such as January or February. This lets Maya compare onboarding groups with similar starting conditions instead of mixing everyone together.
+
+[00:00:44.875] Define activity explicitly
+Activation might mean the first purchase, the first successful payment, or the first app event. In this exercise we define activity as any event in events and first-week retention as at least one event on days 1 through 7 inclusive after signup. Day 0 is the signup calendar date. A customer with multiple events still contributes only one retained user. Use JULIANDAY to compare ISO date strings in SQLite.
+
+[00:01:12.500] Define a return
+For this lesson retention means any event on days one through seven after signup. Five events by the same person still represent one retained customer, not five people.
+
+[00:01:23.375] Choose a fair observation window
+If today's date is day 3 for a newly registered customer, we cannot yet call that person a seven-day non-retainer, because four days of opportunity remain. A real report excludes such immature cohorts using an explicit as-of date and complete window. Our examples assume the historical sample contains the full observation window; change the as-of date as appropriate in a live business.
+
+[00:01:48.875] Make the denominator visible
+A LEFT JOIN keeps customers even if they have no matching event. Put the event date restriction in the ON condition, not WHERE, to preserve non-retained users. Group to one row per customer or use COUNT(DISTINCT) with conditional logic. The rate is 100.0 times retained users divided by cohort size. NULLIF protects against division by zero and 100.0 avoids integer truncation.
+
+[00:02:15.875] Keep eligible nonreturners
+Include customers who never return in the denominator. Exclude immature cohorts if they have not yet had a full observation window. These decisions keep the comparison fair.
+
+[00:02:26.625] Professional reasoning · avoid common mistakes
+A cohort groups entities by a common starting event such as signup month. Retention measures a later activity within a defined observation window. Define activity, day boundaries, eligible population and whether later cohorts have sufficient observation time. COUNT DISTINCT prevents repeated events for one user from inflating retained counts. A NULL or absent denominator is not automatically a zero rate.

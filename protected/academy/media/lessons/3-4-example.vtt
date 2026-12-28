@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.225
+Arjun wants each original order date alongside a year-month reporting label and a follow-up date exactly seven days later.
+
+2
+00:00:08.225 --> 00:00:13.113
+Maya bases the calculation on recorded order dates rather than today's date.
+
+3
+00:00:13.125 --> 00:00:19.046
+Maya uses STRFTIME with year and month placeholders to create the reporting month.
+
+4
+00:00:19.046 --> 00:00:26.750
+DATE with a plus seven days modifier adds the required calendar interval using SQLite's supported date functions.
+
+5
+00:00:26.875 --> 00:00:35.911
+The fictional sample demonstrates that January fifth plus seven days is January twelfth, while January twenty eighth plus seven days is February
+
+6
+00:00:35.911 --> 00:00:36.819
+fourth.
+
+7
+00:00:36.819 --> 00:00:40.022
+Both original orders still belong to January.
+
+8
+00:00:40.125 --> 00:00:46.964
+For a future calendar date, base the calculation on the source order date rather than silently using the current date.
+
+9
+00:00:46.964 --> 00:00:50.090
+Check a date near the end of a month and the following month.
+
+10
+00:00:50.090 --> 00:00:54.902
+Fix a reference date when measuring elapsed time so results can be reproduced later.
+
+11
+00:00:54.902 --> 00:01:00.866
+Confirm the subtraction direction: a reference date before signup yields negative elapsed days.
+
+12
+00:01:00.866 --> 00:01:05.029
+For a ratio, preserve NULL when no eligible records exist.
+
+13
+00:01:05.125 --> 00:01:10.577
+The month label is useful for later grouping; followup_date is seven calendar days later.
+
+14
+00:01:10.577 --> 00:01:12.253
+Read the query on the board.
+
+15
+00:01:12.253 --> 00:01:19.040
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:19.125 --> 00:01:24.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:24.620 --> 00:01:27.021
+Choose output expressions and their order.
+
+18
+00:01:27.021 --> 00:01:29.849
+Aliases clarify what each expression means.
+
+19
+00:01:29.849 --> 00:01:34.054
+Name the relation or prior query stage supplying input rows.
+
+20
+00:01:34.125 --> 00:01:37.764
+The practice engine returned 20 rows across 4 columns.
+
+21
+00:01:37.764 --> 00:01:54.010
+In one returned row, order id is 101, and order date is 2026-01-03, and order month is 2026-01, and followup date is 2026-01-10.
+
+22
+00:01:54.010 --> 00:01:57.628
+This panel shows a preview, not necessarily the full result.
+
+23
+00:01:57.628 --> 00:02:03.305
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+24
+00:02:03.375 --> 00:02:06.864
+A fixed reference date makes this example reproducible.
+
+25
+00:02:06.864 --> 00:02:08.519
+Missing dates produce NULL.
+
+26
+00:02:08.519 --> 00:02:10.195
+Read the query on the board.
+
+27
+00:02:10.195 --> 00:02:16.982
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:02:17.000 --> 00:02:22.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:22.495 --> 00:02:24.896
+Choose output expressions and their order.
+
+30
+00:02:24.896 --> 00:02:27.724
+Aliases clarify what each expression means.
+
+31
+00:02:27.724 --> 00:02:31.929
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:32.000 --> 00:02:35.489
+The practice engine returned 10 rows across 3 columns.
+
+33
+00:02:35.489 --> 00:02:46.509
+In one returned row, customer id is 1, and signup date is 2026-01-01, and days since signup is 364.
+
+34
+00:02:46.509 --> 00:02:50.127
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:50.127 --> 00:02:55.804
+If the query has no outer ordering clause, the displayed first row is not a promised order.

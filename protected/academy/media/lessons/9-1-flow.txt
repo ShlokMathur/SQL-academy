@@ -1,0 +1,51 @@
+Join fanout
+Unit 9 · 9-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Parent grain
+Two illustrative order records appear in a parent table. Order one has two matching items and order two has one. The parent identifiers are unique; the child order identifiers repeat.
+Preview rows: ['Order', 'Customer']
+1 | Asha
+2 | Ben
+
+[00:00:11.875] Match every child
+The inner join matches each order to each associated item, forming three combined rows. Order one appears twice and order two once, illustrating how a one-to-many relationship changes result grain.
+Preview rows: ['Order', 'Product']
+1 | Pen
+1 | Pad
+2 | Pen
+
+[00:00:25.000] Count what matters
+COUNT star gives three joined lines; COUNT DISTINCT order identifier gives two represented orders. Neither measure is inherently wrong. Select the count matching the grain the business question actually requests.
+
+[00:00:38.500] Trace the transformation
+Represent each entity as a box with its key. Draw a one-to-many connector from customer to order. Draw order and product links to the line table, where quantity and historical unit price live. Follow a line backward to one order and one product. Moving from order to line expands rows; aggregating lines by order collapses them back to order grain. Set the required grain before selecting joins.
+
+[00:01:03.000] Try a changed business requirement
+Count recorded purchased units per catalog product, including products without sales lines. Read the new requirement and predict how the query must change. Report grain is product; summing quantity differs from counting item lines or distinct orders.
+
+[00:01:18.375] Solve the new requirement
+Report grain is product; summing quantity differs from counting item lines or distinct orders. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT p.product_id,p.name,COALESCE(SUM(i.quantity),0) AS units FROM products p LEFT JOIN order_items i ON p.product_id=i.product_id GROUP BY p.product_id,p.name ORDER BY p.product_id;
+
+[00:01:37.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:05.750] Run the new query · visible fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, product id is 1, and name is Notebook, and units is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'units']
+1 | Notebook | 4
+2 | SQL Handbook | 7
+3 | Headphones | 7
+4 | Keyboard | 4
+5 | T-shirt | 5
+
+[00:02:23.625] Check robustness · alternate fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, product id is 1, and name is Notebook, and units is 7. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['product_id', 'name', 'units']
+1 | Notebook | 7
+2 | SQL Handbook | 6
+3 | Headphones | 7
+4 | Keyboard | 7
+5 | T-shirt | 4

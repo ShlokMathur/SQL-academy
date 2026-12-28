@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.831
+Arjun’s illustration contains four orders from three buyers.
+
+2
+00:00:03.831 --> 00:00:05.507
+Buyer one ordered twice.
+
+3
+00:00:05.507 --> 00:00:08.356
+Three orders completed, while one remains pending.
+
+4
+00:00:08.356 --> 00:00:12.369
+Arjun wants a compact snapshot covering reach and completion.
+
+5
+00:00:12.375 --> 00:00:17.550
+Maya counts distinct buyer IDs and sums a completion flag in the same query.
+
+6
+00:00:17.550 --> 00:00:23.184
+She divides the matching flags by all rows, multiplying by a floating point one hundred.
+
+7
+00:00:23.250 --> 00:00:29.534
+The result contains three unique buyers, three completed orders, and seventy five percent completion.
+
+8
+00:00:29.534 --> 00:00:35.638
+Buyer one’s duplicate order increases the total order count but not the unique customer count.
+
+9
+00:00:35.750 --> 00:00:42.482
+Reconcile status metrics in one scan and compare each subtotal against an independently filtered query.
+
+10
+00:00:42.482 --> 00:00:49.427
+Count distinct orders with successful payment, because multiple payment attempts do not imply multiple orders.
+
+11
+00:00:49.427 --> 00:00:53.194
+If a payment status is missing, check how the chosen CASE treats it.
+
+12
+00:00:53.194 --> 00:00:58.433
+Make sure the denominator and numerator refer to a consistent eligible population.
+
+13
+00:00:58.433 --> 00:01:03.555
+An apparently tidy report can be numerically wrong even when every query runs.
+
+14
+00:01:03.625 --> 00:01:10.101
+The total includes every status, so the two conditional counts may not sum to it if pending orders exist.
+
+15
+00:01:10.101 --> 00:01:11.777
+Read the query on the board.
+
+16
+00:01:11.777 --> 00:01:18.564
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:18.625 --> 00:01:24.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:24.120 --> 00:01:28.313
+Evaluate the branches in written order, taking the first matching result.
+
+19
+00:01:28.313 --> 00:01:30.714
+Choose output expressions and their order.
+
+20
+00:01:30.714 --> 00:01:33.542
+Aliases clarify what each expression means.
+
+21
+00:01:33.542 --> 00:01:37.748
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:37.750 --> 00:01:41.282
+The practice engine returned 1 row across 3 columns.
+
+23
+00:01:41.282 --> 00:01:46.746
+In one returned row, orders is 20, and completed is 15, and cancelled is 2.
+
+24
+00:01:46.750 --> 00:01:54.165
+If the database permits multiple successful payments against an order, the distinct order count is smaller than its payment count.
+
+25
+00:01:54.165 --> 00:01:55.841
+Read the query on the board.
+
+26
+00:01:55.841 --> 00:02:02.627
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:02.750 --> 00:02:08.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:08.245 --> 00:02:14.891
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+29
+00:02:14.891 --> 00:02:17.293
+Choose output expressions and their order.
+
+30
+00:02:17.293 --> 00:02:20.121
+Aliases clarify what each expression means.
+
+31
+00:02:20.121 --> 00:02:24.326
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:24.375 --> 00:02:27.907
+The practice engine returned 1 row across 2 columns.
+
+33
+00:02:27.907 --> 00:02:33.414
+In one returned row, successful payments is 15, and successful orders is 15.

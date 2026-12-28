@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.401
+Zara creates a complete weekly series.
+
+2
+00:00:02.401 --> 00:00:07.960
+Suppose seven days contain order counts one, zero, two, three, zero, one and seven.
+
+3
+00:00:07.960 --> 00:00:10.331
+The total across this week is fourteen.
+
+4
+00:00:10.375 --> 00:00:12.648
+Order the date series chronologically.
+
+5
+00:00:12.648 --> 00:00:18.292
+The window starts six records before the current date, where available, and includes the current record.
+
+6
+00:00:18.292 --> 00:00:21.132
+It never jumps over dates with zero orders.
+
+7
+00:00:21.250 --> 00:00:28.281
+The Sunday frame covers all seven days and fourteen total orders, so its average is exactly two orders per day.
+
+8
+00:00:28.281 --> 00:00:32.209
+Earlier dates have shorter frames unless explicitly suppressed.
+
+9
+00:00:32.250 --> 00:00:35.547
+A start date enters a recursive sequence generator.
+
+10
+00:00:35.547 --> 00:00:39.250
+Each step adds one calendar day until reaching the upper bound.
+
+11
+00:00:39.250 --> 00:00:41.673
+Independently group source rows by date.
+
+12
+00:00:41.673 --> 00:00:48.298
+Left join to every generated day, turning absent counts into zero only under the chosen reporting rule.
+
+13
+00:00:48.298 --> 00:00:53.025
+A seven-row bracket moves around a sequence with exactly one row per date.
+
+14
+00:00:53.025 --> 00:00:56.953
+Check whether the first window is partial and label it accordingly.
+
+15
+00:00:57.000 --> 00:01:00.916
+Create a complete calendar of successful daily cash collections.
+
+16
+00:01:00.916 --> 00:01:04.448
+Read the new requirement and predict how the query must change.
+
+17
+00:01:04.448 --> 00:01:10.113
+Dates without successful payments receive zero only under the demo observation assumption.
+
+18
+00:01:10.113 --> 00:01:13.081
+The calendar is based on recorded payment dates.
+
+19
+00:01:13.125 --> 00:01:18.790
+Dates without successful payments receive zero only under the demo observation assumption.
+
+20
+00:01:18.790 --> 00:01:21.618
+The calendar is based on recorded payment dates.
+
+21
+00:01:21.618 --> 00:01:27.497
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+22
+00:01:27.497 --> 00:01:34.156
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+23
+00:01:34.250 --> 00:01:39.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+24
+00:01:39.745 --> 00:01:42.850
+Construct repeated steps with a stopping condition.
+
+25
+00:01:42.850 --> 00:01:45.977
+Verify the beginning and termination of the sequence.
+
+26
+00:01:45.977 --> 00:01:51.535
+Match qualifying records while retaining each left row even when the right side has no match.
+
+27
+00:01:51.535 --> 00:01:58.182
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+28
+00:01:58.182 --> 00:02:00.605
+Create one summary row per grouping key.
+
+29
+00:02:00.605 --> 00:02:04.511
+Check that the metric uses the intended input population.
+
+30
+00:02:04.625 --> 00:02:08.413
+The practice engine returned 63 rows across 2 columns.
+
+31
+00:02:08.413 --> 00:02:16.340
+In one returned row, day is 2026-01-03, and cash is 3380.
+
+32
+00:02:16.340 --> 00:02:19.957
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:19.957 --> 00:02:25.634
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:25.750 --> 00:02:29.538
+The practice engine returned 63 rows across 2 columns.
+
+35
+00:02:29.538 --> 00:02:37.635
+In one returned row, day is 2026-01-03, and cash is 4360.
+
+36
+00:02:37.635 --> 00:02:41.253
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:41.253 --> 00:02:46.790
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+38
+00:02:46.790 --> 00:02:50.770
+This is the same SQL against a second fictional dataset.
+
+39
+00:02:50.770 --> 00:02:58.111
+Changing the input data may change values and row counts without changing the intended definition of the metric.

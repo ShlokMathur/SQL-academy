@@ -1,0 +1,46 @@
+Scan to lookup
+Unit 9 · 9-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Unorganized records
+Imagine six illustrative orders across customers one, two and three. Searching for customer two without an appropriate lookup structure may require examining all six records to find matching customer identifiers.
+Preview rows: ['Order', 'Customer']
+1 | 3
+2 | 2
+3 | 1
+4 | 2
+5 | 1
+6 | 3
+
+[00:00:13.750] Arrange index keys
+A customer-first index organizes key entries into customer groups. The lookup can locate customer two and traverse its associated keys. An order-date second key supports chronological ordering inside that group.
+
+[00:00:27.500] Same correct results
+The query returns orders two and four, identical to a successful full scan. Indexes alter possible access strategies, not what the query means. A small table may still be scanned by choice.
+Preview rows: ['Order', 'Customer']
+2 | 2
+4 | 2
+
+[00:00:39.375] Trace the transformation
+A lookup request enters the planner. It may choose to scan rows or search an index; the choice depends on schema, predicates and statistics. A composite index ordered by customer then date organizes the entries by that sequence, which may assist a customer equality filter and subsequent date ordering. The execution plan shows the chosen path. Validate actual result equality and measure latency separately.
+
+[00:01:05.625] Try a changed business requirement
+Inspect access for a date-range query with a date-first index. Read the new requirement and predict how the query must change. The plan shows the selected strategy for this fixture, not proof of production speed.
+
+[00:01:18.625] Solve the new requirement
+The plan shows the selected strategy for this fixture, not proof of production speed. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+CREATE TEMP TABLE sample_orders AS SELECT * FROM orders; CREATE INDEX sample_date_status ON sample_orders(order_date,status); EXPLAIN QUERY PLAN SELECT order_id FROM sample_orders WHERE order_date>='2026-02-01' AND order_date<'2026-03-01';
+
+[00:01:36.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Add a lookup structure on the temporary relation. Check the execution plan, not performance claims from a miniature dataset. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:06.625] Run the new query · visible fixture
+The practice engine returned 1 row across 4 columns. In one returned row, id is 3, and parent is 0, and notused is 166, and detail is SEARCH sample_orders USING INDEX sample_date_status (order_dat….
+Preview rows: ['id', 'parent', 'notused', 'detail']
+3 | 0 | 166 | SEARCH sample_orders USING INDEX sample_date_status (order_date>? AND order_date<?)
+
+[00:02:22.250] Check robustness · alternate fixture
+The practice engine returned 1 row across 4 columns. In one returned row, id is 3, and parent is 0, and notused is 166, and detail is SEARCH sample_orders USING INDEX sample_date_status (order_dat…. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['id', 'parent', 'notused', 'detail']
+3 | 0 | 166 | SEARCH sample_orders USING INDEX sample_date_status (order_date>? AND order_date<?)

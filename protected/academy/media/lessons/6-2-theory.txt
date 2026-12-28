@@ -1,0 +1,34 @@
+EXISTS and correlated questions
+Unit 6 · 6-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Correlated subqueries and EXISTS. Our learning objectives are: Compare against a local group benchmark. Find existence without duplicating rows. Understand NOT EXISTS and NULL.
+
+[00:00:12.125] A nested query can depend on the outer row
+A correlated subquery refers to a field from its outer query. Imagine finding employees earning more than the average of their own department rather than the whole company. As each outer employee is considered, an inner query computes AVG(salary) where the inner department equals the outer department. Use separate table aliases inside and outside, e1 and e2, so the scope of each column is clear.
+
+[00:00:37.250] Local benchmarks
+A correlated subquery uses a value from the current outer row. Maya can compare a salary with its department average by referencing the outer employee’s department in the inner filter.
+
+[00:00:48.250] EXISTS is a yes-or-no test
+EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id) is true if the inner result has at least one row. Although examples use SELECT 1, the actual selected quantity is irrelevant; the question is whether a row exists. With EXISTS, the outer customer appears once even if there are five matching order rows. A JOIN could create five rows instead, so EXISTS naturally answers a membership question.
+
+[00:01:16.125] Yes or no instead of rows
+Exists asks whether the subquery returns any row. It does not copy matching rows into the output. One customer therefore remains one customer, even if that customer placed many orders.
+SQL:
+SELECT c.customer_id FROM customers c
+WHERE EXISTS(SELECT 1 FROM orders o
+ WHERE o.customer_id=c.customer_id);
+
+[00:01:27.875] NOT EXISTS versus NOT IN
+To find customers who have never ordered, use WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id). NOT IN may surprise you: if the subquery list includes a NULL, an unmatched ID comparison can evaluate unknown and therefore be filtered out. NOT EXISTS avoids this trap because it checks for a matching row directly. A non-null outer customer key is a clear basis for the comparison.
+
+[00:01:55.000] Readability and performance
+Correlated logic does not guarantee the database executes an expensive full scan for every row; the planner can rewrite or optimize queries. However, indexes on referenced keys can help. Evaluate correctness first, then use EXPLAIN QUERY PLAN and realistic data size to investigate performance. If the requirement is a single yes/no membership test, EXISTS states the intent more clearly than a JOIN followed by DISTINCT.
+
+[00:02:23.000] Exclude without null traps
+Not exists answers whether no matching row exists. Not in can produce unknown if the tested list contains a null. For reliable exclusion, use not exists with the intended key.
+
+[00:02:34.125] Professional reasoning · avoid common mistakes
+A correlated subquery references a column from the outer row, such as an employee department. EXISTS asks whether any qualifying matching row exists, independent of its selected expression. NOT EXISTS tests for absence; NOT IN can behave unexpectedly when the nested list contains NULL. Distinguish an anti-join for any order from an anti-join for successful payment: absence depends on the predicate.

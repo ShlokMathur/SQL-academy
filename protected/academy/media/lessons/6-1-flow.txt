@@ -1,0 +1,48 @@
+Inner value to outer filter
+Unit 6 · 6-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The employee rows
+The example employees table lists salaries of forty, sixty and eighty thousand rupees. Zara needs people whose salary is above the company-wide mean, rather than comparing salaries pair by pair.
+Preview rows: ['Name', 'Salary (k)']
+Ari | 40
+Bo | 60
+Cai | 80
+
+[00:00:12.500] Evaluate the benchmark
+The inner select computes average salary by summing forty, sixty and eighty and dividing by three. It returns sixty thousand, which the outer query uses as a constant comparison value.
+
+[00:00:24.000] Strictly greater
+Only Cai at eighty thousand remains. Bo earns exactly sixty thousand, so greater than rejects that record. If the business asks for at least the average, use greater than or equal.
+
+[00:00:35.000] Trace the transformation
+A branch computes the scalar benchmark, which then becomes a value feeding the row filter. Alternatively, a table subquery collapses orders to customer-level counts, and an outer aggregate computes the mean across those rows. In both diagrams, ask what one row represents at each stage. Adding non-ordering customers would change the benchmark, not merely the query's appearance.
+
+[00:00:58.125] Try a changed business requirement
+Find products cheaper than the catalog average. Read the new requirement and predict how the query must change. The subquery calculates a single benchmark reused in the outer comparison.
+
+[00:01:09.500] Solve the new requirement
+The subquery calculates a single benchmark reused in the outer comparison. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT product_id,name,price FROM products WHERE price<(SELECT AVG(price) FROM products) ORDER BY product_id;
+
+[00:01:27.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:54.500] Run the new query · visible fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, product id is 1, and name is Notebook, and price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price']
+1 | Notebook | 120
+2 | SQL Handbook | 550
+5 | T-shirt | 650
+6 | Coffee | 450
+7 | Water Bottle | 300
+
+[00:02:13.625] Check robustness · alternate fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, product id is 1, and name is Notebook, and price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['product_id', 'name', 'price']
+1 | Notebook | 120
+2 | SQL Handbook | 550
+5 | T-shirt | 650
+6 | Coffee | 450
+7 | Water Bottle | 300

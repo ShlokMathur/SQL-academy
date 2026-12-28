@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.743
+In this lesson, Schema, data types and NULL.
+
+2
+00:00:02.743 --> 00:00:05.699
+Our learning objectives are: Read a table schema.
+
+3
+00:00:05.699 --> 00:00:08.441
+Distinguish numeric, text and date data.
+
+4
+00:00:08.441 --> 00:00:12.177
+Understand missing values without confusing them with zero.
+
+5
+00:00:12.250 --> 00:00:14.225
+Imagine a blank admission form.
+
+6
+00:00:14.225 --> 00:00:19.954
+Every student receives a form with the same fields even though each fills in different information.
+
+7
+00:00:19.954 --> 00:00:26.366
+A schema is the database version of that form: it defines the column names, declared types and rules.
+
+8
+00:00:26.366 --> 00:00:33.558
+A schema can describe more than tables, but start by focusing on what each table stores and what each row means.
+
+9
+00:00:33.625 --> 00:00:42.789
+Knowing the schema prevents typos such as asking for a customer_email column when the database actually stores customer_id, name, city and
+
+10
+00:00:42.789 --> 00:00:43.932
+signup_date.
+
+11
+00:00:43.932 --> 00:00:48.265
+A data dictionary adds business definitions to the technical schema.
+
+12
+00:00:48.375 --> 00:00:52.270
+Zara calls a schema the blank form that every record follows.
+
+13
+00:00:52.270 --> 00:00:58.886
+It defines the column names, declared types and rules, making a table easier to inspect and understand.
+
+14
+00:00:59.000 --> 00:01:06.223
+INTEGER represents whole numbers, REAL represents decimal numeric values, and TEXT stores character sequences.
+
+15
+00:01:06.223 --> 00:01:16.816
+Dates in this course are represented as ISO text such as 2026-01-05 rather than a dedicated DATE storage class.
+
+16
+00:01:16.816 --> 00:01:26.653
+SQLite is flexible about storage and uses type affinity: a declared column type influences storage but is not always a rigid restriction.
+
+17
+00:01:26.750 --> 00:01:33.802
+A numeric product price can be multiplied by quantity; a string name is usually displayed, compared or searched.
+
+18
+00:01:33.802 --> 00:01:42.253
+A postal code should often be text despite containing digits, because arithmetic on it is pointless and leading zeros can matter.
+
+19
+00:01:42.375 --> 00:01:46.483
+SQLite can store whole numbers, real numbers and text values.
+
+20
+00:01:46.483 --> 00:01:55.083
+Declared column types guide how values are stored through affinity, but inspect actual values whenever stored behavior surprises you.
+
+21
+00:01:55.125 --> 00:01:57.590
+A customer may have no recorded city.
+
+22
+00:01:57.590 --> 00:02:01.848
+SQL uses NULL to represent missing or unknown information.
+
+23
+00:02:01.848 --> 00:02:06.425
+NULL is not the number 0, the empty string or the four-character word NULL.
+
+24
+00:02:06.425 --> 00:02:12.240
+A price of zero describes a free product, while NULL means its price is not recorded or known.
+
+25
+00:02:12.240 --> 00:02:16.424
+Treating both as identical can make a business report misleading.
+
+26
+00:02:16.500 --> 00:02:22.805
+NULL supports special checks and behaves differently in calculations; we will learn those in later lessons.
+
+27
+00:02:22.805 --> 00:02:25.624
+Look for missingness without inventing values.
+
+28
+00:02:25.625 --> 00:02:35.792
+SQLite provides PRAGMA table_info(table_name) to list a table’s columns, declared types, not-null indicators, defaults and primary-key positions.
+
+29
+00:02:35.792 --> 00:02:44.956
+This is a SQLite-specific introspection command; other databases expose similar information using information_schema or DESCRIBE.
+
+30
+00:02:44.956 --> 00:02:52.285
+The typeof(expression) function reveals SQLite’s actual runtime storage class for a particular value.
+
+31
+00:02:52.285 --> 00:02:58.624
+A declared REAL column can yield a real storage class, but a NULL cell still has storage class null.
+
+32
+00:02:58.625 --> 00:03:03.790
+Use these tools when a calculation or comparison behaves unexpectedly.
+
+33
+00:03:03.875 --> 00:03:08.986
+A product with price zero is free, while a product with NULL price has no known price.
+
+34
+00:03:08.986 --> 00:03:15.388
+Never replace missing values with zero without a clear business definition allowing that substitution.
+
+35
+00:03:15.500 --> 00:03:19.139
+The schema is a contract between writers and readers of data.
+
+36
+00:03:19.139 --> 00:03:22.265
+It describes expected columns, types and rules.
+
+37
+00:03:22.265 --> 00:03:29.936
+SQLite has dynamic typing, so a declared type gives affinity rather than universally prohibiting other stored types.
+
+38
+00:03:29.936 --> 00:03:34.343
+Inspect actual values when arithmetic produces surprising results.
+
+39
+00:03:34.343 --> 00:03:42.995
+Compare an unknown city with an empty string: both may need cleaning, but one represents a missing value and one is a known string of length
+
+40
+00:03:42.995 --> 00:03:44.043
+zero.
+
+41
+00:03:44.125 --> 00:03:52.618
+A zero price is another known value; substituting zero for unknown prices can understate a total and hide a missingness problem.

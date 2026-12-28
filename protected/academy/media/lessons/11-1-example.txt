@@ -1,0 +1,67 @@
+Find a three-day streak
+Unit 11 · 11-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A noisy event log
+Arjun has event records on January first twice, January second, January third, and January fifth. Maya removes the duplicate first because streaks count calendar days rather than raw events.
+Preview rows: ['customer', 'day']
+1 | Jan 1
+1 | Jan 1
+1 | Jan 2
+1 | Jan 3
+1 | Jan 5
+
+[00:00:12.500] Tag the dates
+Use distinct customer and day pairs in a first step. Then assign increasing row numbers by date within each customer, and subtract them from the Julian day.
+SQL:
+WITH days AS (SELECT DISTINCT
+ customer_id,event_date FROM events)
+SELECT *,julianday(event_date)-
+ ROW_NUMBER() OVER(PARTITION BY
+ customer_id ORDER BY event_date) grp
+FROM days;
+
+[00:00:22.125] Group the islands
+Represent January first as relative day one. The differences for days one, two and three are all zero. Day five is row four, so its difference is one.
+Preview rows: ['relative day', 'row', 'difference']
+1 | 1 | 0
+2 | 2 | 0
+3 | 3 | 0
+5 | 4 | 1
+
+[00:00:31.750] Analyst walkthrough
+Isolate one row per customer and event date. Calculate the day number minus row number within each customer. Group equal differences and compute first day, last day and length. In a separate query, use LAG on unique order dates to calculate missing days between them, subtracting one because endpoints were observed. Check a two-day gap: dates one and three have one missing date between.
+
+[00:00:55.000] Worked query 1 · Find all streak islands
+Deduplication makes the difference stable; partitioning prevents different customers' dates from mixing. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH days AS (SELECT DISTINCT customer_id,event_date FROM events WHERE event_date IS NOT NULL), tagged AS (SELECT *, julianday(event_date)-ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY event_date) AS island FROM days) SELECT customer_id,MIN(event_date) AS first_day,MAX(event_date) AS last_day,COUNT(*) AS streak_days FROM tagged GROUP BY customer_id,island;
+
+[00:01:09.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Retain one copy of each selected combination, not automatically one record per customer or entity.
+
+[00:01:41.500] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 4 columns. In one returned row, customer id is 1, and first day is 2026-01-01, and last day is 2026-01-06, and streak days is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'first_day', 'last_day', 'streak_days']
+1 | 2026-01-01 | 2026-01-06 | 6
+2 | 2026-01-03 | 2026-01-05 | 3
+3 | 2026-01-05 | 2026-01-10 | 6
+4 | 2026-01-08 | 2026-01-11 | 4
+5 | 2026-01-12 | 2026-01-17 | 6
+
+[00:02:08.250] Worked query 2 · Find gaps between order dates
+LAG exposes the previous eligible order date and the missing days between observations. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH days AS (SELECT DISTINCT customer_id,order_date FROM orders WHERE order_date IS NOT NULL), prev AS (SELECT *,LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date) AS previous_day FROM days) SELECT customer_id,previous_day,order_date,CAST(julianday(order_date)-julianday(previous_day)-1 AS INTEGER) AS missing_days FROM prev WHERE julianday(order_date)-julianday(previous_day)>1;
+
+[00:02:22.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Retain one copy of each selected combination, not automatically one record per customer or entity. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:02:54.375] Worked query 2 · actual practice output
+The practice engine returned 11 rows across 4 columns. In one returned row, customer id is 1, and previous day is 2026-01-03, and order date is 2026-01-05, and missing days is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'previous_day', 'order_date', 'missing_days']
+1 | 2026-01-03 | 2026-01-05 | 1
+1 | 2026-01-05 | 2026-02-02 | 27
+1 | 2026-02-02 | 2026-03-06 | 31
+2 | 2026-01-03 | 2026-01-18 | 14
+2 | 2026-01-18 | 2026-02-08 | 20

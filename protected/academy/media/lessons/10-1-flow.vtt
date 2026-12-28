@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.431
+Zara receives one order with two product lines worth one hundred and two hundred rupees.
+
+2
+00:00:05.431 --> 00:00:09.380
+There are also two payment records, one failed and one successful.
+
+3
+00:00:09.500 --> 00:00:12.435
+First group item values by order identifier.
+
+4
+00:00:12.435 --> 00:00:18.399
+Independently filter payments to successful attempts and group their amounts by the same identifier.
+
+5
+00:00:18.399 --> 00:00:20.620
+Both sides now contain one row.
+
+6
+00:00:20.625 --> 00:00:22.770
+Join these two summaries to orders.
+
+7
+00:00:22.770 --> 00:00:30.816
+Gross sales and cash are now separate measures on a single row, so neither child table multiplies the records from the other.
+
+8
+00:00:30.875 --> 00:00:34.556
+Start with a business question and route it to the appropriate source.
+
+9
+00:00:34.556 --> 00:00:38.216
+Completed order count comes from eligible order records.
+
+10
+00:00:38.216 --> 00:00:41.812
+Unique buyers goes through a customer ID distinct gate.
+
+11
+00:00:41.812 --> 00:00:46.539
+Gross line value originates from order items and groups by order ID.
+
+12
+00:00:46.539 --> 00:00:49.943
+Successful collections originate from payment attempts.
+
+13
+00:00:49.943 --> 00:00:56.175
+The branches represent different facts and must be reconciled deliberately rather than merged casually.
+
+14
+00:00:56.250 --> 00:01:01.318
+Compare successful payment attempts, qualifying distinct orders and collected amount.
+
+15
+00:01:01.318 --> 00:01:04.850
+Read the new requirement and predict how the query must change.
+
+16
+00:01:04.850 --> 00:01:09.866
+Three metrics have distinct definitions even though they share eligible payments.
+
+17
+00:01:09.875 --> 00:01:14.751
+Three metrics have distinct definitions even though they share eligible payments.
+
+18
+00:01:14.751 --> 00:01:20.630
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:20.630 --> 00:01:27.288
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:27.375 --> 00:01:32.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:32.870 --> 00:01:39.516
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+22
+00:01:39.516 --> 00:01:41.918
+Choose output expressions and their order.
+
+23
+00:01:41.918 --> 00:01:44.746
+Aliases clarify what each expression means.
+
+24
+00:01:44.746 --> 00:01:48.951
+Name the relation or prior query stage supplying input rows.
+
+25
+00:01:49.000 --> 00:01:52.532
+The practice engine returned 1 row across 3 columns.
+
+26
+00:01:52.532 --> 00:02:00.257
+In one returned row, attempts is 15, and paid order count is 15, and collected is 29200.
+
+27
+00:02:00.375 --> 00:02:03.907
+The practice engine returned 1 row across 3 columns.
+
+28
+00:02:03.907 --> 00:02:11.898
+In one returned row, attempts is 16, and paid order count is 16, and collected is 30990.
+
+29
+00:02:11.898 --> 00:02:15.878
+This is the same SQL against a second fictional dataset.
+
+30
+00:02:15.878 --> 00:02:23.219
+Changing the input data may change values and row counts without changing the intended definition of the metric.

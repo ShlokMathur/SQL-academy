@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.956
+In this lesson, Text cleaning and string functions.
+
+2
+00:00:02.956 --> 00:00:06.936
+Our learning objectives are: Use LENGTH, TRIM, LOWER and UPPER.
+
+3
+00:00:06.936 --> 00:00:08.655
+Extract pieces of strings.
+
+4
+00:00:08.655 --> 00:00:10.407
+Combine labels safely.
+
+5
+00:00:10.500 --> 00:00:15.803
+Suppose your source includes the city labels Delhi, DELHI and Delhi followed by a space.
+
+6
+00:00:15.803 --> 00:00:21.105
+A report grouping raw text may treat those as different values depending on collation.
+
+7
+00:00:21.105 --> 00:00:24.851
+Text functions allow you to normalize values when appropriate.
+
+8
+00:00:24.851 --> 00:00:30.336
+TRIM removes leading and trailing spaces by default; LOWER and UPPER change case.
+
+9
+00:00:30.375 --> 00:00:39.155
+This does not fix every data quality issue, such as spelling variants or outdated names, and can alter meaningful case differences in certain
+
+10
+00:00:39.155 --> 00:00:40.255
+datasets.
+
+11
+00:00:40.255 --> 00:00:43.884
+Always inspect raw data before deciding a cleaning rule.
+
+12
+00:00:44.000 --> 00:00:49.089
+City text like Delhi and Delhi with a trailing blank may create inconsistent reports.
+
+13
+00:00:49.089 --> 00:00:55.599
+TRIM removes outer spaces by default, while UPPER and LOWER normalize letter case when the business permits.
+
+14
+00:00:55.625 --> 00:01:03.402
+SQLite LENGTH returns the number of characters in a text string and is useful for detecting unexpectedly long codes or names.
+
+15
+00:01:03.402 --> 00:01:07.126
+SUBSTR(text, start, length) extracts a part of the string.
+
+16
+00:01:07.126 --> 00:01:15.650
+SQLite uses one-based positions for positive substring starting offsets, so SUBSTR('ABCDE', 2, 3) is BCD.
+
+17
+00:01:15.650 --> 00:01:19.886
+Not all SQL dialects write substring operations identically.
+
+18
+00:01:19.886 --> 00:01:28.678
+REPLACE(text, old, new) can replace exact occurrences, but be careful not to accidentally replace pieces of unrelated words.
+
+19
+00:01:28.750 --> 00:01:33.818
+SQLite SUBSTR accepts a source string, starting position, and optional length.
+
+20
+00:01:33.818 --> 00:01:41.373
+Positive positions start at one, so starting at two with length three extracts BCD from the illustrative string ABCDE.
+
+21
+00:01:41.375 --> 00:01:44.651
+SQLite uses || to concatenate text.
+
+22
+00:01:44.651 --> 00:01:49.079
+For example, name || ' - ' || city creates a display label.
+
+23
+00:01:49.079 --> 00:01:52.376
+The operator can produce NULL if one operand is NULL.
+
+24
+00:01:52.376 --> 00:02:00.708
+To retain a readable label for missing locations, use COALESCE(city, 'Unknown city') to explicitly choose a display text.
+
+25
+00:02:00.708 --> 00:02:09.287
+Concatenated labels are useful for human readability but should not replace stable IDs as join keys or identifiers.
+
+26
+00:02:09.375 --> 00:02:13.410
+Also choose clear separators so the output is not ambiguous.
+
+27
+00:02:13.500 --> 00:02:19.976
+When you write SELECT UPPER(TRIM(city)), you see a transformed output; the underlying data does not change.
+
+28
+00:02:19.976 --> 00:02:27.476
+A data correction project might later use UPDATE, but that is a distinct operation requiring careful validation.
+
+29
+00:02:27.476 --> 00:02:33.077
+You may want to preserve both original and cleaned fields while testing whether your cleaning rules work.
+
+30
+00:02:33.077 --> 00:02:37.996
+Doing this helps distinguish actual missing values from text such as blank strings.
+
+31
+00:02:37.996 --> 00:02:41.497
+Keep transformations transparent and reproducible.
+
+32
+00:02:41.500 --> 00:02:44.221
+The double pipe operator joins strings together.
+
+33
+00:02:44.221 --> 00:02:48.521
+If one input is NULL, ordinary concatenation can return NULL.
+
+34
+00:02:48.521 --> 00:02:53.985
+Use a justified display default with COALESCE to explain missing labels when needed.
+
+35
+00:02:54.000 --> 00:02:58.599
+Data quality often includes inconsistent whitespace, casing and formatting.
+
+36
+00:02:58.599 --> 00:03:05.309
+TRIM removes outer spaces under the usual SQLite behavior, not every possible whitespace character.
+
+37
+00:03:05.309 --> 00:03:10.569
+UPPER and LOWER can normalize simple text but language and collation rules matter.
+
+38
+00:03:10.569 --> 00:03:15.083
+SUBSTR starts at position one for positive indexes in SQLite.
+
+39
+00:03:15.083 --> 00:03:17.548
+Concatenating a NULL may produce NULL.
+
+40
+00:03:17.548 --> 00:03:22.991
+Cleaned display names are not stable keys; two different people can share the same label.

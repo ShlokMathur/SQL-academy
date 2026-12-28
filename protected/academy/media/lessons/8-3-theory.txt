@@ -1,0 +1,33 @@
+Transactions and ACID
+Unit 8 · 8-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Transactions, COMMIT, ROLLBACK and ACID. Our learning objectives are: Describe what a transaction guarantees. Use BEGIN, COMMIT, ROLLBACK. Practice all-or-nothing modifications.
+
+[00:00:12.125] One business action can require several writes
+A bank-style transfer illustrates a transaction. Reducing account A’s balance and increasing account B’s balance are two database statements but one business action. If the first succeeds and the second fails, the data no longer represents the intended transfer. A transaction groups the changes so they can be committed together or rolled back as needed.
+
+[00:00:33.875] One business action can require several writes · continued
+Real money systems require additional application safeguards, validation, permissions and concurrency controls; the example here is a local exercise only.
+
+[00:00:44.750] One business action
+Moving tokens between two pretend wallets involves two statements but one business intention. Deducting one balance without increasing the other creates inconsistency. Transactions group related operations for all-or-nothing commitment.
+
+[00:00:59.625] ACID in ordinary language
+Atomicity means a transaction commits as a unit or is not committed. Consistency means that valid constraints and application invariants are maintained. Isolation means concurrent transactions interact according to the database’s isolation guarantees, and durability means committed changes survive failures according to storage guarantees. SQLite serializes writes, and isolation behavior also depends on journaling mode and connection settings. ACID does not automatically make faulty business logic correct.
+
+[00:01:33.000] ACID principles
+Atomicity means all-or-nothing commitment. Consistency preserves defined invariants. Isolation controls concurrent interactions, and durability protects committed changes according to storage guarantees. Correct application business rules still remain necessary.
+
+[00:01:49.250] Use the transaction commands
+BEGIN starts an explicit transaction. COMMIT makes the changes permanent in that database; ROLLBACK discards changes made since BEGIN. A SAVEPOINT can define a smaller point for partial rollback within a transaction. Some errors abort only the offending statement rather than the entire transaction, so do not assume an error automatically undoes every previous statement. Application code should inspect errors and explicitly roll back when the business operation has failed.
+
+[00:02:18.875] Design verification and safeguards
+Construct temporary sandbox tables outside the transaction if you want them to remain after rolling back. Before changing records, check the current values and verify every required record exists; after writing, validate the invariant before committing. Avoid holding transactions open during user interactions. In a real system, prefer parameterized queries, least-privilege accounts, an audit trail and tested backups. The editor can demonstrate rollback, but is not a production storage system.
+
+[00:02:50.375] Control the transaction
+BEGIN starts a transaction, COMMIT makes its changes persistent, and ROLLBACK discards uncommitted changes. Some SQLite errors abort only the failing statement, so applications must handle transaction errors explicitly.
+
+[00:03:05.250] Professional reasoning · avoid common mistakes
+A transaction groups database operations into a unit of work. Atomicity means all intended changes commit together or are rolled back; consistency means the database's declared rules are maintained; isolation concerns interaction among concurrent transactions; durability concerns committed changes persisting. Exact guarantees depend on engine configuration. A transfer should not debit one balance while failing to credit the other. Keep transaction scope as small as practicable and verify constraints.

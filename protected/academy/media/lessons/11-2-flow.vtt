@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.812
+Zara has three payment attempts for one order, with two on the same calendar date.
+
+2
+00:00:04.812 --> 00:00:10.617
+Picking maximum date alone could keep both records rather than selecting one latest attempt.
+
+3
+00:00:10.625 --> 00:00:17.357
+Partition by order identifier and use the paid date descending followed by payment identifier descending.
+
+4
+00:00:17.357 --> 00:00:23.013
+Within the same date, the larger payment identifier wins under this explicit convention.
+
+5
+00:00:23.125 --> 00:00:29.004
+Payment twelve becomes row number one, payment eleven becomes two, and payment ten becomes three.
+
+6
+00:00:29.004 --> 00:00:34.468
+Filtering row number equals one produces exactly one latest attempt for the order.
+
+7
+00:00:34.500 --> 00:00:37.563
+Partition input rows by category or order.
+
+8
+00:00:37.563 --> 00:00:42.737
+Sort each partition using the business priority and a deterministic secondary key.
+
+9
+00:00:42.737 --> 00:00:48.147
+Assign unique row numbers; keep the first N for a top-list, or first one for latest.
+
+10
+00:00:48.147 --> 00:00:54.964
+If the goal includes equal-priced products, choose a tie-preserving rank instead of adding unique ID to rank.
+
+11
+00:00:54.964 --> 00:01:00.833
+Expose the final order independently of ranking calculation when presentation needs it.
+
+12
+00:01:00.875 --> 00:01:04.386
+Find employees in the top two salary levels per department.
+
+13
+00:01:04.386 --> 00:01:07.918
+Read the new requirement and predict how the query must change.
+
+14
+00:01:07.918 --> 00:01:12.208
+Ties can make the result contain more than two employees per department.
+
+15
+00:01:12.250 --> 00:01:16.401
+Ties can make the result contain more than two employees per department.
+
+16
+00:01:16.401 --> 00:01:22.279
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:22.279 --> 00:01:28.938
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:29.000 --> 00:01:34.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:34.495 --> 00:01:41.141
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:41.141 --> 00:01:45.207
+A separate logical window is maintained for each partition key.
+
+21
+00:01:45.207 --> 00:01:48.248
+The input rows remain individual output rows.
+
+22
+00:01:48.248 --> 00:01:54.063
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:54.063 --> 00:01:59.600
+A common table expression names an intermediate stage for this SQL statement.
+
+24
+00:01:59.600 --> 00:02:02.056
+Check its grain before later references.
+
+25
+00:02:02.125 --> 00:02:05.614
+The practice engine returned 10 rows across 4 columns.
+
+26
+00:02:05.614 --> 00:02:14.053
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and r is 1.
+
+27
+00:02:14.053 --> 00:02:17.670
+This panel shows a preview, not necessarily the full result.
+
+28
+00:02:17.670 --> 00:02:23.348
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:02:23.375 --> 00:02:26.992
+The practice engine returned 9 rows across 4 columns.
+
+30
+00:02:26.992 --> 00:02:35.431
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and r is 1.
+
+31
+00:02:35.431 --> 00:02:39.048
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:39.048 --> 00:02:44.586
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:44.586 --> 00:02:48.566
+This is the same SQL against a second fictional dataset.
+
+34
+00:02:48.566 --> 00:02:55.907
+Changing the input data may change values and row counts without changing the intended definition of the metric.

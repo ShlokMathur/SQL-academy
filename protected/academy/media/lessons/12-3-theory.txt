@@ -1,0 +1,30 @@
+SQL dialect portability
+Unit 12 · 12-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, SQLite vs PostgreSQL, MySQL and SQL Server. Our learning objectives are: Recognize portable SQL patterns. Translate common date and limit operations. Handle integer division and NULL ordering explicitly.
+
+[00:00:16.750] Core syntax is shared
+SQL is a standardized language but each database engine implements a dialect. SELECT, JOIN, CASE, GROUP BY, many CTEs and window functions are broadly available in modern relational engines. Exact types, function names, optimizer behavior, and extensions vary. This Academy editor runs SQLite, so run all workshop examples there and treat other-engine syntax as translations to be tested in those engines.
+
+[00:00:45.000] Same ideas, different functions
+SQLite, PostgreSQL, MySQL and SQL Server share major relational ideas such as joins, groups, common table expressions and conditional expressions. However, dialect functions and data types are not identical.
+
+[00:01:00.875] Dates and time arithmetic differ
+SQLite commonly stores ISO dates and uses date(), strftime(), and julianday(). PostgreSQL often uses native DATE and TIMESTAMP types with date subtraction and date_trunc('month', column). SQL Server commonly uses DATEDIFF(day,start,end) and expressions like DATEFROMPARTS. MySQL supports DATEDIFF(end,start) and DATE_FORMAT. Carefully check argument order; SQL Server and MySQL differ. These are not interchangeable in the SQLite editor.
+
+[00:01:33.000] Date differences
+SQLite uses Julian day numbers for elapsed calendar days in this course. SQL Server commonly uses DATEDIFF with a date part, while MySQL DATEDIFF uses a different argument order.
+
+[00:01:45.250] Limiting rows and calculation differences
+SQLite, PostgreSQL and MySQL support LIMIT; SQL Server commonly uses SELECT TOP (n) or OFFSET/FETCH with ORDER BY. Without ORDER BY, top n rows are not reliably chosen. Integer division can truncate in SQLite and some dialects; multiplying by 1.0 or casting a numerator can preserve decimals, though numerical type behavior must be verified in the target system. NULLIF protects the denominator from zero.
+
+[00:02:15.500] Portable habits in interviews
+State the dialect you are using before solving. Standard conditional aggregation uses SUM(CASE WHEN condition THEN 1 ELSE 0 END); this is more portable than relying on Boolean arithmetic. Avoid aliasing a column in WHERE or assuming an ungrouped column in GROUP BY is allowed across databases. Specify ordering, date types and results that should include NULL. For production deployment, test with the actual engine and versions.
+
+[00:02:44.500] Limit and sort
+SQLite, PostgreSQL and MySQL commonly use LIMIT. SQL Server uses TOP or offset and fetch. In any dialect, order records deterministically before choosing a limited set of rows.
+
+[00:02:57.875] Professional reasoning · avoid common mistakes
+Core SQL concepts are shared across engines, but functions, identifier quoting, types and row-limiting syntax differ. SQLite STRFTIME and JULIANDAY are not universal. PostgreSQL commonly uses date_trunc and date arithmetic; MySQL date functions differ; SQL Server commonly uses datepart, datediff and TOP or OFFSET FETCH. Always confirm syntax and semantics for the target engine version. Keep ANSI-style conditional aggregation where possible and state the lab runs SQLite.

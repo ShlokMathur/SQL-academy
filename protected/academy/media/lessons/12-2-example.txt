@@ -1,0 +1,61 @@
+Count direct reports
+Unit 12 · 12-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A simple team
+The fictional company has a director, an analyst, and an engineer. Both the analyst and engineer report directly to the director. Neither has a report of their own.
+Preview rows: ['employee_id', 'name', 'manager_id']
+1 | Director | NULL
+2 | Analyst | 1
+3 | Engineer | 1
+
+[00:00:09.875] Join the employee table
+Maya assigns the manager side the alias m and reporting staff the alias r. Join a report manager identifier to the manager employee identifier, keeping all left-side employees.
+SQL:
+SELECT m.employee_id,m.name,
+ COUNT(r.employee_id) direct_reports
+FROM employees m LEFT JOIN employees r
+ ON r.manager_id=m.employee_id
+GROUP BY m.employee_id,m.name;
+
+[00:00:22.000] Every employee stays
+The director has two direct reports. The analyst and engineer have zero because their unmatched right-side keys are null. Counting the report identifier, not all rows, preserves this result.
+Preview rows: ['name', 'direct_reports']
+Director | 2
+Analyst | 0
+Engineer | 0
+
+[00:00:33.750] Analyst walkthrough
+The team report shows headcount and mean salary by department. Confirm whether the fictional employee table contains only current employees before treating headcount as active staff in a real context. Payment adoption asks whether each order has at least one successful attempt. EXISTS avoids multiplying orders by their repeated payment records. Compare status groups and explain why total and with-success counts have a consistent population.
+
+[00:01:02.000] Worked query 1 · Team size and recorded compensation
+Headcount includes every employee row; AVG ignores NULL salary. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT department,COUNT(*) AS headcount,ROUND(AVG(salary),2) AS mean_salary FROM employees GROUP BY department;
+
+[00:01:14.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:36.000] Worked query 1 · actual practice output
+The practice engine returned 5 rows across 3 columns. In one returned row, department is Engineering, and headcount is 3, and mean salary is 81666.67. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['department', 'headcount', 'mean_salary']
+Engineering | 3 | 81666.67
+Finance | 2 | 60000
+Management | 1 | 120000
+Operations | 1 | 45000
+Sales | 3 | 65000
+
+[00:01:58.375] Worked query 2 · Successful payment adoption by order status
+EXISTS counts an order once even with many successful payment rows. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT o.status,COUNT(*) AS total_orders,SUM(CASE WHEN EXISTS(SELECT 1 FROM payments p WHERE p.order_id=o.order_id AND p.status='success') THEN 1 ELSE 0 END) AS with_success FROM orders o GROUP BY o.status;
+
+[00:02:11.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Check whether any nested row meets the matching predicate, regardless of how many there are. Evaluate the branches in written order, taking the first matching result.
+
+[00:02:39.125] Worked query 2 · actual practice output
+The practice engine returned 3 rows across 3 columns. In one returned row, status is cancelled, and total orders is 2, and with success is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['status', 'total_orders', 'with_success']
+cancelled | 2 | 0
+completed | 15 | 15
+pending | 3 | 0

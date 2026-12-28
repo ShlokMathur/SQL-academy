@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.068
+Arjun has order fifty with two item lines valued at one hundred and two hundred.
+
+2
+00:00:05.068 --> 00:00:08.195
+Two successful payments are each one hundred fifty.
+
+3
+00:00:08.195 --> 00:00:10.565
+Each side totals three hundred rupees.
+
+4
+00:00:10.625 --> 00:00:13.773
+Maya creates an item summary and a payment summary.
+
+5
+00:00:13.773 --> 00:00:18.606
+Both group on order ID; payment totals include successful records only.
+
+6
+00:00:18.606 --> 00:00:22.150
+She joins these one row summaries using the order key.
+
+7
+00:00:22.250 --> 00:00:30.625
+The illustration yields item value three hundred and paid value three hundred, instead of six hundred each from a direct detail join.
+
+8
+00:00:30.625 --> 00:00:34.083
+Both equal payments are preserved as separate records.
+
+9
+00:00:34.125 --> 00:00:40.964
+Observe the row count after joining orders with both lines and payments; compare it with counts from each source.
+
+10
+00:00:40.964 --> 00:00:45.306
+The larger joined count is a useful warning but not the complete test.
+
+11
+00:00:45.306 --> 00:00:51.612
+Then create one summary per order for line value and one summary per order for successful payment amount.
+
+12
+00:00:51.612 --> 00:00:53.544
+Join those summaries to orders.
+
+13
+00:00:53.544 --> 00:00:58.986
+Check unique order IDs and independently reconcile each total to its source.
+
+14
+00:00:59.000 --> 00:01:04.665
+An order with both kinds of records appears once per matching combination, revealing the fanout.
+
+15
+00:01:04.665 --> 00:01:06.341
+Read the query on the board.
+
+16
+00:01:06.341 --> 00:01:13.128
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:13.250 --> 00:01:18.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:18.745 --> 00:01:22.383
+Match row combinations by the indicated relationship.
+
+19
+00:01:22.383 --> 00:01:24.977
+Test for unexpected row multiplication.
+
+20
+00:01:24.977 --> 00:01:27.399
+Create one summary row per grouping key.
+
+21
+00:01:27.399 --> 00:01:31.166
+Check that the metric uses the intended input population.
+
+22
+00:01:31.166 --> 00:01:33.567
+Choose output expressions and their order.
+
+23
+00:01:33.567 --> 00:01:36.395
+Aliases clarify what each expression means.
+
+24
+00:01:36.395 --> 00:01:40.601
+Name the relation or prior query stage supplying input rows.
+
+25
+00:01:40.625 --> 00:01:44.392
+The practice engine returned 17 rows across 2 columns.
+
+26
+00:01:44.392 --> 00:01:49.374
+In one returned row, order id is 101, and joined rows is 4.
+
+27
+00:01:49.374 --> 00:01:52.992
+This panel shows a preview, not necessarily the full result.
+
+28
+00:01:52.992 --> 00:01:58.669
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:01:58.750 --> 00:02:01.919
+Each child summary has at most one row per order.
+
+30
+00:02:01.919 --> 00:02:06.091
+LEFT JOIN preserves all orders, including those without either child.
+
+31
+00:02:06.091 --> 00:02:07.767
+Read the query on the board.
+
+32
+00:02:07.767 --> 00:02:14.554
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+33
+00:02:14.625 --> 00:02:20.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+34
+00:02:20.120 --> 00:02:25.678
+Match qualifying records while retaining each left row even when the right side has no match.
+
+35
+00:02:25.678 --> 00:02:32.325
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+36
+00:02:32.325 --> 00:02:34.748
+Create one summary row per grouping key.
+
+37
+00:02:34.748 --> 00:02:38.514
+Check that the metric uses the intended input population.
+
+38
+00:02:38.514 --> 00:02:40.916
+Choose output expressions and their order.
+
+39
+00:02:40.916 --> 00:02:43.884
+Aliases clarify what each expression means.
+
+40
+00:02:44.000 --> 00:02:47.596
+The practice engine returned 20 rows across 3 columns.
+
+41
+00:02:47.596 --> 00:02:57.229
+In one returned row, order id is 101, and line value is 2320, and paid value is 2320.
+
+42
+00:02:57.229 --> 00:03:00.847
+This panel shows a preview, not necessarily the full result.
+
+43
+00:03:00.847 --> 00:03:06.524
+If the query has no outer ordering clause, the displayed first row is not a promised order.

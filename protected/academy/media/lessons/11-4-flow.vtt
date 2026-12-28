@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.617
+Arjun wants orders during February of twenty twenty-six.
+
+2
+00:00:03.617 --> 00:00:09.743
+The report must include the first day and the last day of February, while excluding the first day of March.
+
+3
+00:00:09.750 --> 00:00:14.477
+Use greater than or equal to February first and strictly less than March first.
+
+4
+00:00:14.477 --> 00:00:20.965
+This is called a half-open interval, preventing adjacent monthly windows from overlapping at their boundaries.
+
+5
+00:00:21.000 --> 00:00:23.423
+Check orders on each boundary manually.
+
+6
+00:00:23.423 --> 00:00:31.264
+A February first order qualifies, a February twenty-eighth order qualifies, and a March first order belongs to March instead.
+
+7
+00:00:31.264 --> 00:00:33.187
+No date is double counted.
+
+8
+00:00:33.250 --> 00:00:37.827
+A data-integrity test routes records through a relationship matching gate.
+
+9
+00:00:37.827 --> 00:00:42.191
+Null foreign keys and unmatched non-null keys are separate categories.
+
+10
+00:00:42.191 --> 00:00:45.531
+Orders enter a second gate for matching detail lines.
+
+11
+00:00:45.531 --> 00:00:50.429
+Count only right-side matching identifiers, so unmatched parents produce zero.
+
+12
+00:00:50.429 --> 00:00:55.667
+Collect flagged records for inspection, measure the scope and compare independent totals.
+
+13
+00:00:55.667 --> 00:00:59.254
+Tests should be repeatable without modifying input data.
+
+14
+00:00:59.375 --> 00:01:03.163
+List individual orphan orders rather than only counting them.
+
+15
+00:01:03.163 --> 00:01:06.695
+Read the new requirement and predict how the query must change.
+
+16
+00:01:06.695 --> 00:01:09.566
+Return the IDs needed for investigation.
+
+17
+00:01:09.566 --> 00:01:12.299
+An empty result in clean data is valid.
+
+18
+00:01:12.375 --> 00:01:15.246
+Return the IDs needed for investigation.
+
+19
+00:01:15.246 --> 00:01:17.839
+An empty result in clean data is valid.
+
+20
+00:01:17.839 --> 00:01:23.718
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+21
+00:01:23.718 --> 00:01:30.376
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+22
+00:01:30.500 --> 00:01:35.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+23
+00:01:35.995 --> 00:01:41.553
+Match qualifying records while retaining each left row even when the right side has no match.
+
+24
+00:01:41.553 --> 00:01:48.200
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+25
+00:01:48.200 --> 00:01:54.015
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:01:54.015 --> 00:01:56.416
+Choose output expressions and their order.
+
+27
+00:01:56.416 --> 00:01:59.384
+Aliases clarify what each expression means.
+
+28
+00:01:59.500 --> 00:02:03.117
+The practice engine returned 0 rows across 2 columns.
+
+29
+00:02:03.117 --> 00:02:06.905
+No rows satisfy this specific query on the given fixture.
+
+30
+00:02:06.905 --> 00:02:13.649
+This can be a valid diagnostic result; inspect the population and conditions before changing them.
+
+31
+00:02:13.750 --> 00:02:17.367
+The practice engine returned 0 rows across 2 columns.
+
+32
+00:02:17.367 --> 00:02:21.155
+No rows satisfy this specific query on the given fixture.
+
+33
+00:02:21.155 --> 00:02:27.759
+This can be a valid diagnostic result; inspect the population and conditions before changing them.
+
+34
+00:02:27.759 --> 00:02:31.739
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:31.739 --> 00:02:39.081
+Changing the input data may change values and row counts without changing the intended definition of the metric.

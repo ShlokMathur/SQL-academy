@@ -1,0 +1,30 @@
+Debug SQL in stages
+Unit 11 · 11-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Debugging, tests and SQL data quality. Our learning objectives are: Debug a query in stages. Spot orphan rows and NULL issues. Validate grain and totals independently.
+
+[00:00:12.375] Reproduce the smallest wrong result
+When a query produces a wrong business figure, do not edit all clauses at once. Begin with the smallest known example: a particular customer or order. Read its raw rows from each source. Add the first JOIN, inspect counts, add the next filter, inspect again. This workflow isolates whether the issue is wrong keys, row multiplication, missing rows, inconsistent date formats, or a business definition.
+
+[00:00:37.125] Start with a known case
+When a report seems wrong, Maya chooses a single customer or order whose expected result she understands. Add joins and filters gradually rather than editing every clause simultaneously.
+
+[00:00:49.250] Write integrity diagnostics
+A database schema may promise that a customer_id exists for every order, but imported data can violate expectations if constraints are missing or checks were disabled. LEFT JOIN orders to customers and look for a missing key. Check duplicates in columns expected to be unique using GROUP BY and HAVING COUNT(*)>1. A check that returns zero rows is a useful result: it signifies no detected violations of that rule.
+
+[00:01:17.750] Look for integrity issues
+A left join can expose missing customer keys from orders. A duplicate check groups by an expected unique column and flags counts greater than one. These are targeted tests.
+
+[00:01:28.625] Test NULL and range edge cases
+A condition x<>5 does not include NULL; use IS NULL explicitly when NULL belongs. A date window can have off-by-one errors: BETWEEN includes both boundaries, while a half-open window uses >= start and < next period. Test boundary rows manually. A ratio needs a safe denominator. A table can contain zero eligible rows even if its physical row count is nonzero.
+
+[00:01:53.375] Validate with independent invariants
+A reliable report should satisfy invariants, such as completed plus pending plus cancelled counts equals all recognized-status orders, or revenue by category sums to overall revenue when all products map. Check source counts separately and compare totals to grouped results. Use EXPLAIN QUERY PLAN for performance clues only after validating logic. Faster wrong answers remain wrong.
+
+[00:02:18.500] Check business invariants
+Reconcile grouped figures to independent baseline totals using the same eligibility. Test nulls, ties, no matches and dates exactly on the reporting boundaries. Correctness matters before performance tuning.
+
+[00:02:32.000] Professional reasoning · avoid common mistakes
+Data-quality debugging starts with an observable hypothesis: orphaned keys, missing details, duplicate grain, broken ranges or unexpected nulls. Reproduce the smallest case, isolate joins and filters, compare independent counts and verify tests against both valid and invalid data. A zero diagnostic count in the sample does not prove all future data is correct. In production, define ownership and an escalation path rather than silently repairing anomalies.

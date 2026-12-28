@@ -1,0 +1,48 @@
+Separate repeated facts
+Unit 9 · 9-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A flat spreadsheet
+A fictional spreadsheet repeats Asha’s city on two lines and repeats the pad name on another customer’s line. Repeated attributes require multiple updates and can become inconsistent after a correction.
+Preview rows: ['Customer', 'City', 'Product']
+Asha | Pune | Pen
+Asha | Pune | Pad
+Ben | Delhi | Pad
+
+[00:00:12.750] Split into entities
+Create customers for customer facts, products for product facts, and order items for purchase facts. Identifiers preserve relationships while removing repeated descriptive values from the transactional line records of the schema.
+
+[00:00:27.000] Reconstruct as needed
+Join through stable identifiers when a report needs customer and product details. Maintain a customer’s city once in the customer entity. Keep purchase-time unit price separately because it represents a historical fact.
+
+[00:00:40.750] Trace the transformation
+Product descriptions enter a product entity table; quantities and purchase-time prices belong in the event-linked line table. A report reconnects them by product ID. For a summary, collect lines into one order basket and compute amount. An optional stored summary accelerates a repeated report, but must be refreshed from the source facts and tested against their totals.
+
+[00:01:03.875] Try a changed business requirement
+Compare current catalog price with historical transaction price. Read the new requirement and predict how the query must change. The normalized catalog and transaction data have different legitimate meanings.
+
+[00:01:16.125] Solve the new requirement
+The normalized catalog and transaction data have different legitimate meanings. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT i.order_id,i.product_id,p.price AS catalog_price,i.unit_price AS historical_line_price FROM order_items i JOIN products p ON p.product_id=i.product_id ORDER BY i.order_id,i.product_id;
+
+[00:01:33.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:00.375] Run the new query · visible fixture
+The practice engine returned 30 rows across 4 columns. In one returned row, order id is 101, and product id is 1, and catalog price is 120, and historical line price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_id', 'catalog_price', 'historical_line_price']
+101 | 1 | 120 | 120
+101 | 4 | 2200 | 2200
+102 | 2 | 550 | 530
+103 | 3 | 1600 | 1600
+103 | 6 | 450 | 450
+
+[00:02:24.375] Check robustness · alternate fixture
+The practice engine returned 31 rows across 4 columns. In one returned row, order id is 101, and product id is 2, and catalog price is 550, and historical line price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'product_id', 'catalog_price', 'historical_line_price']
+101 | 2 | 550 | 550
+101 | 5 | 650 | 650
+102 | 3 | 1750 | 1580
+103 | 4 | 2200 | 2200
+103 | 7 | 300 | 300

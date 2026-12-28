@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.532
+In this lesson, Time-based revenue and reconciliation.
+
+2
+00:00:03.532 --> 00:00:07.576
+Our learning objectives are: Separate transaction date from order date.
+
+3
+00:00:07.576 --> 00:00:10.105
+Build daily or monthly payment summaries.
+
+4
+00:00:10.105 --> 00:00:12.711
+Reconcile one-to-many relationships.
+
+5
+00:00:12.750 --> 00:00:15.834
+The date on an order represents ordering activity.
+
+6
+00:00:15.834 --> 00:00:19.174
+The date on a payment represents cash collection timing.
+
+7
+00:00:19.174 --> 00:00:26.866
+A late payment could be in a different month from the order, so an order-based sales report and a cash-collection report can legitimately
+
+8
+00:00:26.866 --> 00:00:27.923
+disagree.
+
+9
+00:00:27.923 --> 00:00:31.861
+State whether the reporting month is based on order_date or paid_date.
+
+10
+00:00:31.861 --> 00:00:33.783
+Never silently mix dates.
+
+11
+00:00:33.875 --> 00:00:37.194
+An order booked in January can be paid in February.
+
+12
+00:00:37.194 --> 00:00:44.620
+Order-based gross sales and cash collection are therefore different metrics, with distinct dates even for the same purchase.
+
+13
+00:00:44.625 --> 00:00:48.797
+A payment table can record failed attempts as well as successes.
+
+14
+00:00:48.797 --> 00:00:52.670
+Count successful payments by filtering status='success'.
+
+15
+00:00:52.670 --> 00:00:54.837
+A failed payment is not collection.
+
+16
+00:00:54.837 --> 00:01:03.532
+Multiple successful payments for one order could mean an installment, duplicate or partially paid order; in a real database, transactional
+
+17
+00:01:03.532 --> 00:01:06.509
+identifiers and business rules are required.
+
+18
+00:01:06.509 --> 00:01:10.842
+Our sample analysis sums the successful records as recorded.
+
+19
+00:01:10.875 --> 00:01:14.194
+Payments may include failures or multiple successes.
+
+20
+00:01:14.194 --> 00:01:17.598
+A failed attempt contributes nothing to collected cash.
+
+21
+00:01:17.598 --> 00:01:24.320
+Multiple successes need business rules if installments or duplicate transaction records are possible.
+
+22
+00:01:24.375 --> 00:01:32.856
+If you need order sales and cash receipts next to each other, first group each fact table by order_id to one row, then join those totals
+
+23
+00:01:32.856 --> 00:01:33.892
+to orders.
+
+24
+00:01:33.892 --> 00:01:36.806
+If an order has no payments, LEFT JOIN keeps it.
+
+25
+00:01:36.806 --> 00:01:41.596
+Treat a missing payment total as zero only when that is the chosen convention.
+
+26
+00:01:41.596 --> 00:01:48.874
+Two sources represent different measures, so do not compare them without defining eligibility, tax and refund rules.
+
+27
+00:01:48.875 --> 00:01:57.570
+Make a QA report with expected order value, successful payment amount and their difference; a nonzero difference is a candidate for
+
+28
+00:01:57.570 --> 00:02:00.291
+investigation, not necessarily an error.
+
+29
+00:02:00.291 --> 00:02:06.170
+A separate total by order status can show whether incomplete orders have successful payments.
+
+30
+00:02:06.170 --> 00:02:10.802
+Include rounded values for display, not prematurely for calculation.
+
+31
+00:02:10.875 --> 00:02:17.927
+A difference between order value and collected money is a signal to investigate, not proof of a database bug.
+
+32
+00:02:17.927 --> 00:02:22.602
+Timing, taxes, discounts, refunds, or partial payments may explain it.
+
+33
+00:02:22.625 --> 00:02:28.034
+Cash collections and order value are different facts that may occur in different time periods.
+
+34
+00:02:28.034 --> 00:02:34.852
+Select payment date for collection reporting and order date for booking reporting unless definitions say otherwise.
+
+35
+00:02:34.852 --> 00:02:42.010
+Include only qualifying payment states and keep unsuccessful attempts visible for operational metrics when appropriate.
+
+36
+00:02:42.010 --> 00:02:46.865
+Aggregate line and payment data separately before reconciling at order grain.
+
+37
+00:02:46.865 --> 00:02:52.009
+A difference is a signal requiring investigation, not proof of lost revenue.

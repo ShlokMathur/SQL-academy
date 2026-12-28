@@ -1,0 +1,43 @@
+Cohort measurement pipeline
+Unit 10 · 10-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Begin with signup rows
+Zara starts from customers, not events. Each eligible customer belongs to exactly one signup cohort, which can be derived from the signup date using SQLite month formatting.
+
+[00:00:11.875] Match only eligible events
+Next join events through the customer key and filter the relative day interval within the join. Duplicate events are allowed because the metric counts distinct matched customer identifiers.
+
+[00:00:23.125] Compute the ratio
+Group by signup month and divide distinct returners by all distinct cohort customers. Multiplication by one hundred point zero prevents integer truncation; null if protects a zero denominator.
+SQL:
+ROUND(100.0 * retained /
+ NULLIF(cohort_size,0),2)
+
+[00:00:36.625] Trace the transformation
+Customers enter signup-month baskets. For each customer, attach only events that satisfy the relative day interval. Reduce repeated events to one retained-user indication. In the numerator count distinct qualifying users; in the denominator count all eligible cohort users. The rate cannot exceed one hundred percent if the populations are aligned. Inspect counts before computing percentages.
+
+[00:01:01.875] Try a changed business requirement
+Measure engagement on days zero through six after signup. Read the new requirement and predict how the query must change. This is an alternative seven-day cohort definition, including signup day.
+
+[00:01:14.125] Solve the new requirement
+This is an alternative seven-day cohort definition, including signup day. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT strftime('%Y-%m',c.signup_date) AS month,COUNT(DISTINCT c.customer_id) AS cohort,COUNT(DISTINCT e.customer_id) AS active_0_to_6 FROM customers c LEFT JOIN events e ON c.customer_id=e.customer_id AND julianday(e.event_date)-julianday(c.signup_date) BETWEEN 0 AND 6 GROUP BY month ORDER BY month;
+
+[00:01:31.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:00.000] Run the new query · visible fixture
+The practice engine returned 3 rows across 3 columns. In one returned row, month is 2026-01, and cohort is 6, and active 0 to 6 is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['month', 'cohort', 'active_0_to_6']
+2026-01 | 6 | 6
+2026-02 | 3 | 3
+2026-03 | 1 | 1
+
+[00:02:21.000] Check robustness · alternate fixture
+The practice engine returned 3 rows across 3 columns. In one returned row, month is 2026-01, and cohort is 6, and active 0 to 6 is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['month', 'cohort', 'active_0_to_6']
+2026-01 | 6 | 6
+2026-02 | 4 | 4
+2026-03 | 1 | 1

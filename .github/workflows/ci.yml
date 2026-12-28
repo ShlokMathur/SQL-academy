@@ -1,0 +1,34 @@
+name: SQL Academy CI
+on:
+  push:
+    branches: [main, gcp-migration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify protected content layout
+        run: npm run verify
+      - name: Run HTTP, database, access and authentication tests
+        run: npm test
+      - name: Build container
+        run: docker build -t sql-academy:ci .
+      - name: Container smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name sql-academy-ci -p 127.0.0.1:8080:8080 -e ALLOW_HTTP_PREVIEW=yes -e PUBLIC_ORIGIN=http://localhost:8080 sql-academy:ci
+          trap 'docker logs sql-academy-ci; docker rm -f sql-academy-ci' EXIT
+          for i in {1..30}; do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
+          curl -fsS http://localhost:8080/academy/ >/dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/me)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/academy/media/lessons/3-1-example.vtt)" = 402

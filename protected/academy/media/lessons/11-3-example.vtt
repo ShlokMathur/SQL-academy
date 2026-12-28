@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.831
+Arjun observes two Monday orders and four Wednesday orders.
+
+2
+00:00:03.831 --> 00:00:07.149
+Tuesday is absent in an ordinary order count query.
+
+3
+00:00:07.149 --> 00:00:10.843
+Maya wants a chart that displays all three calendar days.
+
+4
+00:00:10.875 --> 00:00:14.130
+The recursive expression first emits January fifth.
+
+5
+00:00:14.130 --> 00:00:22.602
+It then advances one day at a time and stops after January seventh, using a bounded condition rather than an endless recursion.
+
+6
+00:00:22.625 --> 00:00:27.586
+After joining the separate daily order counts, replace the unmatched count with zero.
+
+7
+00:00:27.586 --> 00:00:33.370
+Tuesday now appears explicitly, making a three-day series with values two, zero and four.
+
+8
+00:00:33.375 --> 00:00:38.251
+Generate dates from the minimum through maximum order date using a recursive query.
+
+9
+00:00:38.251 --> 00:00:42.060
+Verify both endpoints and check for duplicates or gaps.
+
+10
+00:00:42.060 --> 00:00:45.784
+Aggregate source orders by day and join to the complete series.
+
+11
+00:00:45.784 --> 00:00:52.260
+The visible fixture begins with two orders on one date and zero on the next; the two-day average is one.
+
+12
+00:00:52.260 --> 00:00:58.642
+The first six days are partial windows unless the report deliberately generates an earlier lookback interval.
+
+13
+00:00:58.750 --> 00:01:04.074
+The anchor starts at first order date, the recurrence advances one day until the last date.
+
+14
+00:01:04.074 --> 00:01:05.750
+Read the query on the board.
+
+15
+00:01:05.750 --> 00:01:12.537
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:12.625 --> 00:01:18.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:18.120 --> 00:01:21.225
+Construct repeated steps with a stopping condition.
+
+18
+00:01:21.225 --> 00:01:24.352
+Verify the beginning and termination of the sequence.
+
+19
+00:01:24.352 --> 00:01:30.998
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:30.998 --> 00:01:36.813
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:36.813 --> 00:01:39.214
+Choose output expressions and their order.
+
+22
+00:01:39.214 --> 00:01:42.182
+Aliases clarify what each expression means.
+
+23
+00:01:42.250 --> 00:01:46.123
+The practice engine returned 64 rows across 1 column.
+
+24
+00:01:46.123 --> 00:01:51.362
+In one returned row, day is 2026-01-03.
+
+25
+00:01:51.362 --> 00:01:54.979
+This panel shows a preview, not necessarily the full result.
+
+26
+00:01:54.979 --> 00:02:00.657
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:00.750 --> 00:02:07.482
+Zero days are present, so this rolling frame represents calendar days; initial days use partial windows.
+
+28
+00:02:07.482 --> 00:02:09.158
+Read the query on the board.
+
+29
+00:02:09.158 --> 00:02:15.945
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:16.000 --> 00:02:21.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:21.495 --> 00:02:24.600
+Construct repeated steps with a stopping condition.
+
+32
+00:02:24.600 --> 00:02:27.727
+Verify the beginning and termination of the sequence.
+
+33
+00:02:27.727 --> 00:02:33.285
+Match qualifying records while retaining each left row even when the right side has no match.
+
+34
+00:02:33.285 --> 00:02:39.932
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+35
+00:02:39.932 --> 00:02:42.355
+Create one summary row per grouping key.
+
+36
+00:02:42.355 --> 00:02:46.261
+Check that the metric uses the intended input population.
+
+37
+00:02:46.375 --> 00:02:50.312
+The practice engine returned 64 rows across 3 columns.
+
+38
+00:02:50.312 --> 00:02:58.730
+In one returned row, day is 2026-01-03, and n is 2, and rolling avg is 2.
+
+39
+00:02:58.730 --> 00:03:02.347
+This panel shows a preview, not necessarily the full result.
+
+40
+00:03:02.347 --> 00:03:08.024
+If the query has no outer ordering clause, the displayed first row is not a promised order.

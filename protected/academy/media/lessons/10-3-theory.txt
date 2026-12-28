@@ -1,0 +1,30 @@
+Ordered conversion funnels
+Unit 10 · 10-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Conversion funnels and attribution. Our learning objectives are: Construct ordered funnel stages. Separate eligibility from conversion. Report stage counts and rate with explicit rules.
+
+[00:00:12.375] Funnel is a sequence
+A funnel is a staged journey: signup, first activity, first completed purchase. Measuring the number of users who ever performed each action is not enough. A valid later stage must follow the earlier stage for the same user. We use date-level data and permit equality for actions on the same day; this cannot establish an order within that day.
+
+[00:00:33.625] Stages must connect
+Arjun wants to measure signup, app activity, and purchase. Counting everyone who ever performed each action does not establish whether those actions happened in the intended order.
+
+[00:00:44.875] Use one row per customer
+Reduce many events or orders to a first eligible date. Start from customers as the full eligible base, left join the first activity, then look for purchases on or after that first activity. MIN gives the earliest matching date. A separate CTE for each stage makes the business rules inspectable. Without this separation, a user who buys before their first recorded event can accidentally qualify for an ordered funnel.
+
+[00:01:12.250] Find the first date
+Reduce events to the earliest eligible activity per customer with MIN. Then search completed orders occurring on or after that first activity. Dates cannot establish exact within-day sequence.
+
+[00:01:24.625] Choose proper rates
+Overall conversion is final converted customers divided by original eligible customers. Stage conversion is the next stage count divided by the immediately previous stage. Drop-off is the difference between consecutive stage counts. These measures answer different questions. Do not add stage conversion percentages because they have different bases.
+
+[00:01:47.000] Check monotonicity and attribution
+For a correctly defined nested funnel, stage counts cannot rise as the funnel advances. Investigate if this occurs. Attribution is a separate question: an event and purchase occurring close together are not proof the event caused the purchase. An analyst should state the window, ordering granularity, and missing-event limitations.
+
+[00:02:07.625] Compare the right bases
+Stage conversion divides by the preceding stage, overall conversion divides by the original base. These percentages answer different questions, so never add them together as a single rate.
+
+[00:02:19.375] Professional reasoning · avoid common mistakes
+A funnel measures entities advancing through defined ordered stages, not simply separate activity totals. Establish starting population, event sequence, time horizon and whether a repeated visit qualifies. Count each user once per stage. A stage may have a date tied with another stage when the recording grain only stores dates; explicitly define whether same-day transitions are allowed. Conversion can be measured relative to the initial or immediately previous stage.

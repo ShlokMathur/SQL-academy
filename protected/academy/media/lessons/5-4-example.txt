@@ -1,0 +1,58 @@
+Repair an inflated report
+Unit 5 · 5-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A suspicious order
+Arjun has order fifty with two item lines valued at one hundred and two hundred. Two successful payments are each one hundred fifty. Each side totals three hundred rupees.
+
+[00:00:10.625] Summarize independently
+Maya creates an item summary and a payment summary. Both group on order ID; payment totals include successful records only. She joins these one row summaries using the order key.
+SQL:
+WITH i AS (SELECT order_id,
+ SUM(quantity*unit_price) v FROM order_items
+ GROUP BY order_id),p AS (SELECT order_id,
+ SUM(amount) a FROM payments
+ WHERE status='success' GROUP BY order_id)
+SELECT i.v,p.a FROM i JOIN p USING(order_id);
+
+[00:00:22.250] Reconciled values
+The illustration yields item value three hundred and paid value three hundred, instead of six hundred each from a direct detail join. Both equal payments are preserved as separate records.
+Preview rows: ['Item value', 'Paid value']
+300 | 300
+
+[00:00:34.125] Analyst walkthrough
+Observe the row count after joining orders with both lines and payments; compare it with counts from each source. The larger joined count is a useful warning but not the complete test. Then create one summary per order for line value and one summary per order for successful payment amount. Join those summaries to orders. Check unique order IDs and independently reconcile each total to its source.
+
+[00:00:59.000] Worked query 1 · Observe the potentially multiplied row count
+An order with both kinds of records appears once per matching combination, revealing the fanout. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT o.order_id, COUNT(*) AS joined_rows FROM orders o JOIN order_items i ON o.order_id=i.order_id JOIN payments p ON o.order_id=p.order_id GROUP BY o.order_id;
+
+[00:01:13.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:40.625] Worked query 1 · actual practice output
+The practice engine returned 17 rows across 2 columns. In one returned row, order id is 101, and joined rows is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'joined_rows']
+101 | 4
+102 | 1
+103 | 2
+105 | 2
+106 | 1
+
+[00:01:58.750] Worked query 2 · Prevent fanout with independent summaries
+Each child summary has at most one row per order. LEFT JOIN preserves all orders, including those without either child. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT o.order_id,COALESCE(i.line_value,0) AS line_value,COALESCE(p.paid_value,0) AS paid_value FROM orders o LEFT JOIN (SELECT order_id,SUM(quantity*unit_price) AS line_value FROM order_items GROUP BY order_id) i ON o.order_id=i.order_id LEFT JOIN (SELECT order_id,SUM(amount) AS paid_value FROM payments WHERE status='success' GROUP BY order_id) p ON o.order_id=p.order_id;
+
+[00:02:14.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:44.000] Worked query 2 · actual practice output
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and line value is 2320, and paid value is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'line_value', 'paid_value']
+101 | 2320 | 2320
+102 | 1060 | 1060
+103 | 5250 | 5250
+104 | 2180 | 0
+105 | 2250 | 0

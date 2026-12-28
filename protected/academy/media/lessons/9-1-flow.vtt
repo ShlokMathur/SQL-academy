@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.383
+Two illustrative order records appear in a parent table.
+
+2
+00:00:03.383 --> 00:00:06.915
+Order one has two matching items and order two has one.
+
+3
+00:00:06.915 --> 00:00:11.760
+The parent identifiers are unique; the child order identifiers repeat.
+
+4
+00:00:11.875 --> 00:00:17.540
+The inner join matches each order to each associated item, forming three combined rows.
+
+5
+00:00:17.540 --> 00:00:24.967
+Order one appears twice and order two once, illustrating how a one-to-many relationship changes result grain.
+
+6
+00:00:25.000 --> 00:00:31.455
+COUNT star gives three joined lines; COUNT DISTINCT order identifier gives two represented orders.
+
+7
+00:00:31.455 --> 00:00:33.728
+Neither measure is inherently wrong.
+
+8
+00:00:33.728 --> 00:00:38.445
+Select the count matching the grain the business question actually requests.
+
+9
+00:00:38.500 --> 00:00:41.285
+Represent each entity as a box with its key.
+
+10
+00:00:41.285 --> 00:00:44.369
+Draw a one-to-many connector from customer to order.
+
+11
+00:00:44.369 --> 00:00:50.227
+Draw order and product links to the line table, where quantity and historical unit price live.
+
+12
+00:00:50.227 --> 00:00:53.311
+Follow a line backward to one order and one product.
+
+13
+00:00:53.311 --> 00:00:59.893
+Moving from order to line expands rows; aggregating lines by order collapses them back to order grain.
+
+14
+00:00:59.893 --> 00:01:02.989
+Set the required grain before selecting joins.
+
+15
+00:01:03.000 --> 00:01:08.409
+Count recorded purchased units per catalog product, including products without sales lines.
+
+16
+00:01:08.409 --> 00:01:11.941
+Read the new requirement and predict how the query must change.
+
+17
+00:01:11.941 --> 00:01:18.301
+Report grain is product; summing quantity differs from counting item lines or distinct orders.
+
+18
+00:01:18.375 --> 00:01:24.595
+Report grain is product; summing quantity differs from counting item lines or distinct orders.
+
+19
+00:01:24.595 --> 00:01:30.474
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:30.474 --> 00:01:37.132
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:37.250 --> 00:01:42.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:42.745 --> 00:01:48.303
+Match qualifying records while retaining each left row even when the right side has no match.
+
+23
+00:01:48.303 --> 00:01:50.726
+Create one summary row per grouping key.
+
+24
+00:01:50.726 --> 00:01:54.493
+Check that the metric uses the intended input population.
+
+25
+00:01:54.493 --> 00:02:00.307
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:02:00.307 --> 00:02:02.709
+Choose output expressions and their order.
+
+27
+00:02:02.709 --> 00:02:05.677
+Aliases clarify what each expression means.
+
+28
+00:02:05.750 --> 00:02:09.239
+The practice engine returned 10 rows across 3 columns.
+
+29
+00:02:09.239 --> 00:02:14.329
+In one returned row, product id is 1, and name is Notebook, and units is 4.
+
+30
+00:02:14.329 --> 00:02:17.946
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:17.946 --> 00:02:23.623
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:23.625 --> 00:02:27.114
+The practice engine returned 10 rows across 3 columns.
+
+33
+00:02:27.114 --> 00:02:32.289
+In one returned row, product id is 1, and name is Notebook, and units is 7.
+
+34
+00:02:32.289 --> 00:02:35.906
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:35.906 --> 00:02:41.444
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+36
+00:02:41.444 --> 00:02:45.424
+This is the same SQL against a second fictional dataset.
+
+37
+00:02:45.424 --> 00:02:52.765
+Changing the input data may change values and row counts without changing the intended definition of the metric.

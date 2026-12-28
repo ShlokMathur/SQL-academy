@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.849
+Start with the original eligible customer set.
+
+2
+00:00:02.849 --> 00:00:05.656
+For this illustration, ten customers signed up.
+
+3
+00:00:05.656 --> 00:00:10.672
+We keep those ten distinct identifiers as the base for our overall conversion.
+
+4
+00:00:10.750 --> 00:00:13.450
+Six people recorded activity after signup.
+
+5
+00:00:13.450 --> 00:00:18.134
+Starting only from those six, four placed a completed order after activity.
+
+6
+00:00:18.134 --> 00:00:21.465
+Each later stage is a subset of the preceding one.
+
+7
+00:00:21.500 --> 00:00:26.141
+Overall purchase conversion is four divided by ten, or forty percent.
+
+8
+00:00:26.141 --> 00:00:33.077
+The activity-to-purchase stage conversion is four divided by six, or about sixty-six point seven percent.
+
+9
+00:00:33.125 --> 00:00:35.932
+The signup population enters the first gate.
+
+10
+00:00:35.932 --> 00:00:42.557
+The activity gate checks for qualifying events on or after signup, retaining one row per qualifying user.
+
+11
+00:00:42.557 --> 00:00:46.153
+The purchase gate checks for a valid subsequent completed order.
+
+12
+00:00:46.153 --> 00:00:49.216
+The surviving IDs are subsets at each stage.
+
+13
+00:00:49.216 --> 00:00:52.790
+Compute conversion only after defining the denominator.
+
+14
+00:00:52.790 --> 00:00:57.678
+A missing timestamp ordering detail should be documented rather than invented.
+
+15
+00:00:57.750 --> 00:01:01.261
+Compute stage-to-stage conversion among active users.
+
+16
+00:01:01.261 --> 00:01:04.793
+Read the new requirement and predict how the query must change.
+
+17
+00:01:04.793 --> 00:01:08.465
+The denominator is active users rather than all signups.
+
+18
+00:01:08.500 --> 00:01:12.032
+The denominator is active users rather than all signups.
+
+19
+00:01:12.032 --> 00:01:17.911
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+20
+00:01:17.911 --> 00:01:24.569
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+21
+00:01:24.625 --> 00:01:30.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+22
+00:01:30.120 --> 00:01:33.758
+Match row combinations by the indicated relationship.
+
+23
+00:01:33.758 --> 00:01:36.352
+Test for unexpected row multiplication.
+
+24
+00:01:36.352 --> 00:01:38.774
+Create one summary row per grouping key.
+
+25
+00:01:38.774 --> 00:01:42.541
+Check that the metric uses the intended input population.
+
+26
+00:01:42.541 --> 00:01:48.078
+A common table expression names an intermediate stage for this SQL statement.
+
+27
+00:01:48.078 --> 00:01:50.394
+Check its grain before later references.
+
+28
+00:01:50.394 --> 00:01:52.796
+Choose output expressions and their order.
+
+29
+00:01:52.796 --> 00:01:55.764
+Aliases clarify what each expression means.
+
+30
+00:01:55.875 --> 00:01:59.407
+The practice engine returned 1 row across 3 columns.
+
+31
+00:01:59.407 --> 00:02:05.938
+In one returned row, active is 10, and buyers is 6, and active to buyer pct is 60.
+
+32
+00:02:06.000 --> 00:02:09.532
+The practice engine returned 1 row across 3 columns.
+
+33
+00:02:09.532 --> 00:02:17.331
+In one returned row, active is 11, and buyers is 8, and active to buyer pct is 72.73.
+
+34
+00:02:17.331 --> 00:02:21.311
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:21.311 --> 00:02:28.652
+Changing the input data may change values and row counts without changing the intended definition of the metric.

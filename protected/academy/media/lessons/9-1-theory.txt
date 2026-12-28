@@ -1,0 +1,39 @@
+Schema and data grain
+Unit 9 · 9-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Schema design: entities, relationships and grain. Our learning objectives are: Identify entities and keys. Recognize one-to-many and many-to-many relationships. Validate the grain of a report before joining tables.
+
+[00:00:14.625] Start with a business question
+A relational schema represents things and their relationships. In a shop, a customer can place many orders, an order can include many products, and a product can appear in many orders. A customer row represents exactly one customer; an order row represents exactly one order. This definition is the grain. When planning either a database or a report, write down the grain as a sentence first.
+
+[00:00:38.750] Start with a business question · continued
+It determines which columns belong in the table and which combinations must be unique.
+
+[00:00:44.000] Define each row
+Zara starts schema design by defining what a row represents. Customers contains one row per customer; orders contains one per order; order items contains one per transaction line.
+
+[00:00:56.375] Separate entities and link keys
+A customer name and signup date belong in customers. Order dates and order status belong in orders. The orders.customer_id foreign key associates an order with the customer. Changing the customer’s name once then updates the shared information rather than requiring every order to be changed. Primary keys identify records, and foreign keys express relationships.
+
+[00:01:19.500] Separate entities and link keys · continued
+A one-to-many relationship means many child rows may link to one parent row; it does not mean every parent needs a child row.
+
+[00:01:27.625] Relationships
+One customer can place many orders, and one order contains many products. A product can appear on multiple orders. The order items bridge links customers’ purchases and products at line level.
+
+[00:01:39.375] Model many-to-many relationships
+An order can include several products, and any product can be sold in multiple orders. A bridge or junction table, here order_items, resolves the many-to-many relationship with one row per order line. Quantity and unit_price naturally belong on a line, and the sale-time unit_price may differ from today’s products.price. Whether the item table key is (order_id,product_id) or a separate line_id depends on whether an order may contain repeated product lines.
+
+[00:02:09.625] Model many-to-many relationships · continued
+Never assume a relationship is unique without checking the schema and data.
+
+[00:02:14.375] Prevent grain mistakes in joins
+Joining orders to order_items makes the result one row per matched order line, not one row per order. Counting COUNT(*) after the join counts lines. If you want the number of orders, count distinct order IDs or aggregate lines to an order-level table before joining. Similarly, joining two one-to-many child tables can multiply their row combinations. Verify expected row counts and key uniqueness with small diagnostic queries before trusting business KPIs.
+
+[00:02:45.375] Grain after joins
+Joining orders to items produces one row per matched line, not per order. COUNT star counts lines. Count distinct order identifiers to measure how many represented orders appear in the joined data.
+
+[00:02:58.000] Professional reasoning · avoid common mistakes
+Schema design begins with business entities and event grain. A customer, product and order each have distinct row meaning. Order lines connect orders and products, representing a relationship with attributes such as quantity and price. Store stable identifiers and define cardinality explicitly. Decide which attributes belong to the entity and which belong to the event. A schema can be technically valid while poorly aligned with reporting requirements.

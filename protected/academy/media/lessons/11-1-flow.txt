@@ -1,0 +1,44 @@
+From dates to longest streak
+Unit 11 · 11-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Prepare distinct dates
+Zara starts with activity records, filters valid calendar dates and removes repeated customer-date pairs. This ensures each observation advances the row number by one unique calendar day.
+
+[00:00:12.500] Tag and group
+Compute date minus sequence as the island key. Group rows with the same customer and key, returning start date, end date and the corresponding number of days.
+
+[00:00:22.250] Finish the task
+For a customer with consecutive islands measuring three days and two days, the longest streak is three. A current streak would require checking when each island ended.
+
+[00:00:31.750] Trace the transformation
+The user-day sequence flows through a deduplication gate, then an ordered row-number assignment. Consecutive day numbers increase in step with row numbers, producing the same island key. A missing day changes the difference and begins a new group. Aggregate each group to length and boundaries. For a gap report, pair neighboring observed days and count the unobserved dates between them.
+
+[00:00:54.500] Try a changed business requirement
+List every observed activity streak lasting at least three days. Read the new requirement and predict how the query must change. After identifying islands and counting daily records, use HAVING to retain qualifying episodes rather than choosing only the longest.
+
+[00:01:10.375] Solve the new requirement
+After identifying islands and counting daily records, use HAVING to retain qualifying episodes rather than choosing only the longest. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH days AS(SELECT DISTINCT customer_id,event_date FROM events WHERE event_date IS NOT NULL), t AS(SELECT customer_id,event_date,julianday(event_date)-ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY event_date) AS island FROM days) SELECT customer_id,MIN(event_date) AS start_day,COUNT(*) AS streak FROM t GROUP BY customer_id,island HAVING COUNT(*)>=3 ORDER BY customer_id,start_day;
+
+[00:01:31.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Filter the grouped result using a condition applied after aggregation. A separate logical window is maintained for each partition key. The input rows remain individual output rows.
+
+[00:02:01.750] Run the new query · visible fixture
+The practice engine returned 9 rows across 3 columns. In one returned row, customer id is 1, and start day is 2026-01-01, and streak is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'start_day', 'streak']
+1 | 2026-01-01 | 6
+2 | 2026-01-03 | 3
+3 | 2026-01-05 | 6
+4 | 2026-01-08 | 4
+5 | 2026-01-12 | 6
+
+[00:02:23.625] Check robustness · alternate fixture
+The practice engine returned 9 rows across 3 columns. In one returned row, customer id is 1, and start day is 2026-01-01, and streak is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'start_day', 'streak']
+1 | 2026-01-01 | 6
+2 | 2026-01-03 | 3
+3 | 2026-01-05 | 6
+4 | 2026-01-08 | 4
+5 | 2026-01-12 | 6

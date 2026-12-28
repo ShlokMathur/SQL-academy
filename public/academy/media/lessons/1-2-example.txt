@@ -1,0 +1,56 @@
+Inspect product fields
+Unit 1 · 1-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Before calculating
+Maya wants to multiply product prices. Zara asks her to inspect the table structure first, because a reliable calculation depends on using the correct names and understanding the declared types.
+
+[00:00:12.875] Inspect the schema
+The SQLite command PRAGMA table info returns metadata for the products table. The output includes column names, declared types and primary key indicators. This command does not change stored products.
+SQL:
+PRAGMA table_info(products);
+
+[00:00:25.625] Check storage
+Maya then calls typeof on each price. A decimal value may return real, while a missing value returns null even when the column is declared REAL in the schema.
+SQL:
+SELECT product_id, price, typeof(price) AS
+storage FROM products;
+
+[00:00:35.750] Analyst walkthrough
+The table description and stored data answer two different questions. Check the declared types first, then sample runtime types. In the product price example, expect numeric storage for actual valid prices, but do not infer this from the declaration alone. A product with an accidentally stored text price requires investigation before financial reporting.
+
+[00:00:58.250] Analyst walkthrough · continued
+A missing city remains missing when read; displaying Unknown creates a report label, not a correction of the underlying record.
+
+[00:01:06.500] Worked query 1 · Inspect the products schema
+Each row describes a column of products. Notice that pk is set for product_id and the declared types match the intended meaning. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+PRAGMA table_info(products);
+
+[00:01:23.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Ask SQLite for table metadata. The result contains schema information, not business transactions.
+
+[00:01:35.125] Worked query 1 · actual practice output
+The practice engine returned 4 rows across 6 columns. In one returned row, cid is 0, and name is product_id, and type is INTEGER, and notnull is 0, and dflt value is NULL, and pk is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['cid', 'name', 'type', 'notnull', 'dflt_value', 'pk']
+0 | product_id | INTEGER | 0 | NULL | 1
+1 | name | TEXT | 0 | NULL | 0
+2 | category | TEXT | 0 | NULL | 0
+3 | price | REAL | 0 | NULL | 0
+
+[00:01:58.500] Worked query 2 · Inspect runtime types
+The function typeof reports actual SQLite storage class for each price. The AS alias gives the expression a readable header. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id, name, price, typeof(price) AS price_storage FROM products;
+
+[00:02:15.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:30.000] Worked query 2 · actual practice output
+The practice engine returned 10 rows across 4 columns. In one returned row, product id is 1, and name is Notebook, and price is 120, and price storage is real. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price', 'price_storage']
+1 | Notebook | 120 | real
+2 | SQL Handbook | 550 | real
+3 | Headphones | 1600 | real
+4 | Keyboard | 2200 | real
+5 | T-shirt | 650 | real

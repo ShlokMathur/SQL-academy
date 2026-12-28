@@ -1,0 +1,48 @@
+Customer fact table pipeline
+Unit 12 · 12-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Start from the customer list
+Zara wants one row for every registered customer even if they have never bought or visited the app. Customers form the stable key set of the final analysis.
+
+[00:00:10.125] Reduce separate metrics
+Order counts and gross line values are aggregated independently at the customer level while events are reduced to distinct active dates. Each source now has the same intended grain.
+
+[00:00:21.750] Join and inspect
+Left join each summary to customers using the shared key. Convert missing measures to zero under the metric definitions and confirm that the final customer identifier remains unique.
+Preview rows: ['customer', 'orders', 'sales', 'days']
+1 | 2 | 500 | 3
+2 | 1 | 200 | 1
+3 | 0 | 0 | 0
+
+[00:00:33.625] Trace the transformation
+The customer dimension supplies one row per person. Independent branches summarize completed buying and unique active dates by customer. Join the summaries back to the dimension, using documented zero defaults for absent quantities. Each customer enters a segment decision based on completed-order count. The final report can group by segment, city or other documented attributes without recombining the raw event facts.
+
+[00:01:00.375] Try a changed business requirement
+Summarize customers and those active on at least three distinct recorded days by city. Read the new requirement and predict how the query must change. Derive one activity summary per customer before grouping by city, retaining customers without qualifying events.
+
+[00:01:16.750] Solve the new requirement
+Derive one activity summary per customer before grouping by city, retaining customers without qualifying events. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH activity AS(SELECT customer_id,COUNT(DISTINCT event_date) AS days FROM events GROUP BY customer_id) SELECT c.city,COUNT(*) AS customers,SUM(CASE WHEN COALESCE(a.days,0)>=3 THEN 1 ELSE 0 END) AS engaged_customers FROM customers c LEFT JOIN activity a ON a.customer_id=c.customer_id GROUP BY c.city ORDER BY c.city;
+
+[00:01:36.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Evaluate the branches in written order, taking the first matching result. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:02:04.125] Run the new query · visible fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, city is NULL, and customers is 1, and engaged customers is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['city', 'customers', 'engaged_customers']
+NULL | 1 | 1
+Bangalore | 2 | 2
+Chennai | 1 | 1
+Delhi | 3 | 3
+Mumbai | 2 | 1
+
+[00:02:22.750] Check robustness · alternate fixture
+The practice engine returned 6 rows across 3 columns. In one returned row, city is NULL, and customers is 1, and engaged customers is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['city', 'customers', 'engaged_customers']
+NULL | 1 | 1
+Bangalore | 1 | 1
+Chennai | 1 | 1
+Delhi | 4 | 3
+Mumbai | 2 | 1

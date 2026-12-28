@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.895
+In this lesson, Debugging, tests and SQL data quality.
+
+2
+00:00:03.895 --> 00:00:07.363
+Our learning objectives are: Debug a query in stages.
+
+3
+00:00:07.363 --> 00:00:09.593
+Spot orphan rows and NULL issues.
+
+4
+00:00:09.593 --> 00:00:12.284
+Validate grain and totals independently.
+
+5
+00:00:12.375 --> 00:00:16.995
+When a query produces a wrong business figure, do not edit all clauses at once.
+
+6
+00:00:16.995 --> 00:00:21.231
+Begin with the smallest known example: a particular customer or order.
+
+7
+00:00:21.231 --> 00:00:23.227
+Read its raw rows from each source.
+
+8
+00:00:23.227 --> 00:00:27.612
+Add the first JOIN, inspect counts, add the next filter, inspect again.
+
+9
+00:00:27.612 --> 00:00:37.023
+This workflow isolates whether the issue is wrong keys, row multiplication, missing rows, inconsistent date formats, or a business definition.
+
+10
+00:00:37.125 --> 00:00:43.708
+When a report seems wrong, Maya chooses a single customer or order whose expected result she understands.
+
+11
+00:00:43.708 --> 00:00:49.236
+Add joins and filters gradually rather than editing every clause simultaneously.
+
+12
+00:00:49.250 --> 00:00:59.182
+A database schema may promise that a customer_id exists for every order, but imported data can violate expectations if constraints are missing or
+
+13
+00:00:59.182 --> 00:01:00.602
+checks were disabled.
+
+14
+00:01:00.602 --> 00:01:04.113
+LEFT JOIN orders to customers and look for a missing key.
+
+15
+00:01:04.113 --> 00:01:10.354
+Check duplicates in columns expected to be unique using GROUP BY and HAVING COUNT(*)&gt;1.
+
+16
+00:01:10.354 --> 00:01:17.674
+A check that returns zero rows is a useful result: it signifies no detected violations of that rule.
+
+17
+00:01:17.750 --> 00:01:21.389
+A left join can expose missing customer keys from orders.
+
+18
+00:01:21.389 --> 00:01:26.798
+A duplicate check groups by an expected unique column and flags counts greater than one.
+
+19
+00:01:26.798 --> 00:01:28.529
+These are targeted tests.
+
+20
+00:01:28.625 --> 00:01:34.056
+A condition x&lt;&gt;5 does not include NULL; use IS NULL explicitly when NULL belongs.
+
+21
+00:01:34.056 --> 00:01:42.985
+A date window can have off-by-one errors: BETWEEN includes both boundaries, while a half-open window uses &gt;= start and &lt; next period.
+
+22
+00:01:42.985 --> 00:01:44.917
+Test boundary rows manually.
+
+23
+00:01:44.917 --> 00:01:47.276
+A ratio needs a safe denominator.
+
+24
+00:01:47.276 --> 00:01:53.316
+A table can contain zero eligible rows even if its physical row count is nonzero.
+
+25
+00:01:53.375 --> 00:02:03.350
+A reliable report should satisfy invariants, such as completed plus pending plus cancelled counts equals all recognized-status orders, or revenue
+
+26
+00:02:03.350 --> 00:02:07.244
+by category sums to overall revenue when all products map.
+
+27
+00:02:07.244 --> 00:02:11.118
+Check source counts separately and compare totals to grouped results.
+
+28
+00:02:11.118 --> 00:02:16.079
+Use EXPLAIN QUERY PLAN for performance clues only after validating logic.
+
+29
+00:02:16.079 --> 00:02:18.386
+Faster wrong answers remain wrong.
+
+30
+00:02:18.500 --> 00:02:24.165
+Reconcile grouped figures to independent baseline totals using the same eligibility.
+
+31
+00:02:24.165 --> 00:02:29.127
+Test nulls, ties, no matches and dates exactly on the reporting boundaries.
+
+32
+00:02:29.127 --> 00:02:31.903
+Correctness matters before performance tuning.
+
+33
+00:02:32.000 --> 00:02:42.145
+Data-quality debugging starts with an observable hypothesis: orphaned keys, missing details, duplicate grain, broken ranges or unexpected nulls.
+
+34
+00:02:42.145 --> 00:02:51.501
+Reproduce the smallest case, isolate joins and filters, compare independent counts and verify tests against both valid and invalid data.
+
+35
+00:02:51.501 --> 00:02:56.740
+A zero diagnostic count in the sample does not prove all future data is correct.
+
+36
+00:02:56.740 --> 00:03:02.972
+In production, define ownership and an escalation path rather than silently repairing anomalies.

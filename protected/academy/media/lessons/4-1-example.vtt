@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.009
+Arjun has three stationery products with illustrative prices of one hundred, two hundred, and three hundred rupees.
+
+2
+00:00:07.009 --> 00:00:11.257
+He wants the number of products, combined prices, and average price.
+
+3
+00:00:11.375 --> 00:00:16.656
+Maya selects three aggregate functions from products, filtering to stationery first.
+
+4
+00:00:16.656 --> 00:00:22.590
+One query can produce all three numbers in separate columns, without returning one row per product.
+
+5
+00:00:22.625 --> 00:00:25.944
+The three illustrative prices add up to six hundred.
+
+6
+00:00:25.944 --> 00:00:28.281
+Divide by three to obtain two hundred.
+
+7
+00:00:28.281 --> 00:00:32.614
+The result is one row and three metrics, ready for Arjun’s report.
+
+8
+00:00:32.625 --> 00:00:36.242
+Measure catalog price statistics from one row per product.
+
+9
+00:00:36.242 --> 00:00:43.316
+Then calculate historical sales value from the order items, where quantity times unit price gives the line amount.
+
+10
+00:00:43.316 --> 00:00:48.938
+Before adding amounts, check whether all records belong to the intended population and currency.
+
+11
+00:00:48.938 --> 00:00:52.790
+Compare count of non-null price fields to total product count.
+
+12
+00:00:52.790 --> 00:00:55.533
+A missing value is not automatically zero.
+
+13
+00:00:55.533 --> 00:00:59.354
+For revenue, articulate whether canceled orders should be included.
+
+14
+00:00:59.375 --> 00:01:03.504
+Each aggregate summarizes the same list of qualifying product rows.
+
+15
+00:01:03.504 --> 00:01:05.906
+The four metrics are columns in one row.
+
+16
+00:01:05.906 --> 00:01:07.582
+Read the query on the board.
+
+17
+00:01:07.582 --> 00:01:14.368
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:14.375 --> 00:01:19.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:19.870 --> 00:01:22.271
+Choose output expressions and their order.
+
+20
+00:01:22.271 --> 00:01:25.099
+Aliases clarify what each expression means.
+
+21
+00:01:25.099 --> 00:01:29.304
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:29.375 --> 00:01:32.907
+The practice engine returned 1 row across 4 columns.
+
+23
+00:01:32.907 --> 00:01:43.128
+In one returned row, product count is 10, and average price is 912, and cheapest is 120, and costliest is 2200.
+
+24
+00:01:43.250 --> 00:01:46.121
+Multiplication happens per line before addition.
+
+25
+00:01:46.121 --> 00:01:51.295
+This is line value over every order item, not necessarily successful payments.
+
+26
+00:01:51.295 --> 00:01:52.971
+Read the query on the board.
+
+27
+00:01:52.971 --> 00:01:59.758
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:01:59.875 --> 00:02:05.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:05.370 --> 00:02:07.771
+Choose output expressions and their order.
+
+30
+00:02:07.771 --> 00:02:10.599
+Aliases clarify what each expression means.
+
+31
+00:02:10.599 --> 00:02:14.804
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:14.875 --> 00:02:18.407
+The practice engine returned 1 row across 2 columns.
+
+33
+00:02:18.407 --> 00:02:25.023
+In one returned row, total units is 49, and line value is 41580.

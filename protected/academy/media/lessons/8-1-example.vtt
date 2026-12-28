@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.679
+Arjun’s fictional shop wants a stock table.
+
+2
+00:00:02.679 --> 00:00:07.853
+Every product needs a unique identifier, a name, and a nonnegative quantity.
+
+3
+00:00:07.853 --> 00:00:11.781
+Zara will practice these rules using temporary training data.
+
+4
+00:00:11.875 --> 00:00:20.762
+Zara creates a temporary table with an integer primary key, required name, and quantity protected by both NOT NULL and CHECK constraints.
+
+5
+00:00:20.762 --> 00:00:22.812
+She then adds two valid rows.
+
+6
+00:00:22.875 --> 00:00:27.367
+The result contains the pen with quantity thirty and the pad with quantity twelve.
+
+7
+00:00:27.367 --> 00:00:29.726
+Negative quantities would be rejected.
+
+8
+00:00:29.726 --> 00:00:36.022
+This temporary exercise demonstrates integrity without changing the original training records.
+
+9
+00:00:36.125 --> 00:00:40.553
+Create a temporary inventory table with identifier, name and quantity.
+
+10
+00:00:40.553 --> 00:00:44.064
+Insert valid records and verify the selected result.
+
+11
+00:00:44.064 --> 00:00:51.542
+Check how the declared primary key and check constraint would reject an invalid candidate rather than silently correcting it.
+
+12
+00:00:51.542 --> 00:00:55.565
+Inspect the declared columns separately through table metadata.
+
+13
+00:00:55.565 --> 00:01:02.138
+Temporary structures belong to the current database connection; our learning sandbox resets between runs.
+
+14
+00:01:02.250 --> 00:01:07.958
+SQLite enforces required item and quantity fields and rejects negative quantities.
+
+15
+00:01:07.958 --> 00:01:09.634
+Read the query on the board.
+
+16
+00:01:09.634 --> 00:01:16.421
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:16.500 --> 00:01:21.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:21.995 --> 00:01:27.447
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+19
+00:01:27.447 --> 00:01:31.320
+Insert the demonstration values into the temporary structure.
+
+20
+00:01:31.320 --> 00:01:34.084
+Inspect the target column order and constraints.
+
+21
+00:01:34.084 --> 00:01:39.899
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:39.899 --> 00:01:42.300
+Choose output expressions and their order.
+
+23
+00:01:42.300 --> 00:01:45.268
+Aliases clarify what each expression means.
+
+24
+00:01:45.375 --> 00:01:48.886
+The practice engine returned 2 rows across 3 columns.
+
+25
+00:01:48.886 --> 00:01:53.634
+In one returned row, sku is 1, and item is Notebook, and quantity is 12.
+
+26
+00:01:53.634 --> 00:01:57.251
+This panel shows a preview, not necessarily the full result.
+
+27
+00:01:57.251 --> 00:02:02.928
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:03.000 --> 00:02:09.561
+PRAGMA table_info returns each column’s name, type, nullability, default and primary-key flag.
+
+29
+00:02:09.561 --> 00:02:11.237
+Read the query on the board.
+
+30
+00:02:11.237 --> 00:02:18.024
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+31
+00:02:18.125 --> 00:02:23.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+32
+00:02:23.620 --> 00:02:29.072
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+33
+00:02:29.072 --> 00:02:31.409
+Ask SQLite for table metadata.
+
+34
+00:02:31.409 --> 00:02:35.572
+The result contains schema information, not business transactions.
+
+35
+00:02:35.625 --> 00:02:39.072
+The practice engine returned 3 rows across 6 columns.
+
+36
+00:02:39.072 --> 00:02:48.620
+In one returned row, cid is 0, and name is person_id, and type is INTEGER, and notnull is 0, and dflt value is NULL, and pk
+
+37
+00:02:48.620 --> 00:02:49.549
+is 1.
+
+38
+00:02:49.549 --> 00:02:53.166
+This panel shows a preview, not necessarily the full result.
+
+39
+00:02:53.166 --> 00:02:58.844
+If the query has no outer ordering clause, the displayed first row is not a promised order.

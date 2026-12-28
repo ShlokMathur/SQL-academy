@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.703
+In this lesson, Dates, COALESCE, NULLIF and robust output.
+
+2
+00:00:03.703 --> 00:00:07.555
+Our learning objectives are: Extract ISO calendar parts.
+
+3
+00:00:07.555 --> 00:00:09.209
+Calculate day differences.
+
+4
+00:00:09.209 --> 00:00:12.391
+Distinguish missing values and default values.
+
+5
+00:00:12.500 --> 00:00:18.315
+A recorded order date is meaningful only when you know its representation and interpretation.
+
+6
+00:00:18.315 --> 00:00:24.940
+Our practice dataset uses strings such as 2026-01-05.
+
+7
+00:00:24.940 --> 00:00:33.421
+ISO dates are ordered year-month-day, making lexicographic ordering consistent with chronological ordering for date-only strings.
+
+8
+00:00:33.421 --> 00:00:40.943
+If real data includes timezone offsets or non-ISO formats, SQL comparisons may behave differently.
+
+9
+00:00:40.943 --> 00:00:46.492
+Store and filter consistent dates, and decide which timezone applies to business metrics.
+
+10
+00:00:46.500 --> 00:00:51.111
+Never assume the date shown to a user exactly matches the stored timestamp.
+
+11
+00:00:51.125 --> 00:00:55.340
+ISO date strings store year, month and day in a predictable order.
+
+12
+00:00:55.340 --> 00:01:05.668
+Valid ISO date-only values sort chronologically as text, but mixed timestamp formats and timezones require careful interpretation for reporting.
+
+13
+00:01:05.750 --> 00:01:12.653
+DATE can normalize supported date expressions and apply modifiers, e.g. date(order_date, '+7 days').
+
+14
+00:01:12.653 --> 00:01:21.753
+STRFTIME('%Y-%m', order_date) produces a text year-month label such as 2026-01.
+
+15
+00:01:21.753 --> 00:01:26.415
+This is a useful building block for monthly reports; grouping will arrive later.
+
+16
+00:01:26.415 --> 00:01:36.817
+JULIANDAY converts a supported date/time to a comparable numeric day representation, so JULIANDAY(end_date) - JULIANDAY(start_date) calculates
+
+17
+00:01:36.817 --> 00:01:38.066
+elapsed days.
+
+18
+00:01:38.066 --> 00:01:44.511
+Other engines use different syntax such as DATEDIFF; do not assume these function names are universal.
+
+19
+00:01:44.625 --> 00:01:52.146
+SQLite STRFTIME extracts formatted date labels, and DATE applies modifiers such as seven days later.
+
+20
+00:01:52.146 --> 00:01:59.509
+JULIANDAY converts supported dates into numeric days, allowing elapsed days to be calculated by subtraction.
+
+21
+00:01:59.625 --> 00:02:02.453
+COALESCE returns the first non-NULL argument.
+
+22
+00:02:02.453 --> 00:02:07.308
+COALESCE(city, 'Unknown') produces a display label if the city is missing.
+
+23
+00:02:07.308 --> 00:02:09.581
+It does not update the original field.
+
+24
+00:02:09.581 --> 00:02:19.854
+A numeric default requires business justification: COALESCE(amount, 0) may be appropriate if the defined meaning is no recorded contribution, but
+
+25
+00:02:19.854 --> 00:02:22.981
+can also falsely treat an unknown amount as zero.
+
+26
+00:02:22.981 --> 00:02:29.085
+Review missing values separately when you need to distinguish measurement coverage from actual amounts.
+
+27
+00:02:29.125 --> 00:02:33.830
+NULLIF(a, b) returns NULL if a equals b; otherwise it returns a.
+
+28
+00:02:33.830 --> 00:02:43.741
+The expression 100.0 * part / NULLIF(whole, 0) expresses an undefined ratio when the denominator is zero.
+
+29
+00:02:43.741 --> 00:02:49.385
+This works across many SQL dialects and communicates why zero is handled specially.
+
+30
+00:02:49.385 --> 00:02:58.732
+Keep the denominator definition clear: a conversion rate is conversions divided by the eligible population, not necessarily all records.
+
+31
+00:02:58.750 --> 00:03:07.329
+A date difference can also return NULL when either date is absent or invalid, indicating missing information rather than zero days.
+
+32
+00:03:07.375 --> 00:03:13.104
+COALESCE returns the first non-null argument, which permits a justified display default.
+
+33
+00:03:13.104 --> 00:03:22.643
+NULLIF returns NULL when arguments match, allowing zero denominators to produce an undefined ratio instead of a misleading numeric value.
+
+34
+00:03:22.750 --> 00:03:26.858
+Dates require a consistent representation and business time zone.
+
+35
+00:03:26.858 --> 00:03:34.294
+ISO date-only strings sort chronologically when valid and consistently formatted; mixed timestamps require care.
+
+36
+00:03:34.294 --> 00:03:41.133
+STRFTIME can format calendar labels and JULIANDAY can calculate elapsed days in SQLite.
+
+37
+00:03:41.133 --> 00:03:45.859
+COALESCE selects the first non-NULL value, not the first nonzero value.
+
+38
+00:03:45.859 --> 00:03:48.346
+NULLIF can guard a zero denominator.
+
+39
+00:03:48.346 --> 00:03:53.277
+An undefined rate and a measured zero rate are different business observations.

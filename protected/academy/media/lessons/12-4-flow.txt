@@ -1,0 +1,44 @@
+Final portfolio challenge
+Unit 12 · 12-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Define each metric
+Arjun wants a customer report with completed order count, gross sales, successful cash for completed orders, and distinct active days. Maya defines each independently before designing the final join.
+
+[00:00:13.250] Preaggregate all sources
+Group purchases by customer, sum item values by customer, sum qualified payment amounts by customer, and count distinct event dates. Each result should contain at most one row per customer.
+
+[00:00:25.750] Validate the scorecard
+Left join the four summaries to customers and fill missing measures with zero. Check customer row count, distinct identifier count, and all four independent totals before presenting the results.
+Preview rows: ['id', 'orders', 'gross', 'cash', 'days']
+1 | 2 | 800 | 700 | 4
+2 | 0 | 0 | 0 | 1
+
+[00:00:37.875] Trace the transformation
+A live problem moves through a structured path: restate task and grain, inspect schema, build a basic population, aggregate and enrich in stages, then review edge cases. Verification checks totals, row uniqueness, ordering and null handling. If an answer fails an example, isolate the smallest intermediate result and revise. Finish by explaining the business measure, not merely reading out SQL syntax.
+
+[00:01:04.375] Try a changed business requirement
+Find customers with no completed order rather than no order at all. Read the new requirement and predict how the query must change. Explain the distinction to an interviewer and validate the predicate on customers with canceled or pending orders.
+
+[00:01:19.125] Solve the new requirement
+Explain the distinction to an interviewer and validate the predicate on customers with canceled or pending orders. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT c.customer_id,c.name FROM customers c WHERE NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id AND o.status='completed') ORDER BY c.customer_id;
+
+[00:01:38.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Check that no nested row meets the matching predicate. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:05.250] Run the new query · visible fixture
+The practice engine returned 4 rows across 2 columns. In one returned row, customer id is 4, and name is Meera. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name']
+4 | Meera
+8 | Vihaan
+9 | Sana
+10 | Dev
+
+[00:02:22.125] Check robustness · alternate fixture
+The practice engine returned 3 rows across 2 columns. In one returned row, customer id is 8, and name is Vihaan. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'name']
+8 | Vihaan
+9 | Sana
+10 | Dev

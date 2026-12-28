@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.623
+The example employees table lists salaries of forty, sixty and eighty thousand rupees.
+
+2
+00:00:05.623 --> 00:00:12.495
+Zara needs people whose salary is above the company-wide mean, rather than comparing salaries pair by pair.
+
+3
+00:00:12.500 --> 00:00:18.379
+The inner select computes average salary by summing forty, sixty and eighty and dividing by three.
+
+4
+00:00:18.379 --> 00:00:23.971
+It returns sixty thousand, which the outer query uses as a constant comparison value.
+
+5
+00:00:24.000 --> 00:00:26.359
+Only Cai at eighty thousand remains.
+
+6
+00:00:26.359 --> 00:00:30.808
+Bo earns exactly sixty thousand, so greater than rejects that record.
+
+7
+00:00:30.808 --> 00:00:34.949
+If the business asks for at least the average, use greater than or equal.
+
+8
+00:00:35.000 --> 00:00:40.196
+A branch computes the scalar benchmark, which then becomes a value feeding the row filter.
+
+9
+00:00:40.196 --> 00:00:48.763
+Alternatively, a table subquery collapses orders to customer-level counts, and an outer aggregate computes the mean across those rows.
+
+10
+00:00:48.763 --> 00:00:52.679
+In both diagrams, ask what one row represents at each stage.
+
+11
+00:00:52.679 --> 00:00:58.079
+Adding non-ordering customers would change the benchmark, not merely the query's appearance.
+
+12
+00:00:58.125 --> 00:01:00.825
+Find products cheaper than the catalog average.
+
+13
+00:01:00.825 --> 00:01:04.357
+Read the new requirement and predict how the query must change.
+
+14
+00:01:04.357 --> 00:01:09.437
+The subquery calculates a single benchmark reused in the outer comparison.
+
+15
+00:01:09.500 --> 00:01:14.440
+The subquery calculates a single benchmark reused in the outer comparison.
+
+16
+00:01:14.440 --> 00:01:20.319
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:20.319 --> 00:01:26.977
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:27.000 --> 00:01:32.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:32.495 --> 00:01:39.141
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:39.141 --> 00:01:44.956
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:44.956 --> 00:01:47.357
+Choose output expressions and their order.
+
+22
+00:01:47.357 --> 00:01:50.185
+Aliases clarify what each expression means.
+
+23
+00:01:50.185 --> 00:01:54.391
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:54.500 --> 00:01:58.075
+The practice engine returned 6 rows across 3 columns.
+
+25
+00:01:58.075 --> 00:02:04.231
+In one returned row, product id is 1, and name is Notebook, and price is 120.
+
+26
+00:02:04.231 --> 00:02:07.848
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:07.848 --> 00:02:13.525
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:13.625 --> 00:02:17.200
+The practice engine returned 6 rows across 3 columns.
+
+29
+00:02:17.200 --> 00:02:23.356
+In one returned row, product id is 1, and name is Notebook, and price is 120.
+
+30
+00:02:23.356 --> 00:02:26.973
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:26.973 --> 00:02:32.510
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:32.510 --> 00:02:36.490
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:36.490 --> 00:02:43.832
+Changing the input data may change values and row counts without changing the intended definition of the metric.

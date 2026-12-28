@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.113
+Zara wants one row for every registered customer even if they have never bought or visited the app.
+
+2
+00:00:06.113 --> 00:00:10.020
+Customers form the stable key set of the final analysis.
+
+3
+00:00:10.125 --> 00:00:18.734
+Order counts and gross line values are aggregated independently at the customer level while events are reduced to distinct active dates.
+
+4
+00:00:18.734 --> 00:00:21.702
+Each source now has the same intended grain.
+
+5
+00:00:21.750 --> 00:00:25.389
+Left join each summary to customers using the shared key.
+
+6
+00:00:25.389 --> 00:00:33.541
+Convert missing measures to zero under the metric definitions and confirm that the final customer identifier remains unique.
+
+7
+00:00:33.625 --> 00:00:36.773
+The customer dimension supplies one row per person.
+
+8
+00:00:36.773 --> 00:00:42.268
+Independent branches summarize completed buying and unique active dates by customer.
+
+9
+00:00:42.268 --> 00:00:47.954
+Join the summaries back to the dimension, using documented zero defaults for absent quantities.
+
+10
+00:00:47.954 --> 00:00:52.404
+Each customer enters a segment decision based on completed-order count.
+
+11
+00:00:52.404 --> 00:01:00.321
+The final report can group by segment, city or other documented attributes without recombining the raw event facts.
+
+12
+00:01:00.375 --> 00:01:05.678
+Summarize customers and those active on at least three distinct recorded days by city.
+
+13
+00:01:05.678 --> 00:01:09.210
+Read the new requirement and predict how the query must change.
+
+14
+00:01:09.210 --> 00:01:16.658
+Derive one activity summary per customer before grouping by city, retaining customers without qualifying events.
+
+15
+00:01:16.750 --> 00:01:24.058
+Derive one activity summary per customer before grouping by city, retaining customers without qualifying events.
+
+16
+00:01:24.058 --> 00:01:29.937
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:29.937 --> 00:01:36.595
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:36.625 --> 00:01:42.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:42.120 --> 00:01:47.678
+Match qualifying records while retaining each left row even when the right side has no match.
+
+20
+00:01:47.678 --> 00:01:50.101
+Create one summary row per grouping key.
+
+21
+00:01:50.101 --> 00:01:53.868
+Check that the metric uses the intended input population.
+
+22
+00:01:53.868 --> 00:01:58.061
+Evaluate the branches in written order, taking the first matching result.
+
+23
+00:01:58.061 --> 00:02:04.016
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:02:04.125 --> 00:02:07.700
+The practice engine returned 6 rows across 3 columns.
+
+25
+00:02:07.700 --> 00:02:13.429
+In one returned row, city is NULL, and customers is 1, and engaged customers is 1.
+
+26
+00:02:13.429 --> 00:02:17.046
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:17.046 --> 00:02:22.724
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:22.750 --> 00:02:26.325
+The practice engine returned 6 rows across 3 columns.
+
+29
+00:02:26.325 --> 00:02:32.054
+In one returned row, city is NULL, and customers is 1, and engaged customers is 1.
+
+30
+00:02:32.054 --> 00:02:35.671
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:35.671 --> 00:02:41.209
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:41.209 --> 00:02:45.189
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:45.189 --> 00:02:52.530
+Changing the input data may change values and row counts without changing the intended definition of the metric.

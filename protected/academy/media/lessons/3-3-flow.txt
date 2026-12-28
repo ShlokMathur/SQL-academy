@@ -1,0 +1,47 @@
+Text transformations in layers
+Unit 3 · 3-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Input value
+Start with an illustrative city string that includes a leading and trailing blank space. These blanks may interfere with a report whose labels should all follow the same formatting rule.
+
+[00:00:10.500] Apply transformations
+The first arrow applies TRIM, yielding Delhi with the outer spaces removed. The next applies UPPER, giving DELHI. The nested expression performs those transformations on each selected city value.
+
+[00:00:22.625] Preserve the original
+The final query presents raw city alongside normalized city. NULL inputs remain missing, and the transformations shown by the diagram occur in the result rather than permanently correcting the stored database.
+SQL:
+SELECT city, UPPER(TRIM(city)) AS
+normalized_city FROM customers;
+
+[00:00:36.375] Trace the transformation
+A raw text value flows through a trimming operation, then case normalization. At every stage, preserve the original alongside the transformed value. If an input is NULL, route through an explicit missingness branch before concatenation when a display label requires it. The result is a reproducible report transformation, not an irreversible modification of source records.
+
+[00:00:59.750] Try a changed business requirement
+Create two-letter uppercase labels for display. Read the new requirement and predict how the query must change. Labels can collide. Preserve IDs as the actual record identifiers.
+
+[00:01:11.125] Solve the new requirement
+Labels can collide. Preserve IDs as the actual record identifiers. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT customer_id,name,SUBSTR(UPPER(name),1,2) AS label FROM customers ORDER BY customer_id;
+
+[00:01:28.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:49.375] Run the new query · visible fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and name is Aarav, and label is AA. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name', 'label']
+1 | Aarav | AA
+2 | Diya | DI
+3 | Kabir | KA
+4 | Meera | ME
+5 | Riya | RI
+
+[00:02:07.625] Check robustness · alternate fixture
+The practice engine returned 11 rows across 3 columns. In one returned row, customer id is 1, and name is Aarav, and label is AA. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'name', 'label']
+1 | Aarav | AA
+2 | Diya | DI
+3 | Kabir | KA
+4 | Meera | ME
+5 | Riya | RI

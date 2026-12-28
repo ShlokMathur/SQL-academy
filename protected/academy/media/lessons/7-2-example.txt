@@ -1,0 +1,61 @@
+Top two products
+Unit 7 · 7-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A featured list
+Arjun wants exactly two featured items in the fictional stationery category. Notebook costs eight; pen and marker each cost five. A smaller product identifier should win any tie.
+Preview rows: ['ID', 'Item', 'Price']
+1 | Notebook | 8
+2 | Pen | 5
+3 | Marker | 5
+
+[00:00:11.750] Assign exact positions
+Maya ranks rows within each category, ordering price descending then identifier ascending. A common table expression calculates unique positions. The outer query keeps rows whose position is at most two.
+SQL:
+WITH r AS (SELECT *,ROW_NUMBER() OVER(
+ PARTITION BY category
+ ORDER BY price DESC,product_id) n FROM products)
+SELECT name,price FROM r WHERE n<=2;
+
+[00:00:24.625] Resolve the tie
+Notebook ranks first and pen ranks second. Marker ties on price but has a larger identifier. ROW_NUMBER matches the requirement for exactly two products when enough products exist.
+Preview rows: ['Item', 'Price']
+Notebook | 8
+Pen | 5
+
+[00:00:36.250] Analyst walkthrough
+Rank catalog prices and compare RANK with DENSE_RANK. The visible fixture may have no price ties, but a second fixture can demonstrate why testing ties matters. For the highest-paid employee per department, ROW_NUMBER with salary descending then employee ID gives exactly one representative. If business wants all tied highest employees, rank by salary alone and filter rank one. Do not add employee ID to the ranking key when ties should be preserved.
+
+[00:01:05.250] Worked query 1 · Rank all products by price, preserving ties
+Both functions give tied prices the same rank. RANK may leave gaps, DENSE_RANK does not. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id,name,price,RANK() OVER(ORDER BY price DESC) AS price_rank,DENSE_RANK() OVER(ORDER BY price DESC) AS dense_price_rank FROM products ORDER BY price DESC,product_id;
+
+[00:01:19.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:39.875] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 5 columns. In one returned row, product id is 4, and name is Keyboard, and price is 2200, and price rank is 1, and dense price rank is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price', 'price_rank', 'dense_price_rank']
+4 | Keyboard | 2200 | 1 | 1
+3 | Headphones | 1600 | 2 | 2
+10 | Backpack | 1500 | 3 | 3
+8 | Desk Lamp | 950 | 4 | 4
+9 | Mouse | 800 | 5 | 5
+
+[00:02:02.750] Worked query 2 · Highest-paid employee in each department
+ROW_NUMBER gives one deterministic winner per department; the smallest ID breaks a salary tie. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH ranked AS (SELECT employee_id,name,department,salary,ROW_NUMBER() OVER(PARTITION BY department ORDER BY salary DESC,employee_id) AS rn FROM employees) SELECT employee_id,name,department,salary FROM ranked WHERE rn=1 ORDER BY department;
+
+[00:02:17.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:50.500] Worked query 2 · actual practice output
+The practice engine returned 5 rows across 4 columns. In one returned row, employee id is 3, and name is Tara, and department is Engineering, and salary is 95000. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'name', 'department', 'salary']
+3 | Tara | Engineering | 95000
+8 | Kunal | Finance | 65000
+1 | Nisha | Management | 120000
+10 | Neel | Operations | 45000
+2 | Rohan | Sales | 85000

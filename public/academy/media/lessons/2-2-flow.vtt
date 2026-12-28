@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.447
+The first gate tests whether an order is pending or cancelled.
+
+2
+00:00:03.447 --> 00:00:07.064
+Either of these stored values passes the membership condition.
+
+3
+00:00:07.064 --> 00:00:11.099
+A completed order does not qualify even if its date would pass.
+
+4
+00:00:11.125 --> 00:00:14.166
+The second gate compares a date to January first.
+
+5
+00:00:14.166 --> 00:00:17.656
+Dates on or after that day pass, while earlier dates fail.
+
+6
+00:00:17.656 --> 00:00:21.648
+For this report both gates must succeed because AND connects them.
+
+7
+00:00:21.750 --> 00:00:26.775
+The last diagram retains a record only if both conditions evaluate true.
+
+8
+00:00:26.775 --> 00:00:34.778
+Parentheses around explicit OR comparisons can achieve the same logic as IN; IN simply makes this list more compact.
+
+9
+00:00:34.875 --> 00:00:38.279
+The first branching gate accepts either of two statuses.
+
+10
+00:00:38.279 --> 00:00:44.414
+The branches reconnect before the date gate, meaning both accepted statuses must meet the time rule.
+
+11
+00:00:44.414 --> 00:00:49.418
+If the date applies to only one branch, the accepted population becomes different.
+
+12
+00:00:49.418 --> 00:00:58.432
+Draw an input at each combination of status and date; the only pass paths are those where a permitted status and the required date condition both
+
+13
+00:00:58.432 --> 00:00:59.438
+hold.
+
+14
+00:00:59.500 --> 00:01:02.925
+Find completed or pending orders from February onward.
+
+15
+00:01:02.925 --> 00:01:06.457
+Read the new requirement and predict how the query must change.
+
+16
+00:01:06.457 --> 00:01:10.983
+The explicit parentheses apply the same date gate to both statuses.
+
+17
+00:01:11.000 --> 00:01:15.385
+The explicit parentheses apply the same date gate to both statuses.
+
+18
+00:01:15.385 --> 00:01:21.264
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:21.264 --> 00:01:27.923
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:28.000 --> 00:01:33.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:33.495 --> 00:01:40.141
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+22
+00:01:40.141 --> 00:01:45.956
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:45.956 --> 00:01:48.357
+Choose output expressions and their order.
+
+24
+00:01:48.357 --> 00:01:51.185
+Aliases clarify what each expression means.
+
+25
+00:01:51.185 --> 00:01:55.391
+Name the relation or prior query stage supplying input rows.
+
+26
+00:01:55.500 --> 00:01:58.989
+The practice engine returned 10 rows across 3 columns.
+
+27
+00:01:58.989 --> 00:02:08.857
+In one returned row, order id is 110, and order date is 2026-02-02, and status is completed.
+
+28
+00:02:08.857 --> 00:02:12.475
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:12.475 --> 00:02:18.152
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:18.250 --> 00:02:21.995
+The practice engine returned 11 rows across 3 columns.
+
+31
+00:02:21.995 --> 00:02:31.863
+In one returned row, order id is 110, and order date is 2026-02-02, and status is completed.
+
+32
+00:02:31.863 --> 00:02:35.481
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:35.481 --> 00:02:41.018
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:41.018 --> 00:02:44.998
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:44.998 --> 00:02:52.339
+Changing the input data may change values and row counts without changing the intended definition of the metric.

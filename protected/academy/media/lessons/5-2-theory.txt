@@ -1,0 +1,34 @@
+LEFT JOIN keeps the missing
+Unit 5 · 5-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, LEFT JOIN and missing matches. Our learning objectives are: Include unmatched customers. Preserve optional relationships. Choose ON versus WHERE correctly.
+
+[00:00:10.375] Report the missing as well as the present
+An INNER JOIN answers “which customers ordered?” but a manager might ask for every customer, including those who never ordered. LEFT JOIN retains every row from the left input, filling columns from the right with NULL when no match exists. This is a powerful tool for denominators, conversion rates, zero-activity customer segments and data quality investigations.
+
+[00:00:33.500] Keep every customer
+Arjun wants every registered customer in the report, including those who never purchased. An inner join would hide inactive customers. Left join keeps left records even without a right match.
+
+[00:00:45.125] How an unmatched row behaves
+If a customer has no orders, LEFT JOIN returns one customer row with NULL order_id. COUNT(*) therefore returns one when grouped by that customer; COUNT(o.order_id) correctly returns zero. If a customer has three matching orders, three rows appear. Because the order ID is a non-null primary key on real order rows, its count is an excellent measure of the number of matches.
+
+[00:01:10.375] Count the right key
+An unmatched left record produces one row with null right fields. Count star counts that row. Count of the non-null right primary key measures actual matches and gives zero.
+
+[00:01:21.500] Place optional relationship conditions in ON
+Consider reporting all customers with how many completed orders they have. LEFT JOIN orders ON ... AND orders.status = 'completed' preserves customers with none. Writing WHERE orders.status = 'completed' afterward eliminates NULL-extended rows, effectively discarding customers without a matching completed order. The distinction is especially important when an existing customer has only pending orders, where WHERE also discards all actual matched rows.
+
+[00:01:51.250] Anti-joins and portability
+Find customers without orders with LEFT JOIN orders ON matching keys WHERE orders.order_id IS NULL. Use a non-null right-hand key to detect unmatched rows, not an optional field like city or an arbitrary nullable attribute. A NOT EXISTS subquery is another reliable anti-join pattern. Newer SQLite releases support RIGHT and FULL joins, but LEFT JOIN with the preferred table first is broadly portable and easy to reason about.
+
+[00:02:19.875] Preserving optional matches
+Put the optional order status filter in the on condition if all customers must survive. A right-side where filter rejects unmatched null rows and can destroy the intended left join.
+SQL:
+LEFT JOIN orders o
+ ON c.customer_id=o.customer_id
+ AND o.status='completed'
+
+[00:02:31.250] Professional reasoning · avoid common mistakes
+LEFT JOIN retains every row from the left source, extending right-side fields with NULL when there is no qualifying match. A right-side filter inside ON limits matching relationships without removing unmatched parents. The same condition in WHERE may reject NULL-extended rows and accidentally remove parents. Count a nullable right key rather than COUNT star when measuring matching children. Consider NOT EXISTS for a clear anti-join.

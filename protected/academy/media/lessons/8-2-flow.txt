@@ -1,0 +1,46 @@
+Preview, update, verify
+Unit 8 · 8-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Before the change
+An illustrative training table has Asha at seventy and Ben at sixty-five. Ben needs ten additional points. Preview identifier two with a SELECT before changing values in the temporary table.
+Preview rows: ['ID', 'Name', 'Score']
+1 | Asha | 70
+2 | Ben | 65
+
+[00:00:12.375] Apply precise update
+Update the matching record by adding ten to its score. The WHERE predicate isolates Ben. If we removed the predicate, both scores would change, which violates the intended business requirement.
+SQL:
+UPDATE lab_scores
+SET score=score+10
+WHERE id=2;
+
+[00:00:24.000] Compare the result
+Asha remains at seventy, and Ben now has seventy-five. The correct output demonstrates the targeted change. For real production work, retain a tested rollback strategy and appropriate write permissions.
+Preview rows: ['Name', 'Score']
+Asha | 70
+Ben | 75
+
+[00:00:36.500] Trace the transformation
+The script first establishes a temporary table, then inserts complete rows. UPDATE sends only rows whose predicate passes through a modification gate; all other rows remain. DELETE removes the selected candidate rows from the temporary table. A verification SELECT returns the current state. In production, the preview, transaction, backup and review stages are as important as the syntax itself.
+
+[00:01:01.375] Try a changed business requirement
+Update one cart row and delete another in a temporary sandbox. Read the new requirement and predict how the query must change. Verify that each DML predicate identifies the intended row and that only the remaining item is returned.
+
+[00:01:16.125] Solve the new requirement
+Verify that each DML predicate identifies the intended row and that only the remaining item is returned. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+CREATE TEMP TABLE sample_cart(id INTEGER PRIMARY KEY,quantity INTEGER); INSERT INTO sample_cart VALUES(1,2),(2,4); UPDATE sample_cart SET quantity=quantity+1 WHERE id=2; DELETE FROM sample_cart WHERE id=1; SELECT * FROM sample_cart ORDER BY id;
+
+[00:01:35.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Check the update predicate before changing the intended rows in the temporary sandbox. Verify the delete predicate so the demonstration only removes the intended temporary record.
+
+[00:02:04.875] Run the new query · visible fixture
+The practice engine returned 1 row across 2 columns. In one returned row, id is 2, and quantity is 5.
+Preview rows: ['id', 'quantity']
+2 | 5
+
+[00:02:12.125] Check robustness · alternate fixture
+The practice engine returned 1 row across 2 columns. In one returned row, id is 2, and quantity is 5. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['id', 'quantity']
+2 | 5

@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.791
+Maya needs elapsed calendar days between January first and January fifth.
+
+2
+00:00:04.791 --> 00:00:11.471
+The business definition says count days separating the two dates, not the inclusive number of calendar labels.
+
+3
+00:00:11.500 --> 00:00:14.307
+In SQLite subtract Julian day numbers.
+
+4
+00:00:14.307 --> 00:00:17.391
+SQL Server counts day boundaries with DATEDIFF.
+
+5
+00:00:17.391 --> 00:00:21.520
+MySQL subtracts the dates through DATEDIFF using end date first.
+
+6
+00:00:21.520 --> 00:00:23.976
+These forms are not interchangeable.
+
+7
+00:00:24.000 --> 00:00:28.087
+For the start and end dates in our example, elapsed days equals four.
+
+8
+00:00:28.087 --> 00:00:35.023
+Check the same known dates in your target database, especially if actual columns contain timestamps instead.
+
+9
+00:00:35.125 --> 00:00:39.638
+A business metric enters a dialect-independent definition stage first.
+
+10
+00:00:39.638 --> 00:00:46.434
+Next choose the engine-specific expression nodes: month formatting, calendar-day difference, limiting or casting.
+
+11
+00:00:46.434 --> 00:00:50.670
+The logical operations remain similar even if spellings differ.
+
+12
+00:00:50.670 --> 00:00:56.080
+Execute on the target engine and compare fixtures, boundary dates and numeric precision.
+
+13
+00:00:56.080 --> 00:01:04.936
+The SQLite playground demonstrates the local implementation, not certification that alternate SQL dialects were executed.
+
+14
+00:01:05.000 --> 00:01:08.959
+Practice broadly portable aggregate syntax for payment attempts.
+
+15
+00:01:08.959 --> 00:01:12.491
+Read the new requirement and predict how the query must change.
+
+16
+00:01:12.491 --> 00:01:18.424
+AVG ignores NULL amounts; the metric describes attempts not necessarily received cash.
+
+17
+00:01:18.500 --> 00:01:24.293
+AVG ignores NULL amounts; the metric describes attempts not necessarily received cash.
+
+18
+00:01:24.293 --> 00:01:30.172
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:30.172 --> 00:01:36.831
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:36.875 --> 00:01:42.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:42.370 --> 00:01:44.792
+Create one summary row per grouping key.
+
+22
+00:01:44.792 --> 00:01:48.559
+Check that the metric uses the intended input population.
+
+23
+00:01:48.559 --> 00:01:54.374
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:01:54.374 --> 00:01:56.775
+Choose output expressions and their order.
+
+25
+00:01:56.775 --> 00:01:59.603
+Aliases clarify what each expression means.
+
+26
+00:01:59.603 --> 00:02:03.808
+Name the relation or prior query stage supplying input rows.
+
+27
+00:02:03.875 --> 00:02:07.386
+The practice engine returned 2 rows across 3 columns.
+
+28
+00:02:07.386 --> 00:02:15.739
+In one returned row, status is failed, and attempts is 6, and average attempt is 2611.67.
+
+29
+00:02:15.739 --> 00:02:19.356
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:19.356 --> 00:02:25.034
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:25.125 --> 00:02:28.636
+The practice engine returned 2 rows across 3 columns.
+
+32
+00:02:28.636 --> 00:02:35.752
+In one returned row, status is failed, and attempts is 6, and average attempt is 1880.
+
+33
+00:02:35.752 --> 00:02:39.369
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:39.369 --> 00:02:44.906
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:44.906 --> 00:02:48.886
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:48.886 --> 00:02:56.228
+Changing the input data may change values and row counts without changing the intended definition of the metric.

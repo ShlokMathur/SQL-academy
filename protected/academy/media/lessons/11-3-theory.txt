@@ -1,0 +1,30 @@
+Calendar time series
+Unit 11 · 11-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Complete time series and rolling metrics. Our learning objectives are: Build a calendar date spine with recursive CTE. Show zero-activity days. Calculate a rolling average using a ROWS frame.
+
+[00:00:13.250] Missing dates vs zero values
+When no orders occurred on a given day, grouping orders by order_date returns no row for that day. A line chart may incorrectly join the previous active day to the next one. A reporting calendar, often called a date spine, supplies one row for every date that matters, including days when order counts are zero. This is essential when a seven-day window means seven calendar days.
+
+[00:00:36.625] An invisible date
+An order report may show Monday and Wednesday while omitting Tuesday when there were no orders. A line chart cannot infer whether the absent date means zero or missing data.
+
+[00:00:47.250] Generate dates recursively
+A recursive CTE has a starting row and a recursive SELECT that produces another row until a condition fails. For a date calendar, begin at MIN(order_date), use DATE(day,'+1 day') to advance, stop at MAX(order_date). A bounded reporting window is safer in a real database; never write recursion without a termination condition.
+
+[00:01:10.125] Create the date spine
+A recursive common table expression starts from a chosen date, repeatedly advances by one day, and stops at a specified ending date. This yields one row per calendar day.
+
+[00:01:21.000] Left join and fill zeros
+Aggregate orders to daily grain before joining to the calendar. Use LEFT JOIN calendar to the aggregate and COALESCE the missing count to zero. Without the date spine, a ROWS frame might mean seven observed records, not seven consecutive calendar days. With the spine, each record represents exactly one date.
+
+[00:01:40.125] Rolling calculations and boundaries
+AVG(daily_orders) OVER(ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) averages the current day plus up to six prior rows. The first six calendar days use shorter windows; if you need a full seven-day window only, use ROW_NUMBER or a window count to suppress partial periods. Do not confuse a rolling-average denominator with a cumulative-to-date denominator.
+
+[00:02:04.625] Roll over genuine dates
+Left join daily totals to the date spine and replace missing counts with zero. A seven-row moving frame then describes seven calendar rows, except shorter windows near the beginning.
+
+[00:02:16.000] Professional reasoning · avoid common mistakes
+A complete time series includes every calendar date in the defined interval. Missing source records can mean zero observed events only when data completeness and business definitions support it. A recursive date CTE has a start and a stopping rule. Left join daily aggregates to dates and fill absent observations under an explicit convention. A rolling seven-calendar-day metric then works over seven calendar rows, not just seven dates with records.

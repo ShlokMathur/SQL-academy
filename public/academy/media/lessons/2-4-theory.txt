@@ -1,0 +1,43 @@
+ORDER BY and LIMIT
+Unit 2 · 2-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, ORDER BY, LIMIT and OFFSET. Our learning objectives are: Specify sorted results. Use multiple sort keys for ties. Return deterministic top-N records.
+
+[00:00:11.000] Why row order is not automatic
+A SQL result is not guaranteed to arrive in the order records were inserted or by primary key. The database can choose physical access paths that produce different orders. ORDER BY explicitly defines the result ordering. By default ASC means smallest to largest or alphabetical order for text according to collation; DESC reverses it. In business reporting, specify an order whenever presentation or top-N selection matters.
+
+[00:00:39.250] Why row order is not automatic · continued
+Otherwise you could show a different top row even if the underlying data has not changed.
+
+[00:00:44.750] Order is explicit
+Database records have no guaranteed presentation order unless you request it. ORDER BY defines how result rows appear, while ASC sorts ascending and DESC sorts descending according to the chosen value.
+
+[00:00:58.125] Stable ordering for ties
+If two products have the same price, ORDER BY price DESC alone leaves their relative order unspecified. Add a second key such as product_id ASC: the database first sorts by descending price, then ascending ID among equal prices. Additional sort keys provide deterministic tie-breaking. This is essential when checking an exercise, slicing results for pagination, or consistently identifying the most expensive products. Sorting does not permanently rearrange the stored table.
+
+[00:01:29.625] Handle price ties
+Two products can have the same price. Sorting only by price leaves their relative order unspecified, so include a secondary identifier as a tie breaker for a deterministic ranked result.
+
+[00:01:42.250] LIMIT and OFFSET
+LIMIT n keeps at most n output rows. To get the three most expensive products, sort by price descending first and then use LIMIT 3. Without an ORDER BY, LIMIT retrieves some qualifying rows, not a justified top three. OFFSET n skips n rows in the ordered result, useful for simple pagination. If LIMIT exceeds the result size, it returns available rows rather than manufacturing records.
+
+[00:02:07.500] LIMIT and OFFSET · continued
+For very large tables, cursor or keyset pagination can be more efficient than large offsets.
+
+[00:02:13.875] Combining filters and sort
+A common query combines all these clauses: SELECT chosen columns FROM table WHERE condition ORDER BY sort_keys LIMIT count. Logically the filter removes unwanted records, then the remaining result is sorted, and LIMIT takes the requested number. The written clause order must follow SQL syntax, even though the database optimizer can implement a different execution strategy. When building a query, first check that rows are filtered correctly, then add ranking.
+
+[00:02:43.000] Combining filters and sort · continued
+TOP and FETCH syntax exist in other dialects; this lab uses SQLite LIMIT.
+
+[00:02:49.125] Limit the results
+LIMIT takes at most a requested number of output rows. Combine an explicit ORDER BY with LIMIT for a top N report. OFFSET skips rows from the sorted result for pagination.
+SQL:
+SELECT product_id, price FROM products
+ORDER BY price DESC, product_id ASC LIMIT
+3;
+
+[00:03:00.125] Professional reasoning · avoid common mistakes
+Databases do not guarantee a result order unless ORDER BY defines it. Multiple sort fields establish a priority: price may be the primary sort and product ID resolves equal price. A stable tie break makes reports and top-N exercises reproducible. LIMIT restricts the number of displayed records; OFFSET skips records first. Pagination by offset can become expensive or inconsistent when new rows arrive; keyset pagination is a common production alternative.

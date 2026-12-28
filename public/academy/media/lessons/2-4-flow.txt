@@ -1,0 +1,47 @@
+Top-N sorting pipeline
+Unit 2 · 2-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Start with prices
+In this sample, rows arrive in no meaningful order. The report needs the cheapest two products, so the pipeline must establish a ranking before it takes any limited subset of records.
+Preview rows: ['product_id', 'price']
+11 | 300
+12 | 100
+13 | 200
+
+[00:00:11.125] Sort ascending
+The sorting step places product twelve first at one hundred, thirteen next at two hundred, and eleven last at three hundred. The arrows describe result order, not changes to physical storage.
+
+[00:00:22.875] Keep two rows
+The last LIMIT step retains two sorted rows. Without the sorting step, selecting two rows would not necessarily mean choosing the cheapest products, because physical input order is not a ranking.
+Preview rows: ['product_id', 'price']
+12 | 100
+13 | 200
+
+[00:00:35.125] Trace the transformation
+Think of all candidate rows as cards with sorting keys. First sort by price or date. For any tie, use the second key. Then a window moves over the ordered cards: OFFSET controls the starting position, LIMIT controls its width. At the end, inspect the first and last row and confirm ordering. Reverse the direction and the cards reorder; changing LIMIT alone does not reverse the list.
+
+[00:00:59.250] Try a changed business requirement
+Show the second page of three products, cheapest first. Read the new requirement and predict how the query must change. Ascending price gives a stable list and offset three skips the first page. ID resolves ties.
+
+[00:01:12.125] Solve the new requirement
+Ascending price gives a stable list and offset three skips the first page. ID resolves ties. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT product_id,name,price FROM products ORDER BY price ASC,product_id ASC LIMIT 3 OFFSET 3;
+
+[00:01:30.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Limit the number of returned records after the specified ordering and other operations. Skip a defined number of rows in the ordered result. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:55.875] Run the new query · visible fixture
+The practice engine returned 3 rows across 3 columns. In one returned row, product id is 2, and name is SQL Handbook, and price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price']
+2 | SQL Handbook | 550
+5 | T-shirt | 650
+9 | Mouse | 800
+
+[00:02:15.625] Check robustness · alternate fixture
+The practice engine returned 3 rows across 3 columns. In one returned row, product id is 2, and name is SQL Handbook, and price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['product_id', 'name', 'price']
+2 | SQL Handbook | 550
+5 | T-shirt | 650
+9 | Mouse | 800

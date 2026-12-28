@@ -1,0 +1,57 @@
+Find customer names
+Unit 1 · 1-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The request
+Arjun requests a printable list of customer identifiers and names. He does not need every available field, so Maya knows which table to read and which columns to select.
+
+[00:00:11.125] The query
+Maya writes SELECT customer ID, name FROM customers. The comma separates the two output columns, and FROM specifies the table. This query reads all customer rows without changing any.
+SQL:
+SELECT customer_id, name FROM customers;
+
+[00:00:22.875] Illustrative result
+The fictional rows show Asha and Dev with separate identifiers. The selected columns are narrower than the original table, but all the available customer rows remain in the result.
+Preview rows: ['customer_id', 'name']
+101 | Asha
+102 | Dev
+
+[00:00:34.250] Analyst walkthrough
+Maya first asks which business entity the report is about, then inspects the columns rather than guessing. She could select every column while exploring, but a smaller projection is easier to review and safer to share. Keep the identifier even when the requested label is a person's name, since names may repeat.
+
+[00:00:53.125] Analyst walkthrough · continued
+If the second example shows the same customer identifier several times, that is not automatically a defect; the query is at order grain. Compare the row counts before claiming any data quality issue.
+
+[00:01:06.000] Worked query 1 · Explore customers
+Read the column headers first. For every result row, identify the customer’s identifier, name, location and signup date. The original table is unchanged. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT * FROM customers;
+
+[00:01:24.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:39.750] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 4 columns. In one returned row, customer id is 1, and name is Aarav, and city is Delhi, and signup date is 2026-01-01. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name', 'city', 'signup_date']
+1 | Aarav | Delhi | 2026-01-01
+2 | Diya | Mumbai | 2026-01-02
+3 | Kabir | Bangalore | 2026-01-05
+4 | Meera | Delhi | 2026-01-07
+5 | Riya | Pune | 2026-01-12
+
+[00:02:03.000] Worked query 2 · Inspect order records
+The output has three selected columns. Compare the meaning of customer_id with order_id: the first identifies the person, the second identifies the order. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, customer_id, status FROM orders;
+
+[00:02:21.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:36.625] Worked query 2 · actual practice output
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and customer id is 1, and status is completed. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'customer_id', 'status']
+101 | 1 | completed
+102 | 2 | completed
+103 | 1 | completed
+104 | 3 | pending
+105 | 4 | cancelled

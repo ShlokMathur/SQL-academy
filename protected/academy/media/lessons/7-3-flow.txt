@@ -1,0 +1,54 @@
+Sliding frame
+Unit 7 · 7-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Four observed amounts
+Imagine four daily observations with amounts ten, twenty, thirty and forty. The desired average includes the current record and at most two earlier observations, if those exist.
+Preview rows: ['Row', 'Amount']
+1 | 10
+2 | 20
+3 | 30
+4 | 40
+
+[00:00:11.125] The frame expands
+At row one, the frame contains ten. At row two, it contains ten and twenty. At row three, all three observed values become visible to the calculation.
+
+[00:00:20.750] Drop the oldest record
+At row four, ten falls outside the frame. Only twenty, thirty and forty contribute. The four moving averages become ten, fifteen, twenty and thirty in the output sequence.
+Preview rows: ['Row', 'Moving average']
+1 | 10
+2 | 15
+3 | 20
+4 | 30
+
+[00:00:31.625] Trace the transformation
+Order the daily summaries. On the first row, the unbounded-preceding frame contains only that day; on the second, it contains both days. For a rolling-three frame, slide a three-row bracket forward and drop the oldest row when a fourth enters. No records are collapsed. A partition boundary resets the bracket and running totals. Use one row per date to make daily interpretation unambiguous.
+
+[00:00:56.250] Try a changed business requirement
+Compute sums over the current and previous recorded payment dates. Read the new requirement and predict how the query must change. The frame contains at most two rows and does not guarantee consecutive calendar dates.
+
+[00:01:09.000] Solve the new requirement
+The frame contains at most two rows and does not guarantee consecutive calendar dates. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH daily AS(SELECT paid_date,SUM(amount) AS revenue FROM payments WHERE status='success' GROUP BY paid_date) SELECT paid_date,revenue,SUM(revenue) OVER(ORDER BY paid_date ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS two_record_total FROM daily ORDER BY paid_date;
+
+[00:01:26.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Specify which ordered records enter the calculation for the current row. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:01:55.625] Run the new query · visible fixture
+The practice engine returned 14 rows across 3 columns. In one returned row, paid date is 2026-01-03, and revenue is 3380, and two record total is 3380. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['paid_date', 'revenue', 'two_record_total']
+2026-01-03 | 3380 | 3380
+2026-01-05 | 5250 | 8630
+2026-01-18 | 1290 | 6540
+2026-01-19 | 420 | 1710
+2026-01-20 | 1860 | 2280
+
+[00:02:21.000] Check robustness · alternate fixture
+The practice engine returned 15 rows across 3 columns. In one returned row, paid date is 2026-01-03, and revenue is 4360, and two record total is 4360. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['paid_date', 'revenue', 'two_record_total']
+2026-01-03 | 4360 | 4360
+2026-01-05 | 6900 | 11260
+2026-01-18 | 840 | 7740
+2026-01-19 | 1500 | 2340
+2026-01-20 | 1560 | 3060

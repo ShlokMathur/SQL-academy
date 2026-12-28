@@ -1,0 +1,61 @@
+Payroll benchmarks
+Unit 7 · 7-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Arjun’s question
+Arjun wants salaries compared with department averages. His illustrative Sales employees earn forty and sixty, while Support has one employee earning thirty. Keep all three records visible.
+Preview rows: ['Name', 'Department', 'Salary']
+Asha | Sales | 40
+Ben | Sales | 60
+Chen | Support | 30
+
+[00:00:11.750] Calculate the benchmark
+Maya selects names and salaries, then calculates average salary over a partition by department. The window does not combine records, so individual salaries remain available for comparison.
+SQL:
+SELECT name,salary,AVG(salary) OVER(
+ PARTITION BY department) AS avg_pay
+FROM employees;
+
+[00:00:23.500] Read the result
+Both Sales employees receive benchmark fifty. Support receives thirty. Ben earns more than the Sales average, and Arjun sees that fact directly without losing any employee records.
+Preview rows: ['Name', 'Salary', 'Average']
+Asha | 40 | 50
+Ben | 60 | 50
+Chen | 30 | 30
+
+[00:00:35.125] Analyst walkthrough
+Compare each employee's salary to the company average without collapsing the employee rows. The second query changes the benchmark to an average within each department. Verify one department manually from the displayed salaries. Because the benchmark repeats alongside each employee, do not sum repeated averages when building a department report. A window function is different from a grouped aggregate even when both use AVG.
+
+[00:01:00.875] Worked query 1 · Company average beside each employee
+The AVG result appears beside each employee; it is identical on each row because there is no partition. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT employee_id, name, salary, ROUND(AVG(salary) OVER(), 2) AS company_avg FROM employees ORDER BY employee_id;
+
+[00:01:16.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:37.000] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 1, and name is Nisha, and salary is 120000, and company avg is 72500. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'name', 'salary', 'company_avg']
+1 | Nisha | 120000 | 72500
+2 | Rohan | 85000 | 72500
+3 | Tara | 95000 | 72500
+4 | Maya | 55000 | 72500
+5 | Ali | 75000 | 72500
+
+[00:02:00.750] Worked query 2 · Compare departments individually
+Each department has its own average. ORDER BY at the end controls display rather than partition membership. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT employee_id, department, salary, ROUND(AVG(salary) OVER(PARTITION BY department),2) AS dept_avg FROM employees ORDER BY department, employee_id;
+
+[00:02:15.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:43.625] Worked query 2 · actual practice output
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and dept avg is 81666.67. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'department', 'salary', 'dept_avg']
+3 | Engineering | 95000 | 81666.67
+5 | Engineering | 75000 | 81666.67
+7 | Engineering | 75000 | 81666.67
+8 | Finance | 65000 | 60000
+9 | Finance | 55000 | 60000

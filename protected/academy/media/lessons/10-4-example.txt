@@ -1,0 +1,61 @@
+Monthly cash collections
+Unit 10 · 10-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Four payment records
+Arjun wants cash receipts for February. The payment table contains a failed attempt of two hundred rupees, two February successes, and one success from the previous month.
+Preview rows: ['date', 'amount', 'status']
+Jan 30 | 500 | success
+Feb 1 | 200 | failed
+Feb 2 | 300 | success
+Feb 5 | 400 | success
+
+[00:00:10.750] Group by payment month
+Maya filters to successful records and derives the year and month from paid date. She sums amounts within each reporting month, not the month when the order was entered.
+SQL:
+SELECT strftime('%Y-%m',paid_date) month,
+ ROUND(SUM(amount),2) collected
+FROM payments
+WHERE status='success'
+GROUP BY month;
+
+[00:00:20.750] The monthly result
+January shows five hundred rupees and February shows seven hundred. The failed two-hundred rupee attempt contributes nothing, because recording an attempt does not guarantee that money was collected.
+Preview rows: ['month', 'collected']
+2026-01 | 500
+2026-02 | 700
+
+[00:00:32.875] Analyst walkthrough
+Group successful payments by paid month. Confirm that failed payment attempts do not contribute to collected amount. Then compute gross line value and collected cash independently per order, join them to all orders and calculate the difference. An unpaid order may have positive gross line value and zero collected under the example's convention. A real reconciliation would investigate cancellations, pending transactions, refunds and timing differences.
+
+[00:01:01.375] Worked query 1 · Cash collections by month
+This deliberately reports payment date, not order date. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT strftime('%Y-%m',paid_date) AS paid_month, ROUND(SUM(amount),2) AS collected FROM payments WHERE status='success' GROUP BY paid_month ORDER BY paid_month;
+
+[00:01:13.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:42.750] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 2 columns. In one returned row, paid month is 2026-01, and collected is 16200. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['paid_month', 'collected']
+2026-01 | 16200
+2026-02 | 8340
+2026-03 | 4660
+
+[00:02:03.000] Worked query 2 · Compare item value against receipts
+The independently aggregated sources join at order grain without fanout. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH lines AS (SELECT order_id,SUM(quantity*unit_price) AS gross FROM order_items GROUP BY order_id), cash AS (SELECT order_id,SUM(amount) AS collected FROM payments WHERE status='success' GROUP BY order_id) SELECT o.order_id, ROUND(COALESCE(l.gross,0),2) AS gross, ROUND(COALESCE(c.collected,0),2) AS collected, ROUND(COALESCE(l.gross,0)-COALESCE(c.collected,0),2) AS difference FROM orders o LEFT JOIN lines l ON l.order_id=o.order_id LEFT JOIN cash c ON c.order_id=o.order_id;
+
+[00:02:16.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:48.125] Worked query 2 · actual practice output
+The practice engine returned 20 rows across 4 columns. In one returned row, order id is 101, and gross is 2320, and collected is 2320, and difference is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'gross', 'collected', 'difference']
+101 | 2320 | 2320 | 0
+102 | 1060 | 1060 | 0
+103 | 5250 | 5250 | 0
+104 | 2180 | 0 | 2180
+105 | 2250 | 0 | 2250

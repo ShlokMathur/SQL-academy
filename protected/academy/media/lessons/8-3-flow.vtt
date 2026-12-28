@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.489
+A fictional temporary inventory record stores quantity ten.
+
+2
+00:00:03.489 --> 00:00:06.851
+Zara starts a transaction before trying an adjustment.
+
+3
+00:00:06.851 --> 00:00:12.443
+This creates a separate transaction boundary around the change from the previously stored value.
+
+4
+00:00:12.500 --> 00:00:15.115
+The update changes quantity from ten to six.
+
+5
+00:00:15.115 --> 00:00:18.199
+The changed value is visible on the current connection.
+
+6
+00:00:18.199 --> 00:00:23.215
+Zara discovers the adjustment must not be kept, so she explicitly rolls back.
+
+7
+00:00:23.250 --> 00:00:25.459
+The original quantity ten returns.
+
+8
+00:00:25.459 --> 00:00:27.498
+A selection confirms the value.
+
+9
+00:00:27.498 --> 00:00:36.961
+Ordinary statements outside an explicit transaction may commit automatically, so choose transaction boundaries before making related changes to
+
+10
+00:00:36.961 --> 00:00:38.073
+data.
+
+11
+00:00:38.125 --> 00:00:41.188
+Imagine a holding area for proposed changes.
+
+12
+00:00:41.188 --> 00:00:43.290
+BEGIN opens the unit of work.
+
+13
+00:00:43.290 --> 00:00:50.449
+Both debit and credit enter the transaction; validation checks required constraints and the conservation rule.
+
+14
+00:00:50.449 --> 00:00:55.261
+COMMIT makes the transaction's accepted changes permanent within that database.
+
+15
+00:00:55.261 --> 00:00:58.302
+ROLLBACK restores the state preceding the transaction.
+
+16
+00:00:58.302 --> 00:01:05.580
+The verification reads balance totals and individual balances; no actual money moves in this fictional sandbox.
+
+17
+00:01:05.625 --> 00:01:09.178
+Commit a delivery affecting two temporary stock records.
+
+18
+00:01:09.178 --> 00:01:12.710
+Read the new requirement and predict how the query must change.
+
+19
+00:01:12.710 --> 00:01:14.749
+Both updates are committed together.
+
+20
+00:01:14.749 --> 00:01:19.936
+Verify final inventory, then contrast this with the earlier rollback example.
+
+21
+00:01:20.000 --> 00:01:22.039
+Both updates are committed together.
+
+22
+00:01:22.039 --> 00:01:27.085
+Verify final inventory, then contrast this with the earlier rollback example.
+
+23
+00:01:27.085 --> 00:01:32.964
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+24
+00:01:32.964 --> 00:01:39.623
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+25
+00:01:39.625 --> 00:01:45.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+26
+00:01:45.120 --> 00:01:50.572
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+27
+00:01:50.572 --> 00:01:54.445
+Insert the demonstration values into the temporary structure.
+
+28
+00:01:54.445 --> 00:01:57.209
+Inspect the target column order and constraints.
+
+29
+00:01:57.209 --> 00:02:02.533
+Check the update predicate before changing the intended rows in the temporary sandbox.
+
+30
+00:02:02.533 --> 00:02:06.248
+Open a transaction around the intended sequence of writes.
+
+31
+00:02:06.250 --> 00:02:09.675
+The practice engine returned 2 rows across 2 columns.
+
+32
+00:02:09.675 --> 00:02:13.271
+In one returned row, id is 1, and qty is 8.
+
+33
+00:02:13.271 --> 00:02:16.889
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:16.889 --> 00:02:22.566
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:22.625 --> 00:02:26.050
+The practice engine returned 2 rows across 2 columns.
+
+36
+00:02:26.050 --> 00:02:29.646
+In one returned row, id is 1, and qty is 8.
+
+37
+00:02:29.646 --> 00:02:33.264
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:33.264 --> 00:02:38.801
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+39
+00:02:38.801 --> 00:02:42.781
+This is the same SQL against a second fictional dataset.
+
+40
+00:02:42.781 --> 00:02:50.122
+Changing the input data may change values and row counts without changing the intended definition of the metric.

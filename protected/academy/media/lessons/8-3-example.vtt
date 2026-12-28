@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.852
+Arjun uses fictional tokens for a transaction exercise.
+
+2
+00:00:03.852 --> 00:00:07.768
+Wallet one holds one hundred tokens and wallet two holds forty.
+
+3
+00:00:07.768 --> 00:00:12.549
+A transfer of twenty should preserve the combined total of one hundred forty.
+
+4
+00:00:12.625 --> 00:00:16.264
+Zara creates a temporary table and begins a transaction.
+
+5
+00:00:16.264 --> 00:00:20.948
+One update deducts twenty from wallet one, and another adds twenty to wallet two.
+
+6
+00:00:20.948 --> 00:00:23.126
+She commits both statements together.
+
+7
+00:00:23.250 --> 00:00:27.934
+The resulting balances are eighty and sixty, still totaling one hundred forty.
+
+8
+00:00:27.934 --> 00:00:30.357
+This demonstrates the intended invariant.
+
+9
+00:00:30.357 --> 00:00:38.509
+Real financial applications require additional concurrency controls, validation, auditability and appropriate permissions.
+
+10
+00:00:38.625 --> 00:00:44.738
+Start inventory at ten, then change the temporary quantity inside a transaction and roll back.
+
+11
+00:00:44.738 --> 00:00:47.609
+The final result should restore the starting value.
+
+12
+00:00:47.609 --> 00:00:56.624
+In the wallet demonstration, debit twenty units from one temporary wallet and credit twenty to another inside the same transaction before commit.
+
+13
+00:00:56.624 --> 00:00:59.004
+The total stays one hundred forty units.
+
+14
+00:00:59.004 --> 00:01:04.169
+Test a failed debit as a separate case and ensure no partial update is accepted.
+
+15
+00:01:04.250 --> 00:01:09.361
+After rollback, quantity is 10 again because the update was inside the transaction.
+
+16
+00:01:09.361 --> 00:01:11.037
+Read the query on the board.
+
+17
+00:01:11.037 --> 00:01:17.823
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:17.875 --> 00:01:23.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:23.370 --> 00:01:28.822
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+20
+00:01:28.822 --> 00:01:32.695
+Insert the demonstration values into the temporary structure.
+
+21
+00:01:32.695 --> 00:01:35.459
+Inspect the target column order and constraints.
+
+22
+00:01:35.459 --> 00:01:40.783
+Check the update predicate before changing the intended rows in the temporary sandbox.
+
+23
+00:01:40.783 --> 00:01:44.498
+Open a transaction around the intended sequence of writes.
+
+24
+00:01:44.500 --> 00:01:48.032
+The practice engine returned 1 row across 2 columns.
+
+25
+00:01:48.032 --> 00:01:51.789
+In one returned row, id is 1, and qty is 10.
+
+26
+00:01:51.875 --> 00:01:57.519
+The final balances are 80 and 60 and the combined total is still 140.
+
+27
+00:01:57.519 --> 00:01:59.195
+Read the query on the board.
+
+28
+00:01:59.195 --> 00:02:05.982
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:06.000 --> 00:02:11.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:11.495 --> 00:02:16.947
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+31
+00:02:16.947 --> 00:02:20.820
+Insert the demonstration values into the temporary structure.
+
+32
+00:02:20.820 --> 00:02:23.584
+Inspect the target column order and constraints.
+
+33
+00:02:23.584 --> 00:02:28.908
+Check the update predicate before changing the intended rows in the temporary sandbox.
+
+34
+00:02:28.908 --> 00:02:32.623
+Open a transaction around the intended sequence of writes.
+
+35
+00:02:32.625 --> 00:02:36.050
+The practice engine returned 2 rows across 2 columns.
+
+36
+00:02:36.050 --> 00:02:39.518
+In one returned row, id is 1, and balance is 80.
+
+37
+00:02:39.518 --> 00:02:43.136
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:43.136 --> 00:02:48.813
+If the query has no outer ordering clause, the displayed first row is not a promised order.

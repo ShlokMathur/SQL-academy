@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.105
+In this sample, rows arrive in no meaningful order.
+
+2
+00:00:03.105 --> 00:00:11.087
+The report needs the cheapest two products, so the pipeline must establish a ranking before it takes any limited subset of records.
+
+3
+00:00:11.125 --> 00:00:18.412
+The sorting step places product twelve first at one hundred, thirteen next at two hundred, and eleven last at three hundred.
+
+4
+00:00:18.412 --> 00:00:22.852
+The arrows describe result order, not changes to physical storage.
+
+5
+00:00:22.875 --> 00:00:25.724
+The last LIMIT step retains two sorted rows.
+
+6
+00:00:25.724 --> 00:00:33.971
+Without the sorting step, selecting two rows would not necessarily mean choosing the cheapest products, because physical input order is not a
+
+7
+00:00:33.971 --> 00:00:35.062
+ranking.
+
+8
+00:00:35.125 --> 00:00:38.678
+Think of all candidate rows as cards with sorting keys.
+
+9
+00:00:38.678 --> 00:00:40.568
+First sort by price or date.
+
+10
+00:00:40.568 --> 00:00:42.713
+For any tie, use the second key.
+
+11
+00:00:42.713 --> 00:00:49.488
+Then a window moves over the ordered cards: OFFSET controls the starting position, LIMIT controls its width.
+
+12
+00:00:49.488 --> 00:00:53.361
+At the end, inspect the first and last row and confirm ordering.
+
+13
+00:00:53.361 --> 00:00:59.166
+Reverse the direction and the cards reorder; changing LIMIT alone does not reverse the list.
+
+14
+00:00:59.250 --> 00:01:02.398
+Show the second page of three products, cheapest first.
+
+15
+00:01:02.398 --> 00:01:05.930
+Read the new requirement and predict how the query must change.
+
+16
+00:01:05.930 --> 00:01:10.315
+Ascending price gives a stable list and offset three skips the first page.
+
+17
+00:01:10.315 --> 00:01:12.003
+ID resolves ties.
+
+18
+00:01:12.125 --> 00:01:16.510
+Ascending price gives a stable list and offset three skips the first page.
+
+19
+00:01:16.510 --> 00:01:18.058
+ID resolves ties.
+
+20
+00:01:18.058 --> 00:01:23.937
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+21
+00:01:23.937 --> 00:01:30.596
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+22
+00:01:30.625 --> 00:01:36.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+23
+00:01:36.120 --> 00:01:41.934
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:01:41.934 --> 00:01:47.301
+Limit the number of returned records after the specified ordering and other operations.
+
+25
+00:01:47.301 --> 00:01:50.385
+Skip a defined number of rows in the ordered result.
+
+26
+00:01:50.385 --> 00:01:52.786
+Choose output expressions and their order.
+
+27
+00:01:52.786 --> 00:01:55.754
+Aliases clarify what each expression means.
+
+28
+00:01:55.875 --> 00:01:59.428
+The practice engine returned 3 rows across 3 columns.
+
+29
+00:01:59.428 --> 00:02:06.267
+In one returned row, product id is 2, and name is SQL Handbook, and price is 550.
+
+30
+00:02:06.267 --> 00:02:09.884
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:09.884 --> 00:02:15.562
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:15.625 --> 00:02:19.178
+The practice engine returned 3 rows across 3 columns.
+
+33
+00:02:19.178 --> 00:02:26.017
+In one returned row, product id is 2, and name is SQL Handbook, and price is 550.
+
+34
+00:02:26.017 --> 00:02:29.634
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:29.634 --> 00:02:35.172
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+36
+00:02:35.172 --> 00:02:39.152
+This is the same SQL against a second fictional dataset.
+
+37
+00:02:39.152 --> 00:02:46.493
+Changing the input data may change values and row counts without changing the intended definition of the metric.

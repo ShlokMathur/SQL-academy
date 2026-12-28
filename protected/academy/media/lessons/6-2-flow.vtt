@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.617
+Imagine three customers, with IDs one, two, and three.
+
+2
+00:00:03.617 --> 00:00:10.788
+The miniature orders table has two rows referencing one, no rows referencing two, and one row referencing three.
+
+3
+00:00:10.875 --> 00:00:15.516
+For customer one, the inner query finds a matching order, so exists is true.
+
+4
+00:00:15.516 --> 00:00:21.684
+The query does the same logical test for customers two and three using their current identifiers.
+
+5
+00:00:21.750 --> 00:00:26.071
+The filtered result contains customer IDs one and three once each.
+
+6
+00:00:26.071 --> 00:00:32.623
+It does not contain customer one twice, because exists is a yes or no predicate rather than a join.
+
+7
+00:00:32.625 --> 00:00:36.285
+An outer employee row enters a lookup based on department.
+
+8
+00:00:36.285 --> 00:00:41.161
+The matching salary rows form a benchmark, then the candidate salary is compared.
+
+9
+00:00:41.161 --> 00:00:49.429
+For an EXISTS gate, the nested stage returns true as soon as a matching qualifying record is logically found; otherwise false.
+
+10
+00:00:49.429 --> 00:00:53.836
+An unmatched customer can remain if an anti-join asks NOT EXISTS.
+
+11
+00:00:53.836 --> 00:00:59.108
+The diagram explains semantics, not a guarantee of physical per-row execution.
+
+12
+00:00:59.125 --> 00:01:02.124
+Find customers without any completed purchase.
+
+13
+00:01:02.124 --> 00:01:05.656
+Read the new requirement and predict how the query must change.
+
+14
+00:01:05.656 --> 00:01:09.520
+A customer may have other order statuses and still qualify.
+
+15
+00:01:09.625 --> 00:01:13.349
+A customer may have other order statuses and still qualify.
+
+16
+00:01:13.349 --> 00:01:19.228
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:19.228 --> 00:01:25.886
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:26.000 --> 00:01:31.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:31.495 --> 00:01:38.141
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:38.141 --> 00:01:41.375
+Check that no nested row meets the matching predicate.
+
+21
+00:01:41.375 --> 00:01:47.189
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:47.189 --> 00:01:49.591
+Choose output expressions and their order.
+
+23
+00:01:49.591 --> 00:01:52.559
+Aliases clarify what each expression means.
+
+24
+00:01:52.625 --> 00:01:56.221
+The practice engine returned 4 rows across 2 columns.
+
+25
+00:01:56.221 --> 00:02:00.137
+In one returned row, customer id is 4, and name is Meera.
+
+26
+00:02:00.137 --> 00:02:03.754
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:03.754 --> 00:02:09.432
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:09.500 --> 00:02:12.989
+The practice engine returned 3 rows across 2 columns.
+
+29
+00:02:12.989 --> 00:02:17.183
+In one returned row, customer id is 8, and name is Vihaan.
+
+30
+00:02:17.183 --> 00:02:20.800
+This panel shows a preview, not necessarily the full result.
+
+31
+00:02:20.800 --> 00:02:26.337
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+32
+00:02:26.337 --> 00:02:30.317
+This is the same SQL against a second fictional dataset.
+
+33
+00:02:30.317 --> 00:02:37.659
+Changing the input data may change values and row counts without changing the intended definition of the metric.

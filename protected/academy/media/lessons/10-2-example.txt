@@ -1,0 +1,56 @@
+First-week retention sample
+Unit 10 · 10-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A tiny cohort
+Maya has three customers who signed up on January first. Customer one returned January second and customer two on January eighth. Customer three did not return at all.
+Preview rows: ['customer', 'signup', 'return']
+1 | Jan 1 | Jan 2
+2 | Jan 1 | Jan 8
+3 | Jan 1 | None
+
+[00:00:11.000] Keep the whole cohort
+The left join keeps all three customers. Restrict event dates using the join condition so customers without matching activity remain available for the denominator of the metric.
+SQL:
+SELECT COUNT(DISTINCT c.customer_id) n,
+ COUNT(DISTINCT e.customer_id) kept
+FROM customers c LEFT JOIN events e
+ ON c.customer_id=e.customer_id
+AND julianday(e.event_date)-
+ julianday(c.signup_date) BETWEEN 1 AND 7
+
+[00:00:22.500] Two of three
+Two users returned during the defined window. Divide two by three, multiply by one hundred, and round for display. The result is sixty-six point six seven percent.
+
+[00:00:33.000] Analyst walkthrough
+The first example groups customers by signup month. The second applies an explicitly stated day-one-to-day-seven event window, using a left join to retain users without qualifying activity and distinct IDs on each side of the ratio. This is one possible weekly retention definition; it is not automatically day-seven exact retention. To compare cohorts in real business data, exclude or label immature cohorts whose full window has not elapsed.
+
+[00:01:02.500] Worked query 1 · Cohort sizes
+Each signup month becomes one cohort; all customers contribute to its size. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT strftime('%Y-%m',signup_date) AS cohort_month, COUNT(*) AS cohort_size FROM customers GROUP BY cohort_month ORDER BY cohort_month;
+
+[00:01:15.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:42.875] Worked query 1 · actual practice output
+The practice engine returned 3 rows across 2 columns. In one returned row, cohort month is 2026-01, and cohort size is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['cohort_month', 'cohort_size']
+2026-01 | 6
+2026-02 | 3
+2026-03 | 1
+
+[00:02:02.375] Worked query 2 · First-week event retention
+The left join preserves the complete signup cohort, including those without an event in the window. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT strftime('%Y-%m',c.signup_date) AS cohort_month, COUNT(DISTINCT c.customer_id) AS cohort_size, COUNT(DISTINCT e.customer_id) AS retained, ROUND(100.0*COUNT(DISTINCT e.customer_id)/NULLIF(COUNT(DISTINCT c.customer_id),0),2) AS pct FROM customers c LEFT JOIN events e ON c.customer_id=e.customer_id AND julianday(e.event_date)-julianday(c.signup_date) BETWEEN 1 AND 7 GROUP BY cohort_month;
+
+[00:02:16.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:43.500] Worked query 2 · actual practice output
+The practice engine returned 3 rows across 4 columns. In one returned row, cohort month is 2026-01, and cohort size is 6, and retained is 6, and pct is 100. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['cohort_month', 'cohort_size', 'retained', 'pct']
+2026-01 | 6 | 6 | 100
+2026-02 | 3 | 3 | 100
+2026-03 | 1 | 1 | 100

@@ -1,0 +1,39 @@
+Dates and NULL-safe calculations
+Unit 3 · 3-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Dates, COALESCE, NULLIF and robust output. Our learning objectives are: Extract ISO calendar parts. Calculate day differences. Distinguish missing values and default values.
+
+[00:00:12.500] Why format is part of a date definition
+A recorded order date is meaningful only when you know its representation and interpretation. Our practice dataset uses strings such as 2026-01-05. ISO dates are ordered year-month-day, making lexicographic ordering consistent with chronological ordering for date-only strings. If real data includes timezone offsets or non-ISO formats, SQL comparisons may behave differently. Store and filter consistent dates, and decide which timezone applies to business metrics.
+
+[00:00:46.500] Why format is part of a date definition · continued
+Never assume the date shown to a user exactly matches the stored timestamp.
+
+[00:00:51.125] Dates need formats
+ISO date strings store year, month and day in a predictable order. Valid ISO date-only values sort chronologically as text, but mixed timestamp formats and timezones require careful interpretation for reporting.
+
+[00:01:05.750] SQLite calendar functions
+DATE can normalize supported date expressions and apply modifiers, e.g. date(order_date, '+7 days'). STRFTIME('%Y-%m', order_date) produces a text year-month label such as 2026-01. This is a useful building block for monthly reports; grouping will arrive later. JULIANDAY converts a supported date/time to a comparable numeric day representation, so JULIANDAY(end_date) - JULIANDAY(start_date) calculates elapsed days. Other engines use different syntax such as DATEDIFF; do not assume these function names are universal.
+
+[00:01:44.625] SQLite calendar functions
+SQLite STRFTIME extracts formatted date labels, and DATE applies modifiers such as seven days later. JULIANDAY converts supported dates into numeric days, allowing elapsed days to be calculated by subtraction.
+SQL:
+SELECT STRFTIME('%Y-%m','2026-01-05'),
+DATE('2026-01-05','+7 days');
+
+[00:01:59.625] Safe defaults with COALESCE
+COALESCE returns the first non-NULL argument. COALESCE(city, 'Unknown') produces a display label if the city is missing. It does not update the original field. A numeric default requires business justification: COALESCE(amount, 0) may be appropriate if the defined meaning is no recorded contribution, but can also falsely treat an unknown amount as zero. Review missing values separately when you need to distinguish measurement coverage from actual amounts.
+
+[00:02:29.125] NULLIF and safe ratios
+NULLIF(a, b) returns NULL if a equals b; otherwise it returns a. The expression 100.0 * part / NULLIF(whole, 0) expresses an undefined ratio when the denominator is zero. This works across many SQL dialects and communicates why zero is handled specially. Keep the denominator definition clear: a conversion rate is conversions divided by the eligible population, not necessarily all records.
+
+[00:02:58.750] NULLIF and safe ratios · continued
+A date difference can also return NULL when either date is absent or invalid, indicating missing information rather than zero days.
+
+[00:03:07.375] Handle NULL intentionally
+COALESCE returns the first non-null argument, which permits a justified display default. NULLIF returns NULL when arguments match, allowing zero denominators to produce an undefined ratio instead of a misleading numeric value.
+
+[00:03:22.750] Professional reasoning · avoid common mistakes
+Dates require a consistent representation and business time zone. ISO date-only strings sort chronologically when valid and consistently formatted; mixed timestamps require care. STRFTIME can format calendar labels and JULIANDAY can calculate elapsed days in SQLite. COALESCE selects the first non-NULL value, not the first nonzero value. NULLIF can guard a zero denominator. An undefined rate and a measured zero rate are different business observations.

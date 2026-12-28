@@ -1,0 +1,45 @@
+NULL and text patterns
+Unit 2 · 2-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, NULL-aware filtering and LIKE patterns. Our learning objectives are: Find missing values with IS NULL. Understand three-valued logic. Match text patterns using LIKE.
+
+[00:00:11.125] The three possible truth values
+A regular comparison such as city = 'Delhi' is true when the value matches and false when a known value differs. If city is NULL, SQL cannot know whether it matches. The comparison evaluates unknown, represented by NULL. WHERE keeps only true; both false and unknown are excluded. Therefore WHERE city <> 'Delhi' does not return missing-city customers.
+
+[00:00:33.000] The three possible truth values · continued
+That is not a bug; it prevents you from pretending an unknown value is a known different city.
+
+[00:00:38.875] Three truth values
+A known city either matches Delhi or differs from it. An unknown city cannot be compared with certainty, so SQL treats that ordinary comparison as unknown. WHERE keeps true results only.
+
+[00:00:50.750] Use IS NULL rather than = NULL
+Missingness is tested with IS NULL and IS NOT NULL. Writing city = NULL or city <> NULL compares an unknown value and cannot produce the straightforward missing-value test you intended. Compare a missing-city report with a known-city report, and remember that an empty string is a different value. If the business uses blank strings as well as NULL for missing data, the condition needs to explicitly cover both.
+
+[00:01:15.750] Use IS NULL rather than = NULL · continued
+Do not silently standardize data during reporting unless the definition specifies it.
+
+[00:01:21.375] Test missingness
+Use IS NULL to locate missing values and IS NOT NULL to find known ones. Comparing with equals NULL does not serve as the special test for missing data.
+SQL:
+SELECT customer_id, name FROM customers
+WHERE city IS NULL;
+
+[00:01:31.125] Text patterns using LIKE
+LIKE tests whether a text value matches a pattern. The percent sign % matches zero or more characters, and the underscore _ matches exactly one character. For instance, name LIKE 'A%' finds names starting with A, and name LIKE '_a%' finds names with a as the second character. SQLite LIKE is ASCII-case-insensitive by default, but this can differ for non-ASCII text and by configuration or database.
+
+[00:01:57.375] Text patterns using LIKE · continued
+For exact equality, use = instead of LIKE.
+
+[00:02:00.625] Combining missingness and pattern conditions
+If you want customers with Delhi as a known city or with no city recorded, use city = 'Delhi' OR city IS NULL. If you want all customers whose known city begins with D, use city LIKE 'D%'; NULL will not match. To search for literal percent or underscore characters, use an ESCAPE clause where supported, rather than treating them as wildcards.
+
+[00:02:22.750] Combining missingness and pattern conditions · continued
+A precise filter states whether unknown records are retained, excluded or presented separately.
+
+[00:02:29.000] LIKE patterns
+LIKE uses the percent sign for zero or more characters and the underscore for exactly one character. Case matching can vary by database configuration, especially when handling non ASCII text.
+
+[00:02:41.500] Professional reasoning · avoid common mistakes
+SQL uses true, false and unknown. A comparison with NULL generally returns unknown, not true or false. Use IS NULL to find missing values and IS NOT NULL to find known values. LIKE uses percent as any sequence and underscore as one character; matching behavior can depend on database collation, case sensitivity and dialect. Do not assume a missing city is an unmatched LIKE pattern. Explain the rule separately for unknown values.

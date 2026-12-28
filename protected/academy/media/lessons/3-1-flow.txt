@@ -1,0 +1,48 @@
+A computed-column pipeline
+Unit 3 · 3-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Input line
+The illustrative row has quantity three and unit price one hundred fifty. These source fields describe a single purchase line, so multiplication is the correct calculation for its full line amount.
+Preview rows: ['quantity', 'unit_price']
+3 | 150
+
+[00:00:11.625] Apply arithmetic
+The first arrow multiplies three by one hundred fifty to get four hundred fifty. Then rounding to two decimal places prepares the value for display before assigning a friendly result label.
+
+[00:00:23.750] Show the result
+The final result places the computed value beside the original fields. This line total does not represent an entire multi-item order, and adding a result column does not permanently alter storage.
+Preview rows: ['quantity', 'unit_price', 'line_total']
+3 | 150 | 450
+
+[00:00:37.000] Trace the transformation
+Input values enter expression nodes: first multiply quantity and price, then pass the result to a rounding node if required. For a ratio, branch into numerator and denominator, detect absence or zero in the denominator, then divide only according to a defensible definition. Round the final display, leaving underlying values available for reconciliation. Nothing in this transformation modifies the original table.
+
+[00:01:04.750] Try a changed business requirement
+Calculate illustrative line value after a five percent discount. Read the new requirement and predict how the query must change. Multiplication by point nine five computes the remaining value, and rounding occurs at the end.
+
+[00:01:18.625] Solve the new requirement
+Multiplication by point nine five computes the remaining value, and rounding occurs at the end. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT order_id,product_id,quantity*unit_price AS gross,ROUND(quantity*unit_price*0.95,2) AS after_discount FROM order_items ORDER BY order_id,product_id;
+
+[00:01:37.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:58.000] Run the new query · visible fixture
+The practice engine returned 30 rows across 4 columns. In one returned row, order id is 101, and product id is 1, and gross is 120, and after discount is 114. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_id', 'gross', 'after_discount']
+101 | 1 | 120 | 114
+101 | 4 | 2200 | 2090
+102 | 2 | 1060 | 1007
+103 | 3 | 4800 | 4560
+103 | 6 | 450 | 427.5
+
+[00:02:20.875] Check robustness · alternate fixture
+The practice engine returned 31 rows across 4 columns. In one returned row, order id is 101, and product id is 2, and gross is 550, and after discount is 522.5. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'product_id', 'gross', 'after_discount']
+101 | 2 | 550 | 522.5
+101 | 5 | 650 | 617.5
+102 | 3 | 3160 | 3002
+103 | 4 | 6600 | 6270
+103 | 7 | 300 | 285

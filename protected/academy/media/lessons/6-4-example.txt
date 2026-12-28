@@ -1,0 +1,63 @@
+Repeat completed buyers with CTEs
+Unit 6 · 6-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A clearer loyalty rule
+Arjun has an illustrative set of completed orders for customer one twice, customer two once, and a pending order for customer two. He wants buyers with at least two completed orders.
+Preview rows: ['Buyer', 'Status']
+1 | completed
+1 | completed
+2 | completed
+2 | pending
+
+[00:00:11.500] Define two stages
+Maya names the filtered completed orders first, then names buyer totals computed from that filtered result. The final select uses the total count column as a straightforward row predicate.
+SQL:
+WITH completed AS (SELECT * FROM orders
+ WHERE status='completed'), totals AS (
+ SELECT customer_id,COUNT(*) n
+ FROM completed GROUP BY customer_id)
+SELECT customer_id,n FROM totals
+WHERE n>=2;
+
+[00:00:23.250] One qualifying buyer
+Only customer one qualifies, with two. Customer two has one completed order because the pending row was removed in the first stage. Each stage can be inspected independently for errors.
+Preview rows: ['Buyer', 'Completed']
+1 | 2
+
+[00:00:35.000] Analyst walkthrough
+Filter the order population in the first stage. Then aggregate by the required business entity in a second stage. A later SELECT reads the summarized result and applies remaining presentation or comparison logic. In the benchmark example, confirm the order-level total stage contains unique order IDs before joining or comparing. A well-named CTE makes it clear which numbers are eligible and at what level they exist.
+
+[00:01:02.500] Worked query 1 · Filter then aggregate in named stages
+The first CTE defines the qualifying rows; the second gives one row per buyer; the last stage filters the totals. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH completed AS (SELECT * FROM orders WHERE status='completed'), buyer_totals AS (SELECT customer_id,COUNT(*) AS n FROM completed GROUP BY customer_id) SELECT customer_id,n FROM buyer_totals WHERE n>=2;
+
+[00:01:18.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:50.500] Worked query 1 · actual practice output
+The practice engine returned 6 rows across 2 columns. In one returned row, customer id is 1, and n is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'n']
+1 | 4
+2 | 3
+3 | 2
+5 | 2
+6 | 2
+
+[00:02:07.125] Worked query 2 · Summarize each order then compare to a benchmark
+The average is calculated at order grain rather than item grain. The final query finds above-average orders. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH order_value AS (SELECT order_id,SUM(quantity*unit_price) AS line_value FROM order_items GROUP BY order_id), benchmark AS (SELECT AVG(line_value) AS avg_value FROM order_value) SELECT order_id,line_value FROM order_value WHERE line_value>(SELECT avg_value FROM benchmark);
+
+[00:02:22.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:54.125] Worked query 2 · actual practice output
+The practice engine returned 11 rows across 2 columns. In one returned row, order id is 101, and line value is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'line_value']
+101 | 2320
+103 | 5250
+104 | 2180
+105 | 2250
+109 | 4000

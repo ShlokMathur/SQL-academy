@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.617
+Imagine four scores: one hundred, ninety, ninety and eighty.
+
+2
+00:00:03.617 --> 00:00:04.995
+Sort them descending.
+
+3
+00:00:04.995 --> 00:00:10.843
+The middle two are equal, so different ranking functions can produce different sequences of positions.
+
+4
+00:00:10.875 --> 00:00:12.892
+ROW_NUMBER gives one through four.
+
+5
+00:00:12.892 --> 00:00:14.867
+RANK gives one, two, two, four.
+
+6
+00:00:14.867 --> 00:00:17.034
+DENSE_RANK gives one, two, two, three.
+
+7
+00:00:17.034 --> 00:00:21.175
+Only the first function assigns unique positions to every row.
+
+8
+00:00:21.250 --> 00:00:27.235
+Keeping positions up to two returns two rows with ROW_NUMBER, but three rows with either rank function.
+
+9
+00:00:27.235 --> 00:00:31.889
+Select the tie behavior that matches the business requirement before coding.
+
+10
+00:00:32.000 --> 00:00:34.273
+Sort the rows inside each partition.
+
+11
+00:00:34.273 --> 00:00:38.019
+Unique positions follow one, two, three regardless of tie.
+
+12
+00:00:38.019 --> 00:00:41.167
+Rank with ties instead follows one, two, two, four.
+
+13
+00:00:41.167 --> 00:00:43.547
+Dense rank follows one, two, two, three.
+
+14
+00:00:43.547 --> 00:00:47.228
+For an exactly-N goal, filter row number in a later stage.
+
+15
+00:00:47.228 --> 00:00:52.168
+For an include-ties goal, filter rank according to the precise business definition.
+
+16
+00:00:52.168 --> 00:00:55.072
+Finish with a stable display order if needed.
+
+17
+00:00:55.125 --> 00:00:57.868
+Rank distinct salary levels within departments.
+
+18
+00:00:57.868 --> 00:01:01.400
+Read the new requirement and predict how the query must change.
+
+19
+00:01:01.400 --> 00:01:07.866
+Tied employees receive the same dense rank; the outer sort still uses employee ID to display them.
+
+20
+00:01:07.875 --> 00:01:14.202
+Tied employees receive the same dense rank; the outer sort still uses employee ID to display them.
+
+21
+00:01:14.202 --> 00:01:20.080
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+22
+00:01:20.080 --> 00:01:26.739
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+23
+00:01:26.750 --> 00:01:32.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+24
+00:01:32.245 --> 00:01:36.310
+A separate logical window is maintained for each partition key.
+
+25
+00:01:36.310 --> 00:01:39.351
+The input rows remain individual output rows.
+
+26
+00:01:39.351 --> 00:01:45.166
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+27
+00:01:45.166 --> 00:01:47.567
+Choose output expressions and their order.
+
+28
+00:01:47.567 --> 00:01:50.395
+Aliases clarify what each expression means.
+
+29
+00:01:50.395 --> 00:01:54.601
+Name the relation or prior query stage supplying input rows.
+
+30
+00:01:54.625 --> 00:01:58.114
+The practice engine returned 10 rows across 4 columns.
+
+31
+00:01:58.114 --> 00:02:07.086
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and salary rank is 1.
+
+32
+00:02:07.086 --> 00:02:10.704
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:10.704 --> 00:02:16.381
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:16.500 --> 00:02:19.989
+The practice engine returned 10 rows across 4 columns.
+
+35
+00:02:19.989 --> 00:02:28.961
+In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and salary rank is 1.
+
+36
+00:02:28.961 --> 00:02:32.579
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:32.579 --> 00:02:38.116
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+38
+00:02:38.116 --> 00:02:42.096
+This is the same SQL against a second fictional dataset.
+
+39
+00:02:42.096 --> 00:02:49.437
+Changing the input data may change values and row counts without changing the intended definition of the metric.

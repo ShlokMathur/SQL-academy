@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.711
+Arjun has a fictional order with two item values, ten and twenty, and two successful payments of fifteen.
+
+2
+00:00:06.711 --> 00:00:12.708
+Joining both child tables directly produces four combinations and duplicates the amounts.
+
+3
+00:00:12.750 --> 00:00:16.986
+Maya groups item and payment facts separately by order identifier.
+
+4
+00:00:16.986 --> 00:00:21.073
+Each common table expression yields at most one record per order.
+
+5
+00:00:21.073 --> 00:00:24.681
+She then joins the two summarized facts to the parent order.
+
+6
+00:00:24.750 --> 00:00:29.199
+The item total is thirty and successful payments also total thirty.
+
+7
+00:00:29.199 --> 00:00:32.155
+The raw combination would double both to sixty.
+
+8
+00:00:32.155 --> 00:00:37.470
+Independently summarized facts give the correct values at the intended order grain.
+
+9
+00:00:37.500 --> 00:00:42.952
+Start with the direct date-range filter using inclusive lower and exclusive upper bounds.
+
+10
+00:00:42.952 --> 00:00:47.977
+Test dates exactly at both boundaries and confirm that the upper date is excluded.
+
+11
+00:00:47.977 --> 00:00:54.389
+Then summarize line items and successful payments separately at order grain and join those summaries.
+
+12
+00:00:54.389 --> 00:01:01.633
+Compare against independent totals, because an apparently faster raw join is unacceptable if it inflates a measure.
+
+13
+00:01:01.633 --> 00:01:07.183
+Real query plans, data distribution and indexes determine actual performance.
+
+14
+00:01:07.250 --> 00:01:11.699
+The half-open range covers the year without wrapping the column in a function.
+
+15
+00:01:11.699 --> 00:01:13.375
+Read the query on the board.
+
+16
+00:01:13.375 --> 00:01:20.162
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:20.250 --> 00:01:25.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:25.745 --> 00:01:32.391
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:32.391 --> 00:01:38.206
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+20
+00:01:38.206 --> 00:01:40.607
+Choose output expressions and their order.
+
+21
+00:01:40.607 --> 00:01:43.435
+Aliases clarify what each expression means.
+
+22
+00:01:43.435 --> 00:01:47.641
+Name the relation or prior query stage supplying input rows.
+
+23
+00:01:47.750 --> 00:01:51.346
+The practice engine returned 20 rows across 3 columns.
+
+24
+00:01:51.346 --> 00:02:01.705
+In one returned row, order id is 101, and customer id is 1, and order date is 2026-01-03.
+
+25
+00:02:01.705 --> 00:02:05.322
+This panel shows a preview, not necessarily the full result.
+
+26
+00:02:05.322 --> 00:02:10.999
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:11.000 --> 00:02:16.260
+Each CTE has at most one row per order, preventing item/payment fanout.
+
+28
+00:02:16.260 --> 00:02:17.936
+Read the query on the board.
+
+29
+00:02:17.936 --> 00:02:24.723
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:24.750 --> 00:02:30.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:30.245 --> 00:02:35.803
+Match qualifying records while retaining each left row even when the right side has no match.
+
+32
+00:02:35.803 --> 00:02:42.450
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+33
+00:02:42.450 --> 00:02:44.873
+Create one summary row per grouping key.
+
+34
+00:02:44.873 --> 00:02:48.639
+Check that the metric uses the intended input population.
+
+35
+00:02:48.639 --> 00:02:54.594
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+36
+00:02:54.625 --> 00:02:58.221
+The practice engine returned 20 rows across 3 columns.
+
+37
+00:02:58.221 --> 00:03:07.982
+In one returned row, order id is 101, and item value is 2320, and paid value is 2320.
+
+38
+00:03:07.982 --> 00:03:11.600
+This panel shows a preview, not necessarily the full result.
+
+39
+00:03:11.600 --> 00:03:17.277
+If the query has no outer ordering clause, the displayed first row is not a promised order.

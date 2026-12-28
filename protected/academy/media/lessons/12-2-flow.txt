@@ -1,0 +1,52 @@
+Successful payment adoption
+Unit 12 · 12-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Three distinct orders
+Zara has three orders. One received two successful attempts, another received a failure only, and the last has no attempts. The report must count paid orders once each.
+
+[00:00:10.875] Test for a match
+For every order, execute a correlated existence check looking for any payment whose order key matches and whose status is success. Return one logical flag for the entire order.
+SQL:
+EXISTS (SELECT 1 FROM payments p
+ WHERE p.order_id=o.order_id
+ AND p.status='success')
+
+[00:00:22.500] Count qualifying orders
+The first order receives flag one, and the remaining orders receive flag zero. Summing flags counts one order with successful payment, while counting every order gives a denominator of three.
+Preview rows: ['order', 'success flag']
+101 | 1
+102 | 0
+103 | 0
+
+[00:00:34.000] Trace the transformation
+Translate a stakeholder request into a definition block: entity, metric, scope and acceptance check. Employees flow into department baskets for headcount and average recorded salary. Orders independently enter an existence gate checking qualifying payment attempts. Group the Boolean indicators by order status. The output feeds a business recommendation only after reviewing data limits and validating the result.
+
+[00:01:00.125] Try a changed business requirement
+Report team size and employees with no manager recorded by department. Read the new requirement and predict how the query must change. Missing manager does not automatically mean an invalid record: it may legitimately describe a top-level employee or need investigation.
+
+[00:01:17.625] Solve the new requirement
+Missing manager does not automatically mean an invalid record: it may legitimately describe a top-level employee or need investigation. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT e.department,COUNT(*) AS employees,SUM(CASE WHEN e.manager_id IS NULL THEN 1 ELSE 0 END) AS no_manager FROM employees e GROUP BY e.department ORDER BY e.department;
+
+[00:01:39.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Evaluate the branches in written order, taking the first matching result. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:06.250] Run the new query · visible fixture
+The practice engine returned 5 rows across 3 columns. In one returned row, department is Engineering, and employees is 3, and no manager is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['department', 'employees', 'no_manager']
+Engineering | 3 | 0
+Finance | 2 | 0
+Management | 1 | 1
+Operations | 1 | 0
+Sales | 3 | 0
+
+[00:02:25.500] Check robustness · alternate fixture
+The practice engine returned 5 rows across 3 columns. In one returned row, department is Engineering, and employees is 3, and no manager is 0. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['department', 'employees', 'no_manager']
+Engineering | 3 | 0
+Finance | 2 | 0
+Management | 1 | 1
+Operations | 1 | 0
+Sales | 3 | 0

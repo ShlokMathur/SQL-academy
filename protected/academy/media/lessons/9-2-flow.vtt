@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.732
+A fictional spreadsheet repeats Asha’s city on two lines and repeats the pad name on another customer’s line.
+
+2
+00:00:06.732 --> 00:00:12.687
+Repeated attributes require multiple updates and can become inconsistent after a correction.
+
+3
+00:00:12.750 --> 00:00:18.885
+Create customers for customer facts, products for product facts, and order items for purchase facts.
+
+4
+00:00:18.885 --> 00:00:26.994
+Identifiers preserve relationships while removing repeated descriptive values from the transactional line records of the schema.
+
+5
+00:00:27.000 --> 00:00:32.089
+Join through stable identifiers when a report needs customer and product details.
+
+6
+00:00:32.089 --> 00:00:35.493
+Maintain a customer’s city once in the customer entity.
+
+7
+00:00:35.493 --> 00:00:40.744
+Keep purchase-time unit price separately because it represents a historical fact.
+
+8
+00:00:40.750 --> 00:00:48.506
+Product descriptions enter a product entity table; quantities and purchase-time prices belong in the event-linked line table.
+
+9
+00:00:48.506 --> 00:00:51.270
+A report reconnects them by product ID.
+
+10
+00:00:51.270 --> 00:00:55.634
+For a summary, collect lines into one order basket and compute amount.
+
+11
+00:00:55.634 --> 00:01:03.850
+An optional stored summary accelerates a repeated report, but must be refreshed from the source facts and tested against their totals.
+
+12
+00:01:03.875 --> 00:01:07.834
+Compare current catalog price with historical transaction price.
+
+13
+00:01:07.834 --> 00:01:11.366
+Read the new requirement and predict how the query must change.
+
+14
+00:01:11.366 --> 00:01:16.104
+The normalized catalog and transaction data have different legitimate meanings.
+
+15
+00:01:16.125 --> 00:01:20.724
+The normalized catalog and transaction data have different legitimate meanings.
+
+16
+00:01:20.724 --> 00:01:26.602
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:26.602 --> 00:01:33.261
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:33.375 --> 00:01:38.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:38.870 --> 00:01:42.508
+Match row combinations by the indicated relationship.
+
+20
+00:01:42.508 --> 00:01:45.102
+Test for unexpected row multiplication.
+
+21
+00:01:45.102 --> 00:01:50.916
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+22
+00:01:50.916 --> 00:01:53.318
+Choose output expressions and their order.
+
+23
+00:01:53.318 --> 00:01:56.146
+Aliases clarify what each expression means.
+
+24
+00:01:56.146 --> 00:02:00.351
+Name the relation or prior query stage supplying input rows.
+
+25
+00:02:00.375 --> 00:02:03.992
+The practice engine returned 30 rows across 4 columns.
+
+26
+00:02:03.992 --> 00:02:14.991
+In one returned row, order id is 101, and product id is 1, and catalog price is 120, and historical line price is 120.
+
+27
+00:02:14.991 --> 00:02:18.608
+This panel shows a preview, not necessarily the full result.
+
+28
+00:02:18.608 --> 00:02:24.286
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:02:24.375 --> 00:02:28.227
+The practice engine returned 31 rows across 4 columns.
+
+30
+00:02:28.227 --> 00:02:39.439
+In one returned row, order id is 101, and product id is 2, and catalog price is 550, and historical line price is 550.
+
+31
+00:02:39.439 --> 00:02:43.056
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:43.056 --> 00:02:48.594
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:48.594 --> 00:02:52.574
+This is the same SQL against a second fictional dataset.
+
+34
+00:02:52.574 --> 00:02:59.915
+Changing the input data may change values and row counts without changing the intended definition of the metric.

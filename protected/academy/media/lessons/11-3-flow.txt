@@ -1,0 +1,56 @@
+Seven-day rolling average
+Unit 11 · 11-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Seven consecutive dates
+Zara creates a complete weekly series. Suppose seven days contain order counts one, zero, two, three, zero, one and seven. The total across this week is fourteen.
+Preview rows: ['day', 'orders']
+Mon | 1
+Tue | 0
+Wed | 2
+Thu | 3
+Fri | 0
+Sat | 1
+Sun | 7
+
+[00:00:10.375] Define the window
+Order the date series chronologically. The window starts six records before the current date, where available, and includes the current record. It never jumps over dates with zero orders.
+SQL:
+AVG(n) OVER(ORDER BY day
+ROWS BETWEEN 6 PRECEDING
+AND CURRENT ROW)
+
+[00:00:21.250] Average the final frame
+The Sunday frame covers all seven days and fourteen total orders, so its average is exactly two orders per day. Earlier dates have shorter frames unless explicitly suppressed.
+
+[00:00:32.250] Trace the transformation
+A start date enters a recursive sequence generator. Each step adds one calendar day until reaching the upper bound. Independently group source rows by date. Left join to every generated day, turning absent counts into zero only under the chosen reporting rule. A seven-row bracket moves around a sequence with exactly one row per date. Check whether the first window is partial and label it accordingly.
+
+[00:00:57.000] Try a changed business requirement
+Create a complete calendar of successful daily cash collections. Read the new requirement and predict how the query must change. Dates without successful payments receive zero only under the demo observation assumption. The calendar is based on recorded payment dates.
+
+[00:01:13.125] Solve the new requirement
+Dates without successful payments receive zero only under the demo observation assumption. The calendar is based on recorded payment dates. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH RECURSIVE dates(day) AS(SELECT MIN(paid_date) FROM payments WHERE paid_date IS NOT NULL UNION ALL SELECT date(day,'+1 day') FROM dates WHERE day<(SELECT MAX(paid_date) FROM payments)), daily AS(SELECT paid_date,SUM(amount) AS collected FROM payments WHERE status='success' GROUP BY paid_date) SELECT d.day,COALESCE(n.collected,0) AS cash FROM dates d LEFT JOIN daily n ON d.day=n.paid_date WHERE d.day IS NOT NULL ORDER BY d.day;
+
+[00:01:34.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Construct repeated steps with a stopping condition. Verify the beginning and termination of the sequence. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population.
+
+[00:02:04.625] Run the new query · visible fixture
+The practice engine returned 63 rows across 2 columns. In one returned row, day is 2026-01-03, and cash is 3380. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['day', 'cash']
+2026-01-03 | 3380
+2026-01-04 | 0
+2026-01-05 | 5250
+2026-01-06 | 0
+2026-01-07 | 0
+
+[00:02:25.750] Check robustness · alternate fixture
+The practice engine returned 63 rows across 2 columns. In one returned row, day is 2026-01-03, and cash is 4360. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['day', 'cash']
+2026-01-03 | 4360
+2026-01-04 | 0
+2026-01-05 | 6900
+2026-01-06 | 0
+2026-01-07 | 0

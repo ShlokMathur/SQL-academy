@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.212
+Arjun has received five illustrative orders today.
+
+2
+00:00:03.212 --> 00:00:06.424
+Three are completed, one is pending, and one is cancelled.
+
+3
+00:00:06.424 --> 00:00:09.776
+He needs a small report to see where attention is needed.
+
+4
+00:00:09.875 --> 00:00:15.263
+Maya selects status and count star, groups on status, and sorts by count descending.
+
+5
+00:00:15.263 --> 00:00:19.831
+Every order in the same status bucket contributes one to that bucket’s number.
+
+6
+00:00:19.875 --> 00:00:21.956
+The completed bucket leads with three.
+
+7
+00:00:21.956 --> 00:00:26.064
+Pending and cancelled each count one and may tie in display order.
+
+8
+00:00:26.064 --> 00:00:29.907
+All group counts sum to five, matching the original order count.
+
+9
+00:00:30.000 --> 00:00:33.084
+Group order status to count transactions by state.
+
+10
+00:00:33.084 --> 00:00:37.853
+The count values should reconcile to total orders if no records were excluded.
+
+11
+00:00:37.853 --> 00:00:41.961
+Group products by category to calculate catalog price metrics.
+
+12
+00:00:41.961 --> 00:00:51.019
+Every category becomes an independent aggregate; categories with no source rows do not appear unless you start from a complete dimension and left
+
+13
+00:00:51.019 --> 00:00:51.905
+join.
+
+14
+00:00:51.905 --> 00:00:55.641
+Check the result grain by confirming unique grouping keys.
+
+15
+00:00:55.750 --> 00:00:58.322
+Each distinct status is a separate bucket.
+
+16
+00:00:58.322 --> 00:01:01.769
+The result provides counts so you can compare order states.
+
+17
+00:01:01.769 --> 00:01:03.445
+Read the query on the board.
+
+18
+00:01:03.445 --> 00:01:10.231
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+19
+00:01:10.250 --> 00:01:15.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+20
+00:01:15.745 --> 00:01:18.167
+Create one summary row per grouping key.
+
+21
+00:01:18.167 --> 00:01:21.934
+Check that the metric uses the intended input population.
+
+22
+00:01:21.934 --> 00:01:27.749
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:27.749 --> 00:01:30.150
+Choose output expressions and their order.
+
+24
+00:01:30.150 --> 00:01:32.978
+Aliases clarify what each expression means.
+
+25
+00:01:32.978 --> 00:01:37.183
+Name the relation or prior query stage supplying input rows.
+
+26
+00:01:37.250 --> 00:01:40.739
+The practice engine returned 3 rows across 2 columns.
+
+27
+00:01:40.739 --> 00:01:45.018
+In one returned row, status is completed, and order count is 15.
+
+28
+00:01:45.018 --> 00:01:48.635
+This panel shows a preview, not necessarily the full result.
+
+29
+00:01:48.635 --> 00:01:54.313
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:01:54.375 --> 00:01:57.736
+Count and average are calculated within each category.
+
+31
+00:01:57.736 --> 00:02:00.180
+Output grain is one row per category.
+
+32
+00:02:00.180 --> 00:02:01.856
+Read the query on the board.
+
+33
+00:02:01.856 --> 00:02:08.643
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+34
+00:02:08.750 --> 00:02:14.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+35
+00:02:14.245 --> 00:02:16.667
+Create one summary row per grouping key.
+
+36
+00:02:16.667 --> 00:02:20.434
+Check that the metric uses the intended input population.
+
+37
+00:02:20.434 --> 00:02:26.249
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+38
+00:02:26.249 --> 00:02:28.650
+Choose output expressions and their order.
+
+39
+00:02:28.650 --> 00:02:31.478
+Aliases clarify what each expression means.
+
+40
+00:02:31.478 --> 00:02:35.683
+Name the relation or prior query stage supplying input rows.
+
+41
+00:02:35.750 --> 00:02:39.325
+The practice engine returned 6 rows across 3 columns.
+
+42
+00:02:39.325 --> 00:02:45.865
+In one returned row, category is Books, and products is 1, and avg price is 550.
+
+43
+00:02:45.865 --> 00:02:49.482
+This panel shows a preview, not necessarily the full result.
+
+44
+00:02:49.482 --> 00:02:55.159
+If the query has no outer ordering clause, the displayed first row is not a promised order.

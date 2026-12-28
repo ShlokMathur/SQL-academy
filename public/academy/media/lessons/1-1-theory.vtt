@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.252
+In this lesson, What is a database.
+
+2
+00:00:02.252 --> 00:00:08.493
+Our learning objectives are: Explain data, database and DBMS in everyday language.
+
+3
+00:00:08.493 --> 00:00:11.044
+Identify tables, columns and rows.
+
+4
+00:00:11.044 --> 00:00:13.308
+Read and inspect real records.
+
+5
+00:00:13.375 --> 00:00:17.952
+Imagine you run an online shop and want to know who bought a phone last month.
+
+6
+00:00:17.952 --> 00:00:26.050
+You could maintain a notebook for each order, but once ten thousand customers arrive, the notebooks become impossible to search reliably.
+
+7
+00:00:26.050 --> 00:00:32.666
+A database is an organized collection of information that can be stored, updated, searched and analyzed.
+
+8
+00:00:32.750 --> 00:00:42.810
+A database management system (DBMS) is software that manages those records, protects their consistency and provides ways to retrieve them.
+
+9
+00:00:42.810 --> 00:00:48.049
+SQL is the language you use to communicate what you want to retrieve or change.
+
+10
+00:00:48.049 --> 00:00:53.129
+Think of SQL as instructions to the librarian, rather than the shelves themselves.
+
+11
+00:00:53.250 --> 00:00:57.017
+Arjun runs a busy online shop with thousands of orders.
+
+12
+00:00:57.017 --> 00:01:05.083
+A database stores organized records so the team can find and analyze information reliably rather than searching notebooks.
+
+13
+00:01:05.125 --> 00:01:09.446
+A relational database organizes related information in tables.
+
+14
+00:01:09.446 --> 00:01:12.637
+A customers table might have one row per customer.
+
+15
+00:01:12.637 --> 00:01:19.796
+Each column represents one defined attribute: customer_id, name, city and signup_date, for instance.
+
+16
+00:01:19.796 --> 00:01:24.501
+A row is a single instance of that defined structure, such as one customer.
+
+17
+00:01:24.501 --> 00:01:28.557
+A table usually represents one category of thing or event.
+
+18
+00:01:28.625 --> 00:01:37.341
+An orders table is not the same as customers: a customer can exist without buying anything, and one customer can have multiple orders.
+
+19
+00:01:37.341 --> 00:01:42.388
+This distinction, called the grain of a table, is essential for trustworthy reporting.
+
+20
+00:01:42.388 --> 00:01:46.700
+Before writing SQL, ask yourself exactly what one row means.
+
+21
+00:01:46.750 --> 00:01:52.330
+A customer row represents one person, whereas an order row represents one purchase attempt.
+
+22
+00:01:52.330 --> 00:01:57.346
+These different row meanings matter because one person may place several orders or none.
+
+23
+00:01:57.375 --> 00:02:04.086
+Our shop database includes customers, products, orders, order_items, employees, events and payments.
+
+24
+00:02:04.086 --> 00:02:13.228
+Customers represent people, products represent catalog entries, orders represent purchasing attempts, order_items are the individual products
+
+25
+00:02:13.228 --> 00:02:15.992
+within an order, and payments are payment attempts.
+
+26
+00:02:15.992 --> 00:02:21.466
+Employees describe people working in the business and events describe customer actions.
+
+27
+00:02:21.466 --> 00:02:25.382
+These are separate tables because the information has different grains.
+
+28
+00:02:25.382 --> 00:02:30.120
+A payment is not necessarily an order, and a customer can have many events.
+
+29
+00:02:30.125 --> 00:02:36.101
+Inspect the schema and rows before assuming meanings; a failed payment is still a payment record.
+
+30
+00:02:36.125 --> 00:02:45.865
+The easiest query is SELECT * FROM customers; SELECT chooses data, the asterisk means every available column, and FROM names the source table.
+
+31
+00:02:45.865 --> 00:02:47.904
+The semicolon ends a statement.
+
+32
+00:02:47.904 --> 00:02:54.892
+SQL is declarative: you describe the desired result, and the DBMS decides how to produce it.
+
+33
+00:02:54.892 --> 00:02:57.902
+SELECT reads data without changing the table.
+
+34
+00:02:58.000 --> 00:03:07.377
+Opening a table with SELECT * is helpful for exploration but in real reports it is often better to request only the columns you need.
+
+35
+00:03:07.377 --> 00:03:11.305
+Unless ORDER BY is used, do not assume a particular row order.
+
+36
+00:03:11.375 --> 00:03:13.222
+SQL is declarative.
+
+37
+00:03:13.222 --> 00:03:16.988
+You describe the desired result instead of writing a search loop.
+
+38
+00:03:16.988 --> 00:03:23.348
+SELECT chooses the output columns, FROM names the source, and a read query leaves records unchanged.
+
+39
+00:03:23.375 --> 00:03:26.779
+A database is not simply a spreadsheet with more cells.
+
+40
+00:03:26.779 --> 00:03:33.639
+A database can enforce relationships, let several users work safely, and answer questions across tables.
+
+41
+00:03:33.639 --> 00:03:38.494
+A database management system is the software that provides those operations.
+
+42
+00:03:38.494 --> 00:03:45.311
+Define grain before counting: the customer table counts people, whereas the orders table counts purchases.
+
+43
+00:03:45.311 --> 00:03:49.260
+This is why two answers can both be correct even though they differ.
+
+44
+00:03:49.375 --> 00:03:57.536
+Think of a supermarket receipt: the receipt number identifies a transaction; a line on the receipt identifies a purchased product.
+
+45
+00:03:57.536 --> 00:04:04.131
+A manager asking how many customers shopped is asking a different question from how many receipts were printed.

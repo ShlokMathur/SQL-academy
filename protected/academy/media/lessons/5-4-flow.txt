@@ -1,0 +1,46 @@
+Protect the reporting grain
+Unit 5 · 5-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The unsafe path
+Suppose a shop order has item quantities one and two, and three payment attempts. Joining both detail tables yields six rows. Adding quantities over the joined table produces nine.
+
+[00:00:11.250] The safe path
+Group the two item rows by order ID to obtain three units. Group payment attempts separately to obtain three attempts. Both intermediate results now contain one row for that order.
+
+[00:00:22.500] Verify the grain
+The final output contains three units and three payment attempts in one order row. Confirm by comparing each measure independently with the original detail table before publishing the report.
+Preview rows: ['Order', 'Units', 'Attempts']
+10 | 3 | 3
+
+[00:00:34.625] Trace the transformation
+A parent order splits toward item records and payment records. Joining both raw branches creates a grid of line and payment combinations; an amount on either branch repeats. Collapse each branch with GROUP BY order ID before reconnecting. Each branch now sends one summary row per parent. A left join can fill absent summaries according to a documented convention. The output preserves order grain and avoids accidental multiplication.
+
+[00:01:01.750] Try a changed business requirement
+Attach independent unit-quantity and payment-attempt summaries. Read the new requirement and predict how the query must change. Preaggregate each child before joining, retaining one row per order.
+
+[00:01:13.500] Solve the new requirement
+Preaggregate each child before joining, retaining one row per order. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH quantities AS (SELECT order_id,SUM(quantity) AS qty FROM order_items GROUP BY order_id), attempts AS (SELECT order_id,COUNT(*) AS n FROM payments GROUP BY order_id) SELECT o.order_id,COALESCE(q.qty,0) AS quantity,COALESCE(a.n,0) AS attempts FROM orders o LEFT JOIN quantities q ON q.order_id=o.order_id LEFT JOIN attempts a ON a.order_id=o.order_id ORDER BY o.order_id;
+
+[00:01:30.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:01.500] Run the new query · visible fixture
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and quantity is 2, and attempts is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'quantity', 'attempts']
+101 | 2 | 2
+102 | 2 | 1
+103 | 4 | 1
+104 | 1 | 0
+105 | 3 | 1
+
+[00:02:20.250] Check robustness · alternate fixture
+The practice engine returned 21 rows across 3 columns. In one returned row, order id is 101, and quantity is 2, and attempts is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'quantity', 'attempts']
+101 | 2 | 2
+102 | 2 | 1
+103 | 4 | 1
+104 | 1 | 0
+105 | 3 | 1

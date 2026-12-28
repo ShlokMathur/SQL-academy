@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.111
+In an illustrative batch, three order statuses are completed, pending and completed.
+
+2
+00:00:05.111 --> 00:00:10.937
+Convert each row into a numeric flag of one for completed and zero for anything else.
+
+3
+00:00:11.000 --> 00:00:14.105
+Sum adds one plus zero plus one, which is two.
+
+4
+00:00:14.105 --> 00:00:17.467
+Count star gives three because there are three total records.
+
+5
+00:00:17.467 --> 00:00:21.096
+These measures remain independent and share the same input.
+
+6
+00:00:21.125 --> 00:00:28.305
+Multiplying two divided by three using real arithmetic gives about sixty six point six seven percent.
+
+7
+00:00:28.305 --> 00:00:34.025
+Counting the flags instead would count the zero too, wrongly making completion appear perfect.
+
+8
+00:00:34.125 --> 00:00:38.660
+A row passes through a conditional classifier before contributing to a measure.
+
+9
+00:00:38.660 --> 00:00:45.093
+For an order classified completed, the completed counter increments; other counters may have separate rules.
+
+10
+00:00:45.093 --> 00:00:51.590
+For distinct customers, each qualifying ID enters a set first and repeated IDs are removed.
+
+11
+00:00:51.590 --> 00:01:00.212
+Compare group-specific sets: if one ID appears in two statuses, each group counts it, yet the union still counts it once overall.
+
+12
+00:01:00.250 --> 00:01:03.910
+Count payment attempts and large-valued attempts by status.
+
+13
+00:01:03.910 --> 00:01:07.442
+Read the new requirement and predict how the query must change.
+
+14
+00:01:07.442 --> 00:01:11.519
+Each conditional count measures payment rows, not distinct orders.
+
+15
+00:01:11.625 --> 00:01:15.562
+Each conditional count measures payment rows, not distinct orders.
+
+16
+00:01:15.562 --> 00:01:21.441
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+17
+00:01:21.441 --> 00:01:28.100
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+18
+00:01:28.125 --> 00:01:33.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:33.620 --> 00:01:36.042
+Create one summary row per grouping key.
+
+20
+00:01:36.042 --> 00:01:39.809
+Check that the metric uses the intended input population.
+
+21
+00:01:39.809 --> 00:01:44.002
+Evaluate the branches in written order, taking the first matching result.
+
+22
+00:01:44.002 --> 00:01:49.817
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:49.817 --> 00:01:52.218
+Choose output expressions and their order.
+
+24
+00:01:52.218 --> 00:01:55.186
+Aliases clarify what each expression means.
+
+25
+00:01:55.250 --> 00:01:58.761
+The practice engine returned 2 rows across 3 columns.
+
+26
+00:01:58.761 --> 00:02:04.362
+In one returned row, status is failed, and attempts is 6, and large attempts is 6.
+
+27
+00:02:04.362 --> 00:02:07.979
+This panel shows a preview, not necessarily the full result.
+
+28
+00:02:07.979 --> 00:02:13.657
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+29
+00:02:13.750 --> 00:02:17.261
+The practice engine returned 2 rows across 3 columns.
+
+30
+00:02:17.261 --> 00:02:22.862
+In one returned row, status is failed, and attempts is 6, and large attempts is 6.
+
+31
+00:02:22.862 --> 00:02:26.479
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:26.479 --> 00:02:32.017
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:32.017 --> 00:02:35.997
+This is the same SQL against a second fictional dataset.
+
+34
+00:02:35.997 --> 00:02:43.338
+Changing the input data may change values and row counts without changing the intended definition of the metric.

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.892
+In this lesson, KPIs, grain and revenue.
+
+2
+00:00:02.892 --> 00:00:07.128
+Our learning objectives are: Define a metric before writing SQL.
+
+3
+00:00:07.128 --> 00:00:10.276
+Distinguish orders, units, and monetary revenue.
+
+4
+00:00:10.276 --> 00:00:13.735
+Avoid revenue inflation across one-to-many joins.
+
+5
+00:00:13.750 --> 00:00:22.722
+Imagine a manager asks, ‘How much did we sell this month?’ You must ask whether sales means orders placed, completed orders, units sold, gross
+
+6
+00:00:22.722 --> 00:00:25.273
+merchandise value, or cash received.
+
+7
+00:00:25.273 --> 00:00:29.743
+An order may contain many products, and may have multiple payment attempts.
+
+8
+00:00:29.743 --> 00:00:32.315
+Each metric uses a different source of truth.
+
+9
+00:00:32.315 --> 00:00:38.014
+Write a one-line metric definition, time window and population before writing SELECT.
+
+10
+00:00:38.125 --> 00:00:40.676
+Arjun asks Maya how much the store sold.
+
+11
+00:00:40.676 --> 00:00:49.233
+Before opening SQL, she clarifies whether he means completed orders, units, gross sales value, or successful cash payments.
+
+12
+00:00:49.250 --> 00:00:57.667
+Grain answers ‘what does one row represent?’ In orders, one row is an order; in order_items, one row is a product line in an order.
+
+13
+00:00:57.667 --> 00:01:00.325
+In payments, one row is a payment attempt.
+
+14
+00:01:00.325 --> 00:01:05.222
+Quantity times unit_price is a line value, not necessarily cash received.
+
+15
+00:01:05.222 --> 00:01:11.527
+Joining all three tables can turn one order with two items and three payment attempts into six rows.
+
+16
+00:01:11.527 --> 00:01:15.285
+This makes neither SUM nor COUNT automatically safe.
+
+17
+00:01:15.375 --> 00:01:18.502
+In the orders table, one row describes one order.
+
+18
+00:01:18.502 --> 00:01:22.140
+In the items table, an order can have several product lines.
+
+19
+00:01:22.140 --> 00:01:25.300
+Grain tells us exactly what each row represents.
+
+20
+00:01:25.375 --> 00:01:32.534
+COUNT(*) counts rows, whereas COUNT(DISTINCT customer_id) counts unique customers and ignores NULL.
+
+21
+00:01:32.534 --> 00:01:37.282
+SUM(quantity*unit_price) sums the value of order lines.
+
+22
+00:01:37.282 --> 00:01:41.134
+Filter order status if your metric requires completed orders.
+
+23
+00:01:41.134 --> 00:01:46.116
+For actual payment success, work from payments and filter status = 'success'.
+
+24
+00:01:46.116 --> 00:01:55.356
+If a business has refunds or partial payments, further rules are required; our toy schema has neither a refund table nor currency information.
+
+25
+00:01:55.375 --> 00:02:03.152
+Independently compute the order count from orders, monetary totals from order_items, and successful-payment totals from payments.
+
+26
+00:02:03.152 --> 00:02:05.511
+Compare metrics at the same time window.
+
+27
+00:02:05.511 --> 00:02:10.366
+GROUP BY order_id on item and payment tables separately before joining them.
+
+28
+00:02:10.366 --> 00:02:19.316
+For a KPI report, do not just use DISTINCT on arbitrary monetary amounts: two legitimate orders can have identical values.
+
+29
+00:02:19.316 --> 00:02:21.324
+Use the correct key and grain.
+
+30
+00:02:21.375 --> 00:02:25.867
+Joining two item rows and three payment rows produces six combinations.
+
+31
+00:02:25.867 --> 00:02:28.738
+Summing after that join overstates both measures.
+
+32
+00:02:28.738 --> 00:02:32.346
+Aggregate the independent sources to order level first.
+
+33
+00:02:32.375 --> 00:02:37.166
+A KPI is a defined business measure, not simply a number in a query.
+
+34
+00:02:37.166 --> 00:02:42.639
+Specify numerator, denominator, population, time window, grain and exclusions.
+
+35
+00:02:42.639 --> 00:02:50.416
+Orders placed, completed sales value and cash collected may be different metrics because statuses and payment attempts differ.
+
+36
+00:02:50.416 --> 00:02:54.695
+Count entities using stable keys; sum amounts at the correct grain.
+
+37
+00:02:54.695 --> 00:02:57.599
+Reconcile independently before publishing.

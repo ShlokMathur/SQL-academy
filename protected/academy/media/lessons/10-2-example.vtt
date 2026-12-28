@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.425
+Maya has three customers who signed up on January first.
+
+2
+00:00:03.425 --> 00:00:08.365
+Customer one returned January second and customer two on January eighth.
+
+3
+00:00:08.365 --> 00:00:10.949
+Customer three did not return at all.
+
+4
+00:00:11.000 --> 00:00:13.444
+The left join keeps all three customers.
+
+5
+00:00:13.444 --> 00:00:22.385
+Restrict event dates using the join condition so customers without matching activity remain available for the denominator of the metric.
+
+6
+00:00:22.500 --> 00:00:25.328
+Two users returned during the defined window.
+
+7
+00:00:25.328 --> 00:00:29.905
+Divide two by three, multiply by one hundred, and round for display.
+
+8
+00:00:29.905 --> 00:00:32.980
+The result is sixty-six point six seven percent.
+
+9
+00:00:33.000 --> 00:00:36.233
+The first example groups customers by signup month.
+
+10
+00:00:36.233 --> 00:00:45.269
+The second applies an explicitly stated day-one-to-day-seven event window, using a left join to retain users without qualifying activity and
+
+11
+00:00:45.269 --> 00:00:48.183
+distinct IDs on each side of the ratio.
+
+12
+00:00:48.183 --> 00:00:54.872
+This is one possible weekly retention definition; it is not automatically day-seven exact retention.
+
+13
+00:00:54.872 --> 00:01:02.384
+To compare cohorts in real business data, exclude or label immature cohorts whose full window has not elapsed.
+
+14
+00:01:02.500 --> 00:01:07.312
+Each signup month becomes one cohort; all customers contribute to its size.
+
+15
+00:01:07.312 --> 00:01:08.988
+Read the query on the board.
+
+16
+00:01:08.988 --> 00:01:15.775
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:15.875 --> 00:01:21.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:21.370 --> 00:01:23.792
+Create one summary row per grouping key.
+
+19
+00:01:23.792 --> 00:01:27.559
+Check that the metric uses the intended input population.
+
+20
+00:01:27.559 --> 00:01:33.374
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+21
+00:01:33.374 --> 00:01:35.775
+Choose output expressions and their order.
+
+22
+00:01:35.775 --> 00:01:38.603
+Aliases clarify what each expression means.
+
+23
+00:01:38.603 --> 00:01:42.808
+Name the relation or prior query stage supplying input rows.
+
+24
+00:01:42.875 --> 00:01:46.364
+The practice engine returned 3 rows across 2 columns.
+
+25
+00:01:46.364 --> 00:01:53.011
+In one returned row, cohort month is 2026-01, and cohort size is 6.
+
+26
+00:01:53.011 --> 00:01:56.628
+This panel shows a preview, not necessarily the full result.
+
+27
+00:01:56.628 --> 00:02:02.306
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:02.375 --> 00:02:08.211
+The left join preserves the complete signup cohort, including those without an event in the window.
+
+29
+00:02:08.211 --> 00:02:09.887
+Read the query on the board.
+
+30
+00:02:09.887 --> 00:02:16.674
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+31
+00:02:16.750 --> 00:02:22.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+32
+00:02:22.245 --> 00:02:27.803
+Match qualifying records while retaining each left row even when the right side has no match.
+
+33
+00:02:27.803 --> 00:02:30.226
+Create one summary row per grouping key.
+
+34
+00:02:30.226 --> 00:02:33.993
+Check that the metric uses the intended input population.
+
+35
+00:02:33.993 --> 00:02:36.394
+Choose output expressions and their order.
+
+36
+00:02:36.394 --> 00:02:39.222
+Aliases clarify what each expression means.
+
+37
+00:02:39.222 --> 00:02:43.427
+Name the relation or prior query stage supplying input rows.
+
+38
+00:02:43.500 --> 00:02:47.053
+The practice engine returned 3 rows across 4 columns.
+
+39
+00:02:47.053 --> 00:02:57.391
+In one returned row, cohort month is 2026-01, and cohort size is 6, and retained is 6, and pct is 100.
+
+40
+00:02:57.391 --> 00:03:01.008
+This panel shows a preview, not necessarily the full result.
+
+41
+00:03:01.008 --> 00:03:06.685
+If the query has no outer ordering clause, the displayed first row is not a promised order.

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.700
+Arjun wants to preview a ten percent discount.
+
+2
+00:00:02.700 --> 00:00:10.809
+Maya explains that a product retains ninety percent of its original price, which can be calculated in a new column without an update.
+
+3
+00:00:10.875 --> 00:00:16.156
+Maya multiplies price by zero point ninety and rounds to two decimal places.
+
+4
+00:00:16.156 --> 00:00:23.263
+Showing both the stored price and the calculated discounted price lets the team compare before making changes.
+
+5
+00:00:23.375 --> 00:00:28.955
+The fictional values five hundred and one thousand become four hundred fifty and nine hundred.
+
+6
+00:00:28.955 --> 00:00:34.632
+The computed amounts appear only in the query result, and the products table is still unchanged.
+
+7
+00:00:34.750 --> 00:00:38.239
+Start with quantity and unit price as separate source fields.
+
+8
+00:00:38.239 --> 00:00:42.838
+Line value is a new computed column, so verify one row by hand.
+
+9
+00:00:42.838 --> 00:00:50.381
+Prices in the historical line table may differ from today’s product catalog; choose the one appropriate to the business question.
+
+10
+00:00:50.381 --> 00:00:54.809
+The integer-versus-real example shows why a decimal literal can matter.
+
+11
+00:00:54.809 --> 00:00:59.953
+A displayed zero produced by integer division could conceal a nonzero rate.
+
+12
+00:01:00.000 --> 00:01:07.021
+For financial metrics, production systems may use integer minor currency units or exact decimal types.
+
+13
+00:01:07.125 --> 00:01:12.748
+Each row gets its own rounded line total; this does not calculate a complete order total.
+
+14
+00:01:12.748 --> 00:01:14.424
+Read the query on the board.
+
+15
+00:01:14.424 --> 00:01:21.210
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:21.250 --> 00:01:26.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:26.745 --> 00:01:29.146
+Choose output expressions and their order.
+
+18
+00:01:29.146 --> 00:01:31.974
+Aliases clarify what each expression means.
+
+19
+00:01:31.974 --> 00:01:36.179
+Name the relation or prior query stage supplying input rows.
+
+20
+00:01:36.250 --> 00:01:39.910
+The practice engine returned 30 rows across 5 columns.
+
+21
+00:01:39.910 --> 00:01:51.143
+In one returned row, order id is 101, and product id is 1, and quantity is 1, and unit price is 120, and line total is 120.
+
+22
+00:01:51.143 --> 00:01:54.761
+This panel shows a preview, not necessarily the full result.
+
+23
+00:01:54.761 --> 00:02:00.438
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+24
+00:02:00.500 --> 00:02:05.952
+Run this small query to see why percentages should be calculated using real numbers.
+
+25
+00:02:05.952 --> 00:02:07.628
+Read the query on the board.
+
+26
+00:02:07.628 --> 00:02:14.415
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:14.500 --> 00:02:19.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:19.995 --> 00:02:22.396
+Choose output expressions and their order.
+
+29
+00:02:22.396 --> 00:02:25.364
+Aliases clarify what each expression means.
+
+30
+00:02:25.375 --> 00:02:28.907
+The practice engine returned 1 row across 3 columns.
+
+31
+00:02:28.907 --> 00:02:37.550
+In one returned row, integer result is 0, and decimal result is 0.5, and rounded result is 3.33.

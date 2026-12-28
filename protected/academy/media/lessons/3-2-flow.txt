@@ -1,0 +1,48 @@
+CASE decision tree
+Unit 3 · 3-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Missing value gate
+The diagram first asks whether a price is missing. If yes, it yields Unknown and stops. Otherwise the known price moves to numeric conditions, preventing an unknown price being labeled Premium.
+
+[00:00:12.125] Threshold checks
+A known price under five hundred becomes Budget. If false, a known price under two thousand becomes Standard. Otherwise ELSE yields Premium. The first true branch determines the result.
+
+[00:00:23.125] Verify boundaries
+The fictional examples show four hundred ninety nine as Budget, exactly five hundred as Standard, and exactly two thousand as Premium. Testing boundary values helps confirm your categories have clear definitions.
+Preview rows: ['price', 'band']
+499 | Budget
+500 | Standard
+2000 | Premium
+
+[00:00:36.375] Trace the transformation
+Make a ladder of ordered tests. Missing price is routed to Unknown first. Known low prices match the first numeric branch and never reach the second. A known middle price fails the first branch but matches the next. Everything else reaches ELSE. Verify with values on the boundary: the direction of each comparison determines the destination. No value should silently disappear.
+
+[00:00:59.625] Try a changed business requirement
+Classify products under a new price-band rule. Read the new requirement and predict how the query must change. Exact threshold 1000 belongs in High. NULL is explicitly Unknown.
+
+[00:01:11.000] Solve the new requirement
+Exact threshold 1000 belongs in High. NULL is explicitly Unknown. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT product_id,price,CASE WHEN price IS NULL THEN 'Unknown' WHEN price>=1000 THEN 'High' ELSE 'Low' END AS band FROM products ORDER BY product_id;
+
+[00:01:28.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Evaluate the branches in written order, taking the first matching result. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:53.375] Run the new query · visible fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, product id is 1, and price is 120, and band is Low. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'price', 'band']
+1 | 120 | Low
+2 | 550 | Low
+3 | 1600 | High
+4 | 2200 | High
+5 | 650 | Low
+
+[00:02:11.875] Check robustness · alternate fixture
+The practice engine returned 10 rows across 3 columns. In one returned row, product id is 1, and price is 120, and band is Low. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['product_id', 'price', 'band']
+1 | 120 | Low
+2 | 550 | Low
+3 | 1750 | High
+4 | 2200 | High
+5 | 650 | Low

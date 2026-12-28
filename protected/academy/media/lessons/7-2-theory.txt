@@ -1,0 +1,38 @@
+Ranking and ties
+Unit 7 · 7-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Rank rows with ROW_NUMBER, RANK and DENSE_RANK. Our learning objectives are: Rank records within groups. Handle ties intentionally. Find top-N rows using a CTE.
+
+[00:00:11.875] Three types of ranking
+Ranking is like arranging race participants by finish time. ROW_NUMBER assigns a unique sequential number, even if two runners tie. RANK gives equal ranks to tied runners and then skips positions: 1, 2, 2, 4. DENSE_RANK also gives equal ranks to ties, but never skips a position: 1, 2, 2, 3. The function you choose determines whether your business report keeps exactly N rows or includes everyone who shares an eligible rank.
+
+[00:00:39.750] Three rank functions
+ROW_NUMBER assigns unique sequential positions. RANK gives tied scores equal positions and skips ranks afterward. DENSE_RANK also shares tied ranks but leaves no gaps in the sequence.
+
+[00:00:51.375] Window order versus output order
+The ORDER BY inside OVER tells SQLite how to determine rank. For highest salary first use salary DESC. An ORDER BY at the end of the query tells SQLite how to display rows, which is separate. For ROW_NUMBER, add a stable tie-breaker such as employee_id ASC if you need an exact first row when salaries tie.
+
+[00:01:11.750] Window order versus output order · continued
+For RANK or DENSE_RANK, including employee_id in the window ORDER BY would break salary ties; leave it only in the final output order if ties must remain.
+
+[00:01:22.500] Tie-breaking order
+For highest values first, order descending inside the window. Add a unique identifier for stable ROW_NUMBER ties. Do not add that identifier when equal scores must share rank.
+SQL:
+RANK() OVER(ORDER BY price DESC)
+
+[00:01:33.500] Ranking within groups
+If a business asks for the top products in each category, a global rank is incorrect. Use PARTITION BY category to restart ranking independently within every category. This produces a rank next to every product. Similarly you can rank employee salaries within each department or orders by date within every customer. You should first decide what a row represents, then determine the group boundaries and ranking measure.
+
+[00:01:58.750] Top-N with a CTE
+You cannot use a window rank directly in WHERE because SQLite computes WHERE earlier. Put the rank into a CTE, such as WITH ranked AS (SELECT ..., ROW_NUMBER() OVER(...) AS rn FROM ...). Then SELECT from ranked WHERE rn <= 3. This makes the SQL easier to read and allows you to control results precisely.
+
+[00:02:18.375] Top-N with a CTE · continued
+Verify whether the question means top three products, or top three price levels including ties; use ROW_NUMBER for the first and DENSE_RANK for the second.
+
+[00:02:28.625] Restart by group
+For top products within every category, partition by category. Compute the rank in a common table expression, then filter the outer query because WHERE cannot directly access window results.
+
+[00:02:40.750] Professional reasoning · avoid common mistakes
+ROW_NUMBER assigns unique sequential numbers in window order; add a tie breaker to make a particular choice deterministic. RANK assigns equal ranks to ties and leaves gaps, while DENSE_RANK assigns equal ranks without gaps. A business request for exactly three rows differs from a request for the top three distinct prices. The window ordering calculates ranks; the outer ORDER BY decides display order.

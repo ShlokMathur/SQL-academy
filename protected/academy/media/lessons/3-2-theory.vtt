@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.892
+In this lesson, CASE: create business categories.
+
+2
+00:00:02.892 --> 00:00:06.381
+Our learning objectives are: Write searched CASE expressions.
+
+3
+00:00:06.381 --> 00:00:08.463
+Understand first-match behavior.
+
+4
+00:00:08.463 --> 00:00:11.409
+Create clear and exhaustive classifications.
+
+5
+00:00:11.500 --> 00:00:14.328
+A raw number often does not tell the whole story.
+
+6
+00:00:14.328 --> 00:00:19.865
+An analyst may classify products as budget, standard or premium depending on price.
+
+7
+00:00:19.865 --> 00:00:25.957
+SQL CASE is a conditional expression that returns a value based on a series of conditions.
+
+8
+00:00:25.957 --> 00:00:32.839
+Write CASE WHEN price &lt; 500 THEN 'Budget' WHEN price &lt; 2000 THEN 'Standard' ELSE 'Premium' END.
+
+9
+00:00:32.839 --> 00:00:35.444
+Each row is evaluated independently.
+
+10
+00:00:35.500 --> 00:00:40.973
+The result can appear in a SELECT list, ORDER BY or other contexts that accept expressions.
+
+11
+00:00:40.973 --> 00:00:44.176
+CASE is not a command that changes table data.
+
+12
+00:00:44.250 --> 00:00:47.099
+CASE returns one value based on conditions.
+
+13
+00:00:47.099 --> 00:00:54.151
+An analyst can turn raw numbers into Budget, Standard and Premium labels without changing the original data.
+
+14
+00:00:54.151 --> 00:00:56.479
+Each row is evaluated separately.
+
+15
+00:00:56.500 --> 00:01:02.315
+A searched CASE checks WHEN conditions in sequence and returns the result of the first true branch.
+
+16
+00:01:02.315 --> 00:01:06.188
+Put more specific conditions before broader ones when they overlap.
+
+17
+00:01:06.188 --> 00:01:15.715
+For example, price &lt; 2000 followed by price &lt; 500 would wrongly classify all products under 500 as Standard in the example above.
+
+18
+00:01:15.715 --> 00:01:24.229
+Plan categories with boundary values in mind: under 500, 500 through less than 2000, and at least 2000.
+
+19
+00:01:24.250 --> 00:01:30.013
+If your categories overlap or have unexplained gaps, your report may misclassify records.
+
+20
+00:01:30.125 --> 00:01:35.193
+Searched CASE evaluates conditions in written order and stops at the first true branch.
+
+21
+00:01:35.193 --> 00:01:43.750
+Place narrower conditions before broader overlapping conditions, or lower prices might accidentally receive a higher category label.
+
+22
+00:01:43.875 --> 00:01:47.300
+ELSE provides an outcome when no WHEN condition is true.
+
+23
+00:01:47.300 --> 00:01:50.256
+Without ELSE, a CASE with no match returns NULL.
+
+24
+00:01:50.256 --> 00:01:59.378
+If an input may be NULL, explicitly handle it before numeric comparisons so that an unknown price does not become Premium simply because every
+
+25
+00:01:59.378 --> 00:02:00.968
+comparison was unknown.
+
+26
+00:02:00.968 --> 00:02:04.650
+Good reporting distinguishes Unknown from valid categories.
+
+27
+00:02:04.650 --> 00:02:12.226
+This also helps readers identify data quality problems instead of mistakenly treating missingness as a business decision.
+
+28
+00:02:12.250 --> 00:02:20.689
+Simple CASE compares one expression to individual values, such as CASE status WHEN 'completed' THEN 'Finished' WHEN 'pending' THEN 'Open' ELSE
+
+29
+00:02:20.689 --> 00:02:21.831
+'Other' END.
+
+30
+00:02:21.831 --> 00:02:28.158
+Searched CASE permits full conditions and is useful for ranges, combined predicates, and IS NULL checks.
+
+31
+00:02:28.158 --> 00:02:30.687
+Both return an expression value for a row.
+
+32
+00:02:30.687 --> 00:02:35.030
+Choose readable labels and make sure business definitions are documented.
+
+33
+00:02:35.030 --> 00:02:41.305
+Later you will use conditional expressions inside SUM and COUNT to build metrics by category.
+
+34
+00:02:41.375 --> 00:02:45.462
+A NULL price does not satisfy ordinary numeric comparisons.
+
+35
+00:02:45.462 --> 00:02:54.467
+Check IS NULL explicitly before numerical rules and choose an appropriate ELSE branch so your category does not misrepresent unknown prices.
+
+36
+00:02:54.500 --> 00:02:57.989
+CASE is a conditional expression that returns a value.
+
+37
+00:02:57.989 --> 00:03:03.868
+Simple CASE compares one expression with values; searched CASE evaluates Boolean predicates.
+
+38
+00:03:03.868 --> 00:03:12.605
+Evaluation uses the first matching branch, so write overlapping conditions from narrow to broad and include an explicit ELSE when missingness
+
+39
+00:03:12.605 --> 00:03:13.513
+matters.
+
+40
+00:03:13.513 --> 00:03:19.264
+A category label is a business rule: document every threshold and what happens at the boundary.
+
+41
+00:03:19.264 --> 00:03:23.341
+Do not rely on ELSE to mix unknown and genuine high values.

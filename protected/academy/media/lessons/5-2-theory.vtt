@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.807
+In this lesson, LEFT JOIN and missing matches.
+
+2
+00:00:02.807 --> 00:00:06.232
+Our learning objectives are: Include unmatched customers.
+
+3
+00:00:06.232 --> 00:00:08.271
+Preserve optional relationships.
+
+4
+00:00:08.271 --> 00:00:10.364
+Choose ON versus WHERE correctly.
+
+5
+00:00:10.375 --> 00:00:18.152
+An INNER JOIN answers “which customers ordered?” but a manager might ask for every customer, including those who never ordered.
+
+6
+00:00:18.152 --> 00:00:25.034
+LEFT JOIN retains every row from the left input, filling columns from the right with NULL when no match exists.
+
+7
+00:00:25.034 --> 00:00:33.463
+This is a powerful tool for denominators, conversion rates, zero-activity customer segments and data quality investigations.
+
+8
+00:00:33.500 --> 00:00:38.867
+Arjun wants every registered customer in the report, including those who never purchased.
+
+9
+00:00:38.867 --> 00:00:41.460
+An inner join would hide inactive customers.
+
+10
+00:00:41.460 --> 00:00:45.004
+Left join keeps left records even without a right match.
+
+11
+00:00:45.125 --> 00:00:51.004
+If a customer has no orders, LEFT JOIN returns one customer row with NULL order_id.
+
+12
+00:00:51.004 --> 00:00:58.482
+COUNT(*) therefore returns one when grouped by that customer; COUNT(o.order_id) correctly returns zero.
+
+13
+00:00:58.482 --> 00:01:01.929
+If a customer has three matching orders, three rows appear.
+
+14
+00:01:01.929 --> 00:01:10.358
+Because the order ID is a non-null primary key on real order rows, its count is an excellent measure of the number of matches.
+
+15
+00:01:10.375 --> 00:01:14.547
+An unmatched left record produces one row with null right fields.
+
+16
+00:01:14.547 --> 00:01:16.266
+Count star counts that row.
+
+17
+00:01:16.266 --> 00:01:21.388
+Count of the non-null right primary key measures actual matches and gives zero.
+
+18
+00:01:21.500 --> 00:01:26.013
+Consider reporting all customers with how many completed orders they have.
+
+19
+00:01:26.013 --> 00:01:27.604
+LEFT JOIN orders ON ...
+
+20
+00:01:27.604 --> 00:01:31.776
+AND orders.status = 'completed' preserves customers with none.
+
+21
+00:01:31.776 --> 00:01:41.431
+Writing WHERE orders.status = 'completed' afterward eliminates NULL-extended rows, effectively discarding customers without a matching completed
+
+22
+00:01:41.431 --> 00:01:42.317
+order.
+
+23
+00:01:42.317 --> 00:01:51.195
+The distinction is especially important when an existing customer has only pending orders, where WHERE also discards all actual matched rows.
+
+24
+00:01:51.250 --> 00:01:57.811
+Find customers without orders with LEFT JOIN orders ON matching keys WHERE orders.order_id IS NULL.
+
+25
+00:01:57.811 --> 00:02:06.229
+Use a non-null right-hand key to detect unmatched rows, not an optional field like city or an arbitrary nullable attribute.
+
+26
+00:02:06.229 --> 00:02:10.486
+A NOT EXISTS subquery is another reliable anti-join pattern.
+
+27
+00:02:10.486 --> 00:02:19.811
+Newer SQLite releases support RIGHT and FULL joins, but LEFT JOIN with the preferred table first is broadly portable and easy to reason about.
+
+28
+00:02:19.875 --> 00:02:25.071
+Put the optional order status filter in the on condition if all customers must survive.
+
+29
+00:02:25.071 --> 00:02:31.154
+A right-side where filter rejects unmatched null rows and can destroy the intended left join.
+
+30
+00:02:31.250 --> 00:02:39.006
+LEFT JOIN retains every row from the left source, extending right-side fields with NULL when there is no qualifying match.
+
+31
+00:02:39.006 --> 00:02:44.906
+A right-side filter inside ON limits matching relationships without removing unmatched parents.
+
+32
+00:02:44.906 --> 00:02:50.721
+The same condition in WHERE may reject NULL-extended rows and accidentally remove parents.
+
+33
+00:02:50.721 --> 00:02:55.447
+Count a nullable right key rather than COUNT star when measuring matching children.
+
+34
+00:02:55.447 --> 00:02:58.181
+Consider NOT EXISTS for a clear anti-join.

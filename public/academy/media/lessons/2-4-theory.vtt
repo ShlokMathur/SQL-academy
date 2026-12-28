@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.721
+In this lesson, ORDER BY, LIMIT and OFFSET.
+
+2
+00:00:02.721 --> 00:00:06.189
+Our learning objectives are: Specify sorted results.
+
+3
+00:00:06.189 --> 00:00:08.335
+Use multiple sort keys for ties.
+
+4
+00:00:08.335 --> 00:00:10.961
+Return deterministic top-N records.
+
+5
+00:00:11.000 --> 00:00:17.476
+A SQL result is not guaranteed to arrive in the order records were inserted or by primary key.
+
+6
+00:00:17.476 --> 00:00:21.904
+The database can choose physical access paths that produce different orders.
+
+7
+00:00:21.904 --> 00:00:25.223
+ORDER BY explicitly defines the result ordering.
+
+8
+00:00:25.223 --> 00:00:33.000
+By default ASC means smallest to largest or alphabetical order for text according to collation; DESC reverses it.
+
+9
+00:00:33.000 --> 00:00:39.189
+In business reporting, specify an order whenever presentation or top-N selection matters.
+
+10
+00:00:39.250 --> 00:00:44.629
+Otherwise you could show a different top row even if the underlying data has not changed.
+
+11
+00:00:44.750 --> 00:00:49.903
+Database records have no guaranteed presentation order unless you request it.
+
+12
+00:00:49.903 --> 00:00:58.013
+ORDER BY defines how result rows appear, while ASC sorts ascending and DESC sorts descending according to the chosen value.
+
+13
+00:00:58.125 --> 00:01:04.814
+If two products have the same price, ORDER BY price DESC alone leaves their relative order unspecified.
+
+14
+00:01:04.814 --> 00:01:13.786
+Add a second key such as product_id ASC: the database first sorts by descending price, then ascending ID among equal prices.
+
+15
+00:01:13.786 --> 00:01:17.254
+Additional sort keys provide deterministic tie-breaking.
+
+16
+00:01:17.254 --> 00:01:26.141
+This is essential when checking an exercise, slicing results for pagination, or consistently identifying the most expensive products.
+
+17
+00:01:26.141 --> 00:01:29.578
+Sorting does not permanently rearrange the stored table.
+
+18
+00:01:29.625 --> 00:01:31.749
+Two products can have the same price.
+
+19
+00:01:31.749 --> 00:01:41.148
+Sorting only by price leaves their relative order unspecified, so include a secondary identifier as a tie breaker for a deterministic ranked
+
+20
+00:01:41.148 --> 00:01:42.238
+result.
+
+21
+00:01:42.250 --> 00:01:44.715
+LIMIT n keeps at most n output rows.
+
+22
+00:01:44.715 --> 00:01:50.679
+To get the three most expensive products, sort by price descending first and then use LIMIT 3.
+
+23
+00:01:50.679 --> 00:01:56.217
+Without an ORDER BY, LIMIT retrieves some qualifying rows, not a justified top three.
+
+24
+00:01:56.217 --> 00:02:01.306
+OFFSET n skips n rows in the ordered result, useful for simple pagination.
+
+25
+00:02:01.306 --> 00:02:07.474
+If LIMIT exceeds the result size, it returns available rows rather than manufacturing records.
+
+26
+00:02:07.500 --> 00:02:13.775
+For very large tables, cursor or keyset pagination can be more efficient than large offsets.
+
+27
+00:02:13.875 --> 00:02:22.079
+A common query combines all these clauses: SELECT chosen columns FROM table WHERE condition ORDER BY sort_keys LIMIT count.
+
+28
+00:02:22.079 --> 00:02:29.664
+Logically the filter removes unwanted records, then the remaining result is sorted, and LIMIT takes the requested number.
+
+29
+00:02:29.664 --> 00:02:37.911
+The written clause order must follow SQL syntax, even though the database optimizer can implement a different execution strategy.
+
+30
+00:02:37.911 --> 00:02:42.927
+When building a query, first check that rows are filtered correctly, then add ranking.
+
+31
+00:02:43.000 --> 00:02:49.040
+TOP and FETCH syntax exist in other dialects; this lab uses SQLite LIMIT.
+
+32
+00:02:49.125 --> 00:02:52.486
+LIMIT takes at most a requested number of output rows.
+
+33
+00:02:52.486 --> 00:02:56.317
+Combine an explicit ORDER BY with LIMIT for a top N report.
+
+34
+00:02:56.317 --> 00:03:00.010
+OFFSET skips rows from the sorted result for pagination.
+
+35
+00:03:00.125 --> 00:03:04.894
+Databases do not guarantee a result order unless ORDER BY defines it.
+
+36
+00:03:04.894 --> 00:03:12.629
+Multiple sort fields establish a priority: price may be the primary sort and product ID resolves equal price.
+
+37
+00:03:12.629 --> 00:03:17.569
+A stable tie break makes reports and top-N exercises reproducible.
+
+38
+00:03:17.569 --> 00:03:22.146
+LIMIT restricts the number of displayed records; OFFSET skips records first.
+
+39
+00:03:22.146 --> 00:03:31.621
+Pagination by offset can become expensive or inconsistent when new rows arrive; keyset pagination is a common production alternative.

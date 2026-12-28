@@ -1,0 +1,59 @@
+Filter products by budget
+Unit 2 · 2-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Arjun's request
+Arjun needs products priced at least five hundred. In these fictional prices, three hundred fails while exactly five hundred and seven hundred meet the requirement. At least includes the boundary.
+Preview rows: ['product_id', 'price']
+11 | 300
+12 | 500
+13 | 700
+
+[00:00:11.875] The query
+Maya writes WHERE price greater than or equal to five hundred. Numeric literals need no quotes, and the equals part matters because the business includes items priced exactly five hundred.
+SQL:
+SELECT product_id, price FROM products
+WHERE price >= 500;
+
+[00:00:23.250] Check sample output
+The fictional result includes products twelve and thirteen. Product eleven is absent because its price is below the threshold. All three product rows still exist in the original table.
+Preview rows: ['product_id', 'price']
+12 | 500
+13 | 700
+
+[00:00:34.375] Analyst walkthrough
+Maya counts the unfiltered population before examining eligible completed orders. This provides a consistency check: the number retained by the filter cannot exceed the source population. The line value expression uses quantity times the historical unit price, not the current catalog price. Check a line with value exactly at the threshold and compare it with another just below. Be explicit about whether a threshold applies per item, per line or per order.
+
+[00:01:03.125] Worked query 1 · Completed orders
+Only the completed state qualifies; pending and cancelled orders do not. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, order_date, status FROM orders WHERE status = 'completed';
+
+[00:01:16.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:38.000] Worked query 1 · actual practice output
+The practice engine returned 15 rows across 3 columns. In one returned row, order id is 101, and order date is 2026-01-03, and status is completed. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_date', 'status']
+101 | 2026-01-03 | completed
+102 | 2026-01-03 | completed
+103 | 2026-01-05 | completed
+106 | 2026-01-18 | completed
+107 | 2026-01-19 | completed
+
+[00:02:01.125] Worked query 2 · Large item values
+The expression tests each line item value individually. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, product_id, quantity, unit_price FROM order_items WHERE quantity * unit_price > 1000;
+
+[00:02:13.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:35.000] Worked query 2 · actual practice output
+The practice engine returned 18 rows across 4 columns. In one returned row, order id is 101, and product id is 4, and quantity is 1, and unit price is 2200. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_id', 'quantity', 'unit_price']
+101 | 4 | 1 | 2200
+102 | 2 | 2 | 530
+103 | 3 | 3 | 1600
+104 | 4 | 1 | 2180
+105 | 5 | 2 | 650

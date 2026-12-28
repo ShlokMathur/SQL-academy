@@ -1,0 +1,57 @@
+Count buyers and orders
+Unit 10 · 10-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The manager’s question
+Arjun wants to know how many completed orders his shop received and how many people bought. Maya notices that one customer appears twice in this tiny example.
+Preview rows: ['order', 'customer', 'status']
+101 | 1 | completed
+102 | 1 | completed
+103 | 2 | pending
+104 | 3 | completed
+
+[00:00:09.625] Write two counts
+Maya filters to completed orders, counts the eligible rows, then counts distinct customer identifiers. The same filtered population supports two separate metrics without confusing orders with people.
+SQL:
+SELECT COUNT(*) AS orders,
+ COUNT(DISTINCT customer_id) AS buyers
+FROM orders
+WHERE status='completed';
+
+[00:00:22.750] Read the answer
+Three completed rows correspond to two buyers. Customer one ordered twice, and customer three ordered once. Maya reports both measures because order frequency and customer adoption answer different questions.
+Preview rows: ['orders', 'buyers']
+3 | 2
+
+[00:00:35.875] Analyst walkthrough
+The first report counts completed orders and distinct buyers, demonstrating two business measures from the same filtered population. Do not calculate the buyer count by counting orders. In the second report, sum historical line values at order grain before attaching them to completed orders. Check one order manually from the line table. For a real business, taxes, refunds, discounts and currencies would require additional definitions and data.
+
+[00:01:04.125] Worked query 1 · Completed orders and buyers
+The filter defines eligible orders first. These two distinct metrics share the population. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT COUNT(*) AS completed_orders, COUNT(DISTINCT customer_id) AS buyers FROM orders WHERE status='completed';
+
+[00:01:18.250] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:39.875] Worked query 1 · actual practice output
+The practice engine returned 1 row across 2 columns. In one returned row, completed orders is 15, and buyers is 6.
+Preview rows: ['completed_orders', 'buyers']
+15 | 6
+
+[00:01:48.000] Worked query 2 · Revenue per completed order
+Aggregate lines at order grain before joining. COALESCE means a missing line total is shown as 0 under this explicit convention. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH line_totals AS (SELECT order_id, SUM(quantity*unit_price) AS value FROM order_items GROUP BY order_id) SELECT o.order_id, ROUND(COALESCE(t.value,0),2) AS order_value FROM orders o LEFT JOIN line_totals t ON o.order_id=t.order_id WHERE o.status='completed';
+
+[00:02:05.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:37.125] Worked query 2 · actual practice output
+The practice engine returned 15 rows across 2 columns. In one returned row, order id is 101, and order value is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_value']
+101 | 2320
+102 | 1060
+103 | 5250
+106 | 1290
+107 | 420

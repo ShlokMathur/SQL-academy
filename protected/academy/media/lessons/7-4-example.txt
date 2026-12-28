@@ -1,0 +1,63 @@
+Repeat purchase gaps
+Unit 7 · 7-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Three customer orders
+Arjun wants to understand repeat purchases. Fictional customer ten places orders on January first, fourth and tenth. We will calculate elapsed days between consecutive orders for that customer.
+Preview rows: ['Order', 'Date']
+1 | Jan 1
+2 | Jan 4
+3 | Jan 10
+
+[00:00:12.125] Get the earlier date
+Maya partitions orders by customer and sorts by date and identifier. LAG retrieves the previous order date, then Julian day subtraction calculates elapsed days between the two dates.
+SQL:
+WITH h AS (SELECT *,LAG(order_date) OVER(
+ PARTITION BY customer_id ORDER BY order_date,order_id) prev
+ FROM orders)
+SELECT order_id,order_date,
+ JULIANDAY(order_date)-JULIANDAY(prev) gap FROM h;
+
+[00:00:24.250] Explain the missing value
+The first order has no previous order, so its gap is NULL. January fourth is three days later and January tenth is six days later. Comparisons stay customer-specific.
+Preview rows: ['Order', 'Days since']
+1 | NULL
+2 | 3
+3 | 6
+
+[00:00:34.875] Analyst walkthrough
+The order history example uses customer partition and date plus order ID ordering. The first order has NULL previous date, and the second gets its preceding order. Check this within a customer whose dates are visible. In daily revenue comparison, previous means the previous recorded payment date, not yesterday if no payment was recorded. A NULL previous amount or a zero denominator makes growth undefined.
+
+[00:01:00.500] Worked query 1 · Previous order and days since last order
+The first order in each customer’s sequence has NULL previous_date and days_since. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH history AS (SELECT customer_id,order_id,order_date,LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date,order_id) AS previous_date FROM orders) SELECT customer_id,order_id,order_date,previous_date,JULIANDAY(order_date)-JULIANDAY(previous_date) AS days_since FROM history ORDER BY customer_id,order_date,order_id;
+
+[00:01:13.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:45.500] Worked query 1 · actual practice output
+The practice engine returned 20 rows across 5 columns. In one returned row, customer id is 1, and order id is 101, and order date is 2026-01-03, and previous date is NULL, and days since is NULL. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'order_id', 'order_date', 'previous_date', 'days_since']
+1 | 101 | 2026-01-03 | NULL | NULL
+1 | 103 | 2026-01-05 | 2026-01-03 | 2
+1 | 110 | 2026-02-02 | 2026-01-05 | 28
+1 | 119 | 2026-03-06 | 2026-02-02 | 32
+2 | 102 | 2026-01-03 | NULL | NULL
+
+[00:02:12.375] Worked query 2 · Compare recorded revenue dates
+Previous recorded date revenue is used. Missing calendar dates are not filled in. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH daily AS (SELECT paid_date,SUM(amount) AS revenue FROM payments WHERE status='success' GROUP BY paid_date), compared AS (SELECT paid_date,revenue,LAG(revenue) OVER(ORDER BY paid_date) AS prev FROM daily) SELECT paid_date,revenue,prev,ROUND((revenue-prev)*100.0/NULLIF(prev,0),2) AS growth_pct FROM compared ORDER BY paid_date;
+
+[00:02:25.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:57.875] Worked query 2 · actual practice output
+The practice engine returned 14 rows across 4 columns. In one returned row, paid date is 2026-01-03, and revenue is 3380, and prev is NULL, and growth pct is NULL. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['paid_date', 'revenue', 'prev', 'growth_pct']
+2026-01-03 | 3380 | NULL | NULL
+2026-01-05 | 5250 | 3380 | 55.33
+2026-01-18 | 1290 | 5250 | -75.43
+2026-01-19 | 420 | 1290 | -67.44
+2026-01-20 | 1860 | 420 | 342.86

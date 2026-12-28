@@ -1,0 +1,38 @@
+Neighboring records
+Unit 7 · 7-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, LAG, LEAD and period comparisons. Our learning objectives are: Compare current and previous rows. Handle missing first/last values. Calculate time between consecutive orders.
+
+[00:00:12.500] Neighboring rows
+LAG returns a value from a previous row within a window. LEAD looks ahead instead. Imagine a chronological activity diary where each row is an order; LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date,order_id) retrieves each customer’s prior order date. If there is no previous row, the default result is NULL. These functions avoid joining a table to itself just to compare neighboring records.
+
+[00:00:40.375] Previous and next
+LAG reads a value from a preceding row in an ordered window. LEAD reads a following row. These functions make purchase histories and revenue comparisons much easier.
+
+[00:00:51.125] Calculate a change
+To report daily revenue growth, aggregate successful payments by date, attach the preceding revenue via LAG, and then subtract that value. For percent change use (current - previous) * 100.0 / NULLIF(previous,0). Multiplying by 100.0 encourages real-number division and NULLIF avoids dividing by zero. NULL means no meaningful comparison when the previous value does not exist or is zero.
+
+[00:01:21.125] Calculate a change · continued
+It is better to communicate uncertainty than to replace it with a fabricated zero-percent change.
+
+[00:01:27.250] Define the sequence
+Partition by customer to separate customer histories. Order by date and order identifier to make same-date ties deterministic. Offsets count rows, and a missing neighbor returns NULL by default.
+
+[00:01:39.625] Dates and offsets
+SQLite stores dates as text in this dataset (YYYY-MM-DD), which sorts naturally. JULIANDAY(order_date) - JULIANDAY(previous_date) returns elapsed days. LAG(expression, offset, default) lets you move back multiple records and choose a default for nonexistent neighbors. An offset of 7 refers to seven rows, not seven days. For daily or monthly calendar comparisons with missing days or months, first construct a complete calendar spine; otherwise you compare consecutive observations, not consecutive dates.
+
+[00:02:13.500] Validate boundary and grain
+When comparing customer purchase gaps, keep PARTITION BY customer_id or the previous row might belong to another customer. Add order_id to make same-date orders deterministic. LAG and LEAD in SQLite ignore explicit frame specifications; they depend on partition, order and requested offset. By contrast FIRST_VALUE and LAST_VALUE respect a frame.
+
+[00:02:37.375] Validate boundary and grain · continued
+In particular, LAST_VALUE with a current-row frame often returns the current value rather than the final partition value; use a frame ending with UNBOUNDED FOLLOWING if that is what you want.
+
+[00:02:49.125] Calculate change safely
+Subtract the previous amount for absolute change, or divide by the previous amount for percentage change. NULLIF prevents division by zero; missing comparisons should remain unknown rather than fabricated.
+SQL:
+100.0*(revenue-prev)/NULLIF(prev,0)
+
+[00:03:02.125] Professional reasoning · avoid common mistakes
+LAG and LEAD return values at a previous or next position within a defined window. Partition by the entity whose history you are comparing. Stable ordering matters when events share a date, and the first row in a partition naturally has no previous row. Compare the intended elapsed period, not simply the previous recorded row when dates have gaps. A percent-change denominator of zero must be handled explicitly.

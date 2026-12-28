@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.175
+Zara finds two line values on order one hundred one: two hundred and three hundred.
+
+2
+00:00:05.175 --> 00:00:10.724
+The gross value of five hundred is calculated independently from any payment attempt.
+
+3
+00:00:10.750 --> 00:00:17.397
+The same order has a failed five-hundred rupee attempt followed by a successful four-hundred rupee record.
+
+4
+00:00:17.397 --> 00:00:22.178
+Under our collection definition only the latter contributes cash to the report.
+
+5
+00:00:22.250 --> 00:00:28.257
+After joining the order-level summaries, Maya subtracts four hundred collected from five hundred gross.
+
+6
+00:00:28.257 --> 00:00:35.022
+The one-hundred rupee difference deserves investigation; the query alone cannot explain why it exists.
+
+7
+00:00:35.125 --> 00:00:43.393
+Two branches start from separate facts: order lines measure recorded gross value and payment attempts measure qualifying receipts.
+
+8
+00:00:43.393 --> 00:00:46.050
+Each branch reduces to one row per order.
+
+9
+00:00:46.050 --> 00:00:48.985
+Join these summaries onto the order population.
+
+10
+00:00:48.985 --> 00:00:55.333
+The difference calculation compares like-grained measures, but the underlying definitions remain distinct.
+
+11
+00:00:55.333 --> 00:01:01.309
+Route nonzero differences to a review queue rather than treating every difference as fraud or loss.
+
+12
+00:01:01.375 --> 00:01:05.419
+Compare recorded attempt counts and amounts by payment state and month.
+
+13
+00:01:05.419 --> 00:01:08.951
+Read the new requirement and predict how the query must change.
+
+14
+00:01:08.951 --> 00:01:12.483
+Failed amounts are attempt values, not revenue collected.
+
+15
+00:01:12.483 --> 00:01:14.107
+Label them honestly.
+
+16
+00:01:14.125 --> 00:01:17.657
+Failed amounts are attempt values, not revenue collected.
+
+17
+00:01:17.657 --> 00:01:19.141
+Label them honestly.
+
+18
+00:01:19.141 --> 00:01:25.020
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:25.020 --> 00:01:31.678
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:31.750 --> 00:01:37.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:37.245 --> 00:01:39.667
+Create one summary row per grouping key.
+
+22
+00:01:39.667 --> 00:01:43.434
+Check that the metric uses the intended input population.
+
+23
+00:01:43.434 --> 00:01:49.249
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+24
+00:01:49.249 --> 00:01:51.650
+Choose output expressions and their order.
+
+25
+00:01:51.650 --> 00:01:54.478
+Aliases clarify what each expression means.
+
+26
+00:01:54.478 --> 00:01:58.683
+Name the relation or prior query stage supplying input rows.
+
+27
+00:01:58.750 --> 00:02:02.325
+The practice engine returned 5 rows across 4 columns.
+
+28
+00:02:02.325 --> 00:02:13.430
+In one returned row, month is 2026-01, and status is failed, and attempts is 3, and recorded amount is 8570.
+
+29
+00:02:13.430 --> 00:02:17.047
+This panel shows a preview, not necessarily the full result.
+
+30
+00:02:17.047 --> 00:02:22.725
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+31
+00:02:22.750 --> 00:02:26.325
+The practice engine returned 5 rows across 4 columns.
+
+32
+00:02:26.325 --> 00:02:37.345
+In one returned row, month is 2026-01, and status is failed, and attempts is 3, and recorded amount is 5460.
+
+33
+00:02:37.345 --> 00:02:40.962
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:40.962 --> 00:02:46.499
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:46.499 --> 00:02:50.479
+This is the same SQL against a second fictional dataset.
+
+36
+00:02:50.479 --> 00:02:57.821
+Changing the input data may change values and row counts without changing the intended definition of the metric.

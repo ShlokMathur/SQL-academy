@@ -1,0 +1,55 @@
+Repeat activity across months
+Unit 6 · 6-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Two customer lists
+Arjun’s January illustration contains buyers one, two and three. February contains buyers two, three and four. He wants repeat buyers who placed an order during both distinct months.
+
+[00:00:11.500] Intersect keys only
+Maya selects customer IDs for January and intersects with the corresponding February query. She uses half open date ranges to avoid overlapping months and selects only the shared customer key.
+SQL:
+SELECT customer_id FROM orders
+WHERE order_date>='2026-01-01'
+ AND order_date<'2026-02-01'
+INTERSECT SELECT customer_id FROM orders
+WHERE order_date>='2026-02-01'
+ AND order_date<'2026-03-01';
+
+[00:00:24.375] The shared customers
+The illustrative output contains customers two and three. Customer one appears only in January, and four appears only in February. Duplicate orders by one customer do not duplicate the intersection result.
+Preview rows: ['Customer ID']
+2
+3
+
+[00:00:37.500] Analyst walkthrough
+Build a timeline combining order dates with payment dates, preserving event rows and tagging the source. Do not remove legitimate repeated dates just to make the timeline look tidy. To find customers who share two qualifying statuses, project customer ID on both sides and use INTERSECT. The same customer can appear multiple times in source orders but should appear once in a set intersection. Inspect both operands separately.
+
+[00:01:03.875] Worked query 1 · Combine order and payment dates as a timeline
+The columns have common meaning and a source label. UNION ALL keeps distinct real events even when their other values coincide. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_date AS activity_date,'order' AS source,order_id FROM orders UNION ALL SELECT paid_date,'payment',order_id FROM payments ORDER BY activity_date;
+
+[00:01:20.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:40.750] Worked query 1 · actual practice output
+The practice engine returned 41 rows across 3 columns. In one returned row, activity date is 2026-01-03, and source is order, and order id is 101. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['activity_date', 'source', 'order_id']
+2026-01-03 | order | 101
+2026-01-03 | order | 102
+2026-01-03 | payment | 101
+2026-01-03 | payment | 101
+2026-01-03 | payment | 102
+
+[00:02:03.875] Worked query 2 · Customers with both pending and completed orders
+Selecting just customer_id allows the set operation to compare buyers rather than status-labelled tuples. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id FROM orders WHERE status='pending' INTERSECT SELECT customer_id FROM orders WHERE status='completed';
+
+[00:02:19.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:41.250] Worked query 2 · actual practice output
+The practice engine returned 1 row across 1 column. In one returned row, customer id is 3.
+Preview rows: ['customer_id']
+3

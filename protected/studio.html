@@ -1,0 +1,79 @@
+<!doctype html><html lang=en><meta name="robots" content="noindex,nofollow"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Aisle SQL Studio</title>
+<link rel=stylesheet href=codemirror.css>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11141d;color:#eef0fa;font:14px system-ui}header,.bar,footer{display:flex;align-items:center;gap:12px;padding:0 20px;height:56px;border-bottom:1px solid #303443}header{height:68px;background:#191c27}strong{font-size:17px;letter-spacing:-.5px}.logo{background:#b3a0ff;color:#21173e;font:bold 19px monospace;border-radius:10px;padding:8px}.muted,small{color:#a5adc4;font-size:12px}.push{margin-left:auto}main{display:grid;grid-template-columns:clamp(320px,30vw,450px) 1fr;height:calc(100dvh - 68px)}aside{background:#191c27;overflow:auto;border-right:1px solid #343745;padding:21px}button,select{background:#242838;color:#eef0fa;border:1px solid #3b4054;padding:9px 13px;border-radius:7px;font:600 13px system-ui;cursor:pointer}select{width:100%;margin-bottom:22px}button:hover,select:hover{border-color:#b8a3ff;background:#35384f}.primary,.primary:hover{background:#bcaaff;color:#1b1333}.primary:hover{filter:brightness(1.12)}h2{font-size:22px;letter-spacing:-.7px;margin:11px 0}h4{font-size:11px;color:#adb5cb;letter-spacing:1.4px;margin:19px 0 10px}p,li{color:#c7cddd;line-height:1.55;margin:7px 0}ul{padding-left:18px}code{font:13px/1.8 monospace;color:#c3adff}summary{cursor:pointer;padding:10px 0;font-weight:600}details{border-top:1px solid #313544}details button{float:right;padding:3px 8px;font-size:11px}details div{padding:0 6px 12px;line-height:1.9;font:13px/1.85 monospace;color:#c5cbe0}section{display:grid;grid-template-rows:54px minmax(150px,1fr) 58px 48px 1fr;min-width:0;min-height:0}.CodeMirror{height:100%;font:15px/1.75 Consolas,monospace;background:#11141d;color:#ecedf6;padding-top:14px}.CodeMirror-gutters{background:#11141d;border:0;padding:0 12px}.CodeMirror-linenumber{color:#747e99}.CodeMirror-cursor{border-color:white}.cm-s-default span.cm-keyword{color:#bf9aff}.cm-s-default span.cm-number{color:#ffbc82}.cm-s-default span.cm-string{color:#7fe4c2}.cm-s-default span.cm-comment{color:#939db7}.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#393b59!important}footer{border-top:1px solid #303443;height:auto;background:#191c27}.bar{height:auto}.green{color:#73e2be}.purple{color:#bcacff}#out{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font:13px monospace}td,th{white-space:nowrap;padding:11px 18px;border:1px solid #292e3d}th{position:sticky;top:0;background:#232736;color:#c4cce2}td{color:#d2d9e8}#msg{overflow:auto;font-size:13px}#track{display:flex;gap:3px;width:130px}i{height:5px;background:#393e51;flex:1;border-radius:4px}i.done{background:#73e2be}@media(max-width:760px){main{display:block;height:auto}aside{max-height:38vh}section{height:75vh}.hide,#track{display:none}.bar,footer,header{padding:0 10px;gap:7px}button{padding:8px}strong{font-size:15px}}
+</style>
+<header><span class=logo>&gt;_</span><strong>Aisle SQL Studio</strong><a href="learn/" class="purple">Study & test ↗</a><span id=progress class="push muted"></span><div id=track></div></header>
+<main><aside><select aria-label="Practice question" id=pick></select><div id=task></div>
+<h4>DATABASE SCHEMA</h4><div id=schema></div>
+<details><summary>SQLite tips</summary><p>Dates are stored as YYYY-MM-DD text. Use <code>date(signup_date, '+7 days')</code> to add a week. Use <code>100.0</code> for decimal percentages. For months use <code>strftime('%Y-%m', signup_date)</code>.</p></details>
+<p class=muted>Simulated data · 1,200 users · Jan–Feb 2026</p></aside>
+<section><div class=bar><b class=purple>SQL</b> <span id=file></span><small id=saved class="push hide"></small><button id=reset>Reset</button><button id=next>Next →</button></div>
+<textarea id=editor></textarea>
+<footer><small class=green>● SQLite</small><small class="hide muted">Ctrl + Enter to run</small><button class=push id=check>Check answer</button><button class=primary id=run>▶ &nbsp;Run SQL</button></footer>
+<div class=bar><b>Results</b><span id=msg class=muted aria-live=polite></span><button class=push id=copy>Copy</button></div><div id=out></div></section></main>
+<script src=codemirror.js></script><script src=sql.js></script><script src=questions.js></script>
+<script>
+const $=id=>document.getElementById(id),cm=CodeMirror.fromTextArea($('editor'),{mode:'text/x-sql',lineNumbers:true,lineWrapping:true,extraKeys:{'Ctrl-Enter':()=>run(),'Cmd-Enter':()=>run()}})
+let n=0,w,timer,result,mem={}
+function get(k){try{return localStorage.getItem('aisle'+k)??mem[k]}catch{return mem[k]}}
+function set(k,v){mem[k]=v;try{localStorage.setItem('aisle'+k,v);$('saved').textContent='Saved locally'}catch{$('saved').textContent='Session only'}}
+function progress(){
+let total=0
+$('track').innerHTML=questions.map((q,i)=>{let d=get('done'+i);total+=+!!d;$('pick').options[i].textContent=(d?'✓ ':'')+String(i+1).padStart(2,'0')+'  ·  '+q[0];return '<i class="'+(d?'done':'')+'"></i>'}).join('')
+$('progress').textContent=total+' / 12 solved'
+}
+questions.forEach(()=> $('pick').add(new Option()))
+const tables={users:'user_id signup_date gender age city platform',swipes:'swipe_id sender_id receiver_id action swipe_date',matches:'match_id user1_id user2_id match_date',user_activity:'activity_id user_id activity_date event_name',subscriptions:'subscription_id user_id plan_type amount payment_date status'}
+for(let [name,cols] of Object.entries(tables)){
+let el=document.createElement('details')
+el.innerHTML='<summary><span class=purple>▦</span> &nbsp;'+name+'</summary><button>Preview</button><div>'+cols.split(' ').map(c=>c+' <small>'+(/_id$|^age$|^amount$/.test(c)?'int':c.endsWith('date')?'date':'text')+'</small>').join('<br>')+'</div>'
+el.querySelector('button').onclick=()=>execute('SELECT * FROM '+name+' LIMIT 10',false,name)
+$('schema').append(el)
+}
+function starter(){return 'SELECT *\nFROM users\nLIMIT 10;'}
+function load(i){
+n=i;set('current',i);$('pick').selectedIndex=i
+let [name,desc,rules,cols]=questions[i]
+$('task').innerHTML='<small class=purple>QUESTION '+(i+1)+' / 12 &nbsp; · &nbsp; '+(i<2?'Easy':i<7?'Medium':'Hard')+'</small><h2>'+name+'</h2><p>'+desc+'</p><ul>'+rules.split('|').map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>OUTPUT COLUMNS</h4><code>'+cols.split(' ').join(', ')+'</code>'
+$('file').textContent='query_'+String(n+1).padStart(2,'0')+'.sql'
+$('next').textContent=n===11?'First ↺':'Next →'
+cm.setValue(get('q'+n)??starter());cm.clearHistory();progress();execute(starter(),false,'users preview');document.querySelector('aside').scrollTop=0
+}
+cm.on('change',()=>set('q'+n,cm.getValue()))
+function show(data,label,color='#acb5cc'){
+result=data;$('msg').textContent=label;$('msg').style.color=color;$('out').replaceChildren()
+if(!data)return
+let table=document.createElement('table')
+for(let [idx,row] of [data.columns,...data.values.slice(0,1000)].entries()){
+let tr=table.insertRow()
+for(let value of row){let cell=document.createElement(idx?'td':'th');cell.textContent=value??'NULL';tr.append(cell)}
+}
+$('out').append(table)
+}
+function execute(sql,check=false,preview=''){
+clearTimeout(timer);w?.terminate();show(null,'Running…')
+w=new Worker('engine.js')
+let stop=()=>{clearTimeout(timer);w.terminate()}
+timer=setTimeout(()=>{stop();show(null,'Query timed out. Try a smaller join or a LIMIT.','#ffa594')},12000)
+w.onerror=()=>{stop();show(null,'Database error. Try running again.','#ffa594')}
+let first
+w.onmessage=({data:d})=>{
+if(d.error){stop();show(null,d.error,'#ffa594');return}
+if(check&&!first){first=d;w.postMessage(questions[n][4]);return}
+stop()
+if(check){
+let ok=first.columns.length===d.columns.length&&first.values.length===d.values.length&&first.values.every((row,i)=>row.every((v,j)=>v===d.values[i][j]))
+if(ok){set('done'+n,1);progress()}
+show(first,ok?'✓ Results match the expected answer':'Expected '+d.values.length+' rows and '+d.columns.length+' columns. Check values and order.',ok?'#73e2be':'#ffbd86')
+}else show(d,(preview?preview+' · ':'')+d.values.length+' rows'+(d.values.length>1000?' · first 1,000 shown':''))
+}
+w.postMessage(sql)
+}
+function run(){execute(cm.getSelection()||cm.getValue())}
+$('run').onclick=run;$('check').onclick=()=>execute(cm.getValue(),true)
+$('pick').onchange=e=>load(e.target.selectedIndex);$('next').onclick=()=>load((n+1)%12)
+$('reset').onclick=()=>{if(confirm('Replace this draft with the starter query?'))cm.setValue(starter())}
+$('copy').onclick=async()=>{if(!result)return;try{await navigator.clipboard.writeText([result.columns,...result.values].map(r=>r.join('\t')).join('\n'));$('msg').textContent='Copied results'}catch{$('msg').textContent='Select the results and press Ctrl+C'}}
+load(Number(get('current'))||0)
+</script></html>

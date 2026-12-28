@@ -1,0 +1,52 @@
+Latest payment per order
+Unit 11 · 11-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Multiple attempts
+Zara has three payment attempts for one order, with two on the same calendar date. Picking maximum date alone could keep both records rather than selecting one latest attempt.
+Preview rows: ['payment', 'date', 'status']
+10 | Jan 1 | failed
+11 | Jan 2 | failed
+12 | Jan 2 | success
+
+[00:00:10.625] Rank newest first
+Partition by order identifier and use the paid date descending followed by payment identifier descending. Within the same date, the larger payment identifier wins under this explicit convention.
+
+[00:00:23.125] Choose first row
+Payment twelve becomes row number one, payment eleven becomes two, and payment ten becomes three. Filtering row number equals one produces exactly one latest attempt for the order.
+Preview rows: ['payment', 'row', 'keep']
+12 | 1 | Yes
+11 | 2 | No
+10 | 3 | No
+
+[00:00:34.500] Trace the transformation
+Partition input rows by category or order. Sort each partition using the business priority and a deterministic secondary key. Assign unique row numbers; keep the first N for a top-list, or first one for latest. If the goal includes equal-priced products, choose a tie-preserving rank instead of adding unique ID to rank. Expose the final order independently of ranking calculation when presentation needs it.
+
+[00:01:00.875] Try a changed business requirement
+Find employees in the top two salary levels per department. Read the new requirement and predict how the query must change. Ties can make the result contain more than two employees per department.
+
+[00:01:12.250] Solve the new requirement
+Ties can make the result contain more than two employees per department. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+WITH ranked AS(SELECT employee_id,department,salary,DENSE_RANK() OVER(PARTITION BY department ORDER BY salary DESC) AS r FROM employees) SELECT employee_id,department,salary,r FROM ranked WHERE r<=2 ORDER BY department,r,employee_id;
+
+[00:01:29.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:02.125] Run the new query · visible fixture
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and r is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'department', 'salary', 'r']
+3 | Engineering | 95000 | 1
+5 | Engineering | 75000 | 2
+7 | Engineering | 75000 | 2
+8 | Finance | 65000 | 1
+9 | Finance | 55000 | 2
+
+[00:02:23.375] Check robustness · alternate fixture
+The practice engine returned 9 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and r is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['employee_id', 'department', 'salary', 'r']
+3 | Engineering | 95000 | 1
+5 | Engineering | 79000 | 2
+8 | Finance | 65000 | 1
+9 | Finance | 55000 | 2
+1 | Management | 120000 | 1

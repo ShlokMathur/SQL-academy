@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.919
+Arjun needs the three cheapest product identifiers with a stable tie breaker.
+
+2
+00:00:04.919 --> 00:00:12.687
+These fictional values include equal prices, making the requested ranking significant even when the price order is already known.
+
+3
+00:00:12.750 --> 00:00:16.730
+Maya orders by price ascending and then product ID ascending.
+
+4
+00:00:16.730 --> 00:00:20.369
+Among equal prices, the smaller identifier comes first.
+
+5
+00:00:20.369 --> 00:00:23.998
+LIMIT three returns no more than the first three sorted rows.
+
+6
+00:00:24.000 --> 00:00:31.351
+The fictional ranking starts with product twelve at one hundred, followed by thirteen at one hundred and eleven at three hundred.
+
+7
+00:00:31.351 --> 00:00:35.791
+Equal prices follow the identifier tie breaker as requested.
+
+8
+00:00:35.875 --> 00:00:40.858
+The highest-price report sorts price descending before keeping the first three records.
+
+9
+00:00:40.858 --> 00:00:45.456
+If two prices tie near the cutoff, product ID makes the choice predictable.
+
+10
+00:00:45.456 --> 00:00:52.914
+The second example illustrates pagination: a page is a slice of an already sorted list, not a random subset.
+
+11
+00:00:52.914 --> 00:00:57.192
+Check that consecutive pages do not overlap on a fixed dataset.
+
+12
+00:00:57.192 --> 00:01:01.675
+A query with LIMIT and no ORDER BY cannot promise which rows appear.
+
+13
+00:01:01.750 --> 00:01:04.834
+The second sort key consistently breaks price ties.
+
+14
+00:01:04.834 --> 00:01:06.510
+Read the query on the board.
+
+15
+00:01:06.510 --> 00:01:13.297
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:13.375 --> 00:01:18.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:18.870 --> 00:01:24.684
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+18
+00:01:24.684 --> 00:01:30.051
+Limit the number of returned records after the specified ordering and other operations.
+
+19
+00:01:30.051 --> 00:01:32.452
+Choose output expressions and their order.
+
+20
+00:01:32.452 --> 00:01:35.280
+Aliases clarify what each expression means.
+
+21
+00:01:35.280 --> 00:01:39.486
+Name the relation or prior query stage supplying input rows.
+
+22
+00:01:39.500 --> 00:01:43.053
+The practice engine returned 3 rows across 3 columns.
+
+23
+00:01:43.053 --> 00:01:49.487
+In one returned row, product id is 4, and name is Keyboard, and price is 2200.
+
+24
+00:01:49.487 --> 00:01:53.104
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:53.104 --> 00:01:58.781
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:01:58.875 --> 00:02:02.898
+Skip the first five sorted records and return up to the next five.
+
+27
+00:02:02.898 --> 00:02:04.574
+Read the query on the board.
+
+28
+00:02:04.574 --> 00:02:11.360
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:11.375 --> 00:02:16.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:16.870 --> 00:02:22.684
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+31
+00:02:22.684 --> 00:02:28.051
+Limit the number of returned records after the specified ordering and other operations.
+
+32
+00:02:28.051 --> 00:02:31.135
+Skip a defined number of rows in the ordered result.
+
+33
+00:02:31.135 --> 00:02:33.536
+Choose output expressions and their order.
+
+34
+00:02:33.536 --> 00:02:36.504
+Aliases clarify what each expression means.
+
+35
+00:02:36.625 --> 00:02:40.221
+The practice engine returned 5 rows across 3 columns.
+
+36
+00:02:40.221 --> 00:02:50.132
+In one returned row, order id is 106, and order date is 2026-01-18, and status is completed.
+
+37
+00:02:50.132 --> 00:02:53.749
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:53.749 --> 00:02:59.426
+If the query has no outer ordering clause, the displayed first row is not a promised order.

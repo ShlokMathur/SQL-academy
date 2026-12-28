@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {existsSync,readdirSync} from 'node:fs';
+const names=p=>readdirSync(p).filter(x=>x.endsWith('.mp4'));
+assert.equal(names('public/academy/media/lessons').length,24);
+assert.equal(names('protected/academy/media/lessons').length,120);
+assert.equal(existsSync('public/academy/units-1.js'),false);
+assert.equal(existsSync('public/academy/premium/cases.js'),false);
+assert.equal(existsSync('public/encrypted-content'),false);
+assert.equal(existsSync('public/protected'),false);
+assert.equal(existsSync('protected/academy/premium/cases.js'),true);
+assert.equal(existsSync('.env'),false);
+console.log('Portable bundle: 24 free videos, 120 protected videos; no runtime secrets or premium data in public tree.');

@@ -1,0 +1,56 @@
+Neighbor pointers
+Unit 7 · 7-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Ordered history
+Consider three records belonging to one illustrative customer. Sort their order dates, breaking ties by identifier. The resulting sequence defines what a previous or following order actually means.
+Preview rows: ['Order', 'Date']
+1 | Jan 1
+2 | Jan 4
+3 | Jan 10
+
+[00:00:12.500] Look backward
+LAG shifts earlier dates onto the current records. The first has no earlier neighbor; the second receives January first, and the third receives January fourth. Source records remain unchanged.
+Preview rows: ['Current', 'LAG']
+Jan 1 | NULL
+Jan 4 | Jan 1
+Jan 10 | Jan 4
+
+[00:00:24.500] Look forward
+LEAD shifts dates in the other direction. The first gets January fourth, the second gets January tenth, and the last record has no next order, so returns NULL.
+Preview rows: ['Current', 'LEAD']
+Jan 1 | Jan 4
+Jan 4 | Jan 10
+Jan 10 | NULL
+
+[00:00:34.500] Trace the transformation
+Each customer history becomes an ordered row sequence. A previous-value pointer connects the current row to the immediately preceding row in that partition. At the beginning there is no pointer. A next-value pointer works the opposite direction. Feed the paired dates or amounts to an elapsed-time or growth calculation. The diagram deliberately stops at the partition boundary so one person's order cannot be paired with another person's.
+
+[00:01:00.250] Try a changed business requirement
+Find the next observed payment status for each order. Read the new requirement and predict how the query must change. A final payment attempt of each order has no following status.
+
+[00:01:11.000] Solve the new requirement
+A final payment attempt of each order has no following status. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT order_id,payment_id,status,LEAD(status) OVER(PARTITION BY order_id ORDER BY paid_date,payment_id) AS following_status FROM payments ORDER BY order_id,paid_date,payment_id;
+
+[00:01:27.500] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:55.375] Run the new query · visible fixture
+The practice engine returned 21 rows across 4 columns. In one returned row, order id is 101, and payment id is 1, and status is failed, and following status is success. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'payment_id', 'status', 'following_status']
+101 | 1 | failed | success
+101 | 2 | success | NULL
+102 | 3 | success | NULL
+103 | 4 | success | NULL
+105 | 5 | failed | NULL
+
+[00:02:17.500] Check robustness · alternate fixture
+The practice engine returned 22 rows across 4 columns. In one returned row, order id is 101, and payment id is 1, and status is failed, and following status is success. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'payment_id', 'status', 'following_status']
+101 | 1 | failed | success
+101 | 2 | success | NULL
+102 | 3 | success | NULL
+103 | 4 | success | NULL
+105 | 5 | failed | NULL

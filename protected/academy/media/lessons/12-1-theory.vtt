@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.681
+In this lesson, Portfolio project: commerce performance.
+
+2
+00:00:03.681 --> 00:00:08.984
+Our learning objectives are: Translate a vague business problem into measurable outputs.
+
+3
+00:00:08.984 --> 00:00:11.897
+Develop a reliable customer-level dataset.
+
+4
+00:00:11.897 --> 00:00:14.289
+Deliver a concise stakeholder report.
+
+5
+00:00:14.375 --> 00:00:22.984
+Your portfolio case: an online store needs to compare customers' engagement and revenue, identify high-value groups, and understand
+
+6
+00:00:22.984 --> 00:00:24.639
+underperforming customers.
+
+7
+00:00:24.639 --> 00:00:34.635
+Define registered customers as rows in customers, buyers as customers with completed orders, and sales value as quantity × line unit_price for
+
+8
+00:00:34.635 --> 00:00:35.970
+completed orders.
+
+9
+00:00:35.970 --> 00:00:37.902
+Payments are a separate subject.
+
+10
+00:00:37.902 --> 00:00:41.382
+Write these definitions in a README before querying.
+
+11
+00:00:41.500 --> 00:00:46.077
+Arjun wants to identify loyal customers and compare sales by city.
+
+12
+00:00:46.077 --> 00:00:54.656
+Maya writes agreed definitions for registered customers, completed orders and gross sales before calculating anything in SQL.
+
+13
+00:00:54.750 --> 00:01:04.319
+At the intended output grain of one row per customer, left join independent aggregates: completed order count per customer, completed sales value
+
+14
+00:01:04.319 --> 00:01:07.467
+per customer, and distinct active dates per customer.
+
+15
+00:01:07.467 --> 00:01:14.839
+Each aggregate should itself have one row per customer, otherwise the combined analysis will inflate a customer's values.
+
+16
+00:01:14.839 --> 00:01:18.201
+Use COALESCE for count or amount of missing activity.
+
+17
+00:01:18.201 --> 00:01:21.339
+Keep city and name as attributes from customers.
+
+18
+00:01:21.375 --> 00:01:27.296
+Aggregate orders to one row per customer, and independently summarize distinct active days.
+
+19
+00:01:27.296 --> 00:01:34.147
+Left join both summaries to all customers so inactive customers are still represented in the analysis.
+
+20
+00:01:34.250 --> 00:01:42.603
+With a customer summary, define mutually exclusive categories such as no purchase, one completed purchase, and repeat customer.
+
+21
+00:01:42.603 --> 00:01:47.138
+Compute a city-level rollup of segments or average revenue by segment.
+
+22
+00:01:47.138 --> 00:01:55.065
+Avoid judging lifetime customer performance solely from total sales unless customers have comparable observation periods.
+
+23
+00:01:55.065 --> 00:01:57.551
+Consider signup month and data cutoffs.
+
+24
+00:01:57.551 --> 00:02:00.519
+The example is descriptive, not predictive.
+
+25
+00:02:00.625 --> 00:02:09.938
+A strong portfolio deliverable contains the question, source schema, grain, SQL, result interpretation, assumptions and quality checks.
+
+26
+00:02:09.938 --> 00:02:19.017
+Validate that the sum of customer order counts equals the completed-order count, that the customer fact table has no duplicate IDs, and that all
+
+27
+00:02:19.017 --> 00:02:20.842
+registered customers appear.
+
+28
+00:02:20.842 --> 00:02:26.989
+A polished dashboard without reproducible checks is less convincing than a simple audited table.
+
+29
+00:02:27.000 --> 00:02:34.479
+A credible portfolio includes the problem, schema, query, resulting table, interpretation and quality checks.
+
+30
+00:02:34.479 --> 00:02:41.137
+Document assumptions about time windows and currency rather than making claims your sample cannot support.
+
+31
+00:02:41.250 --> 00:02:50.265
+A portfolio project must connect a business question to reproducible data transformation and an actionable, carefully qualified conclusion.
+
+32
+00:02:50.265 --> 00:02:56.229
+Define customer grain, eligible orders, revenue measure, activity and observation period.
+
+33
+00:02:56.229 --> 00:02:58.523
+Document missingness and edge cases.
+
+34
+00:02:58.523 --> 00:03:02.887
+Construct customer-level summaries before applying segment categories.
+
+35
+00:03:02.887 --> 00:03:10.250
+Save the SQL and assumptions so another analyst can reproduce your result and verify it against the source.

@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+*.sqlite
+*.sqlite-*
+*.zip
+*.tar.gz
+tests
+docs
+deploy
+node_modules

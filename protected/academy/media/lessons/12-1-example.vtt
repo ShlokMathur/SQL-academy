@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.023
+Imagine three customers with zero, one and three completed orders.
+
+2
+00:00:04.023 --> 00:00:10.809
+Arjun wants a count for each behavioral segment so he can understand how many customers have purchased repeatedly.
+
+3
+00:00:10.875 --> 00:00:20.338
+After calculating completed order counts for each customer, Maya labels zero as no purchase, one as one purchase, and everything greater as a
+
+4
+00:00:20.338 --> 00:00:21.459
+repeat buyer.
+
+5
+00:00:21.459 --> 00:00:23.339
+Missing counts become zero.
+
+6
+00:00:23.375 --> 00:00:27.142
+Group the labeled customer rows by segment and count them.
+
+7
+00:00:27.142 --> 00:00:35.016
+Our tiny dataset has one customer in each group, representing three unique customers without overlaps or exclusions.
+
+8
+00:00:35.125 --> 00:00:44.310
+Build a customer fact with completed orders, gross line value and active days, preserving customers without qualifying purchases or activity.
+
+9
+00:00:44.310 --> 00:00:49.272
+Check for fanout because orders, items and events each represent different grain.
+
+10
+00:00:49.272 --> 00:00:52.334
+Then segment customers by completed-order counts.
+
+11
+00:00:52.334 --> 00:01:00.752
+In the sample, no-purchase and repeat segments happen to appear; this does not guarantee every future fixture has a one-purchase segment.
+
+12
+00:01:00.752 --> 00:01:04.765
+Explain the behavior of zero-purchase customers explicitly.
+
+13
+00:01:04.875 --> 00:01:09.260
+The independent metrics share one row per customer after aggregation.
+
+14
+00:01:09.260 --> 00:01:10.936
+Read the query on the board.
+
+15
+00:01:10.936 --> 00:01:17.723
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:17.750 --> 00:01:23.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:23.245 --> 00:01:28.803
+Match qualifying records while retaining each left row even when the right side has no match.
+
+18
+00:01:28.803 --> 00:01:35.450
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:35.450 --> 00:01:37.873
+Create one summary row per grouping key.
+
+20
+00:01:37.873 --> 00:01:41.639
+Check that the metric uses the intended input population.
+
+21
+00:01:41.639 --> 00:01:47.177
+A common table expression names an intermediate stage for this SQL statement.
+
+22
+00:01:47.177 --> 00:01:49.633
+Check its grain before later references.
+
+23
+00:01:49.750 --> 00:01:53.303
+The practice engine returned 10 rows across 5 columns.
+
+24
+00:01:53.303 --> 00:02:04.153
+In one returned row, customer id is 1, and city is Delhi, and completed orders is 4, and gross is 9990, and active days is 6.
+
+25
+00:02:04.153 --> 00:02:07.770
+This panel shows a preview, not necessarily the full result.
+
+26
+00:02:07.770 --> 00:02:13.447
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:13.500 --> 00:02:18.781
+The CASE conditions form nonoverlapping groups covering every registered customer.
+
+28
+00:02:18.781 --> 00:02:20.457
+Read the query on the board.
+
+29
+00:02:20.457 --> 00:02:27.244
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:27.250 --> 00:02:32.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:32.745 --> 00:02:38.303
+Match qualifying records while retaining each left row even when the right side has no match.
+
+32
+00:02:38.303 --> 00:02:44.950
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+33
+00:02:44.950 --> 00:02:47.373
+Create one summary row per grouping key.
+
+34
+00:02:47.373 --> 00:02:51.139
+Check that the metric uses the intended input population.
+
+35
+00:02:51.139 --> 00:02:55.473
+Evaluate the branches in written order, taking the first matching result.
+
+36
+00:02:55.500 --> 00:02:58.925
+The practice engine returned 2 rows across 2 columns.
+
+37
+00:02:58.925 --> 00:03:03.268
+In one returned row, segment is No purchase, and customers is 4.
+
+38
+00:03:03.268 --> 00:03:06.885
+This panel shows a preview, not necessarily the full result.
+
+39
+00:03:06.885 --> 00:03:12.563
+If the query has no outer ordering clause, the displayed first row is not a promised order.

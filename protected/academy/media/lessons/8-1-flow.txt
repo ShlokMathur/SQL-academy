@@ -1,0 +1,40 @@
+Constraint checkpoint
+Unit 8 · 8-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Candidate rows
+Two candidate rows arrive at a fictional inventory table. One has identifier one and quantity five; the other has identifier two and negative three. The table has a nonnegative quantity constraint.
+
+[00:00:13.125] Validate each
+The first candidate passes its identifier, name and quantity checks. The second fails the quantity constraint. Database validation protects the data regardless of which application submitted the attempted insert.
+
+[00:00:26.500] Inspect storage
+Insert the valid candidate separately, then attempt the invalid candidate. SQLite rejects the latter statement. Query the table to confirm that exactly the previously accepted, valid record remains in storage.
+Preview rows: ['SKU', 'Name', 'Qty']
+1 | Pen | 5
+
+[00:00:39.875] Trace the transformation
+A candidate inventory record enters constraint gates. First required fields must be present; then the identifier must be acceptable under its key constraint; then the quantity must meet the check rule. Only valid candidates reach stored rows. The schema exists even when there are no rows. A metadata query examines the gates themselves rather than the inventory values.
+
+[00:01:03.250] Try a changed business requirement
+Create a sandbox table with nonnegative quantities, including zero. Read the new requirement and predict how the query must change. The zero quantity is valid and differs from NULL. The check prevents negative quantities.
+
+[00:01:16.375] Solve the new requirement
+The zero quantity is valid and differs from NULL. The check prevents negative quantities. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+CREATE TEMP TABLE sample_stock(item_id INTEGER PRIMARY KEY,quantity INTEGER NOT NULL CHECK(quantity>=0)); INSERT INTO sample_stock(item_id,quantity) VALUES(1,4),(2,0); SELECT * FROM sample_stock ORDER BY item_id;
+
+[00:01:34.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:03.000] Run the new query · visible fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, item id is 1, and quantity is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['item_id', 'quantity']
+1 | 4
+2 | 0
+
+[00:02:19.750] Check robustness · alternate fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, item id is 1, and quantity is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['item_id', 'quantity']
+1 | 4
+2 | 0

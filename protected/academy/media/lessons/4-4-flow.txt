@@ -1,0 +1,42 @@
+Flags to percentages
+Unit 4 · 4-4 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Label each record
+In an illustrative batch, three order statuses are completed, pending and completed. Convert each row into a numeric flag of one for completed and zero for anything else.
+Preview rows: ['Status', 'Flag']
+completed | 1
+pending | 0
+completed | 1
+
+[00:00:11.000] Aggregate the flags
+Sum adds one plus zero plus one, which is two. Count star gives three because there are three total records. These measures remain independent and share the same input.
+
+[00:00:21.125] A useful ratio
+Multiplying two divided by three using real arithmetic gives about sixty six point six seven percent. Counting the flags instead would count the zero too, wrongly making completion appear perfect.
+
+[00:00:34.125] Trace the transformation
+A row passes through a conditional classifier before contributing to a measure. For an order classified completed, the completed counter increments; other counters may have separate rules. For distinct customers, each qualifying ID enters a set first and repeated IDs are removed. Compare group-specific sets: if one ID appears in two statuses, each group counts it, yet the union still counts it once overall.
+
+[00:01:00.250] Try a changed business requirement
+Count payment attempts and large-valued attempts by status. Read the new requirement and predict how the query must change. Each conditional count measures payment rows, not distinct orders.
+
+[00:01:11.625] Solve the new requirement
+Each conditional count measures payment rows, not distinct orders. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT status,COUNT(*) AS attempts,SUM(CASE WHEN amount>=1000 THEN 1 ELSE 0 END) AS large_attempts FROM payments GROUP BY status ORDER BY status;
+
+[00:01:28.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Evaluate the branches in written order, taking the first matching result. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:55.250] Run the new query · visible fixture
+The practice engine returned 2 rows across 3 columns. In one returned row, status is failed, and attempts is 6, and large attempts is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['status', 'attempts', 'large_attempts']
+failed | 6 | 6
+success | 15 | 12
+
+[00:02:13.750] Check robustness · alternate fixture
+The practice engine returned 2 rows across 3 columns. In one returned row, status is failed, and attempts is 6, and large attempts is 6. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['status', 'attempts', 'large_attempts']
+failed | 6 | 6
+success | 16 | 11

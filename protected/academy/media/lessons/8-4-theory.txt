@@ -1,0 +1,36 @@
+Views and safer queries
+Unit 8 · 8-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Views, ALTER TABLE and database safety. Our learning objectives are: Create views for reusable results. Understand schema changes versus row changes. Explain why parameters, permissions and backups matter.
+
+[00:00:14.000] A view is a named query
+A view is like a saved reporting definition. CREATE VIEW completed_orders AS SELECT ... stores the query rather than the resulting rows in an ordinary SQLite view. A view makes lengthy reports easier to reuse and can centralize a shared definition. A SELECT from that view normally evaluates the underlying query. SQLite views are read-only unless appropriate INSTEAD OF triggers are defined; do not assume you can directly update them.
+
+[00:00:41.375] Saved query definition
+A view is a named query. For example, a successful payments view stores the common status filter for reports. An ordinary SQLite view stores the query definition, not duplicated rows.
+
+[00:00:54.000] Use views to standardize grain
+A finance team might define a single successful-payment view, so analysts do not accidentally include failed payment attempts in revenue. A view can perform filtering, joins or aggregation. But it cannot magically prevent double-counting or make every report correct. Define whether the view has one record per payment, order or customer, include IDs where relevant, and document assumptions.
+
+[00:01:18.750] Use views to standardize grain · continued
+In other database systems, permissions on views may offer security controls; SQLite file access itself is not equivalent to enterprise user-level authorization.
+
+[00:01:30.125] Schema changes
+ALTER TABLE modifies the schema, perhaps adding a column. DELETE removes records but preserves table structure. DROP TABLE removes the structure and data, so always test schema changes on backups.
+
+[00:01:42.875] Schema change basics
+ALTER TABLE in SQLite supports adding or renaming columns, renaming tables, and newer versions support dropping certain columns with restrictions. Changing constraints and more complex transformations may require rebuilding tables via a migration. DROP TABLE removes structure and data; DELETE removes rows but leaves structure. Always preserve a validated backup, test migrations on a copy and coordinate compatibility with applications. For this site only mutate a temporary table.
+
+[00:02:14.625] Safe SQL beyond syntax
+Never create a SQL statement by concatenating untrusted text from users into executable query text. Instead, bind a value through the database driver with parameters such as WHERE customer_id = ?. A parameter is data, not SQL syntax; dynamic table names require a separate allowlist. Production analysts should have read-only access by default and run exploratory reports on approved data.
+
+[00:02:41.875] Safe SQL beyond syntax · continued
+Limit result sizes, protect personal data, and use transactions and review for authorized writes.
+
+[00:02:48.500] Protect application input
+Applications should bind user-supplied values through parameters rather than concatenating raw input into executable SQL statements. Use least privilege, reviewed writes, and backups. Views alone do not establish enterprise security.
+
+[00:03:04.250] Professional reasoning · avoid common mistakes
+A view is a named query exposing a consistent result definition; a normal view is not generally stored result data. Its rows reflect the underlying source when queried, subject to engine behavior. ALTER TABLE changes schema and has dialect-specific restrictions. Before production changes, review dependency impact, migration safety, defaults, backfill, rollback and data retention. Use temporary view and table examples so course practice cannot destroy shared records.

@@ -1,0 +1,44 @@
+One outer row at a time
+Unit 6 · 6-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] A buyer list
+Imagine three customers, with IDs one, two, and three. The miniature orders table has two rows referencing one, no rows referencing two, and one row referencing three.
+
+[00:00:10.875] Test each buyer
+For customer one, the inner query finds a matching order, so exists is true. The query does the same logical test for customers two and three using their current identifiers.
+
+[00:00:21.750] No duplication
+The filtered result contains customer IDs one and three once each. It does not contain customer one twice, because exists is a yes or no predicate rather than a join.
+Preview rows: ['Customer ID']
+1
+3
+
+[00:00:32.625] Trace the transformation
+An outer employee row enters a lookup based on department. The matching salary rows form a benchmark, then the candidate salary is compared. For an EXISTS gate, the nested stage returns true as soon as a matching qualifying record is logically found; otherwise false. An unmatched customer can remain if an anti-join asks NOT EXISTS. The diagram explains semantics, not a guarantee of physical per-row execution.
+
+[00:00:59.125] Try a changed business requirement
+Find customers without any completed purchase. Read the new requirement and predict how the query must change. A customer may have other order statuses and still qualify.
+
+[00:01:09.625] Solve the new requirement
+A customer may have other order statuses and still qualify. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT c.customer_id,c.name FROM customers c WHERE NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id AND o.status='completed') ORDER BY c.customer_id;
+
+[00:01:26.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Check that no nested row meets the matching predicate. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:52.625] Run the new query · visible fixture
+The practice engine returned 4 rows across 2 columns. In one returned row, customer id is 4, and name is Meera. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name']
+4 | Meera
+8 | Vihaan
+9 | Sana
+10 | Dev
+
+[00:02:09.500] Check robustness · alternate fixture
+The practice engine returned 3 rows across 2 columns. In one returned row, customer id is 8, and name is Vihaan. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['customer_id', 'name']
+8 | Vihaan
+9 | Sana
+10 | Dev

@@ -1,0 +1,39 @@
+Combine filter conditions
+Unit 2 · 2-2 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, AND, OR, NOT, IN and BETWEEN. Our learning objectives are: Combine multiple conditions. Use parentheses to control logic. Apply lists and inclusive ranges.
+
+[00:00:11.000] Choosing conditions together
+AND keeps a row only if both conditions are true. For example, you may be interested in completed orders made in January, requiring status = 'completed' AND a date condition. OR keeps a row when at least one condition is true, such as pending OR cancelled orders. NOT negates a condition. Real business definitions often contain several requirements; write each requirement separately, then combine them.
+
+[00:00:36.375] Choosing conditions together · continued
+A common error is to replace AND with OR and accidentally expand a small target population.
+
+[00:00:42.625] Both or either
+AND requires both conditions to be true while OR requires at least one true condition. When a business definition has several requirements, separate the predicates before combining their logic.
+
+[00:00:54.000] Operator precedence matters
+SQL evaluates AND before OR. Consider status = 'pending' OR status = 'cancelled' AND order_date >= '2026-01-01'. This does not impose the date rule on all pending orders. If you want the date restriction to apply to both statuses, use (status = 'pending' OR status = 'cancelled') AND order_date >= '2026-01-01'. Parentheses are cheap insurance. Even when the language would evaluate correctly without them, make the intended business logic explicit.
+
+[00:01:30.875] Group conditions
+SQL evaluates AND before OR. Parentheses can make a date restriction apply to both desired statuses, preventing older pending orders from slipping into a report that should include recent records only.
+
+[00:01:44.125] IN simplifies repeated equality conditions
+Instead of writing status = 'pending' OR status = 'cancelled', write status IN ('pending', 'cancelled'). IN expresses membership in a list. It is clearer and reduces the chance of misspelled repeated column names. NOT IN checks non-membership but deserves care with NULL: unknown values do not become a straightforward true result. For nullable lists or subqueries, use NULL-aware logic; later lessons will cover NOT EXISTS.
+
+[00:02:11.125] BETWEEN and date ranges
+BETWEEN x AND y includes both endpoints, equivalent to >= x AND <= y where values are comparable. For date-only strings stored in ISO format, BETWEEN can express inclusive dates. For timestamp data, a safer standard is a half-open range such as order_date >= '2026-01-01' AND order_date < '2026-02-01' because it includes all times on January 31. This also works for ISO date-only values.
+
+[00:02:45.750] BETWEEN and date ranges · continued
+Decide which convention fits the actual data format rather than blindly using month names.
+
+[00:02:51.750] Lists and ranges
+IN expresses membership in a list instead of repeating equality conditions. BETWEEN includes both endpoints for comparable values; a half open date range can include an entire calendar period safely.
+
+[00:03:04.375] Professional reasoning · avoid common mistakes
+AND combines conditions so both must be true; OR allows either to be true; NOT reverses truth while unknown remains unknown. Parentheses communicate intent and prevent precedence mistakes because AND binds more tightly than OR. IN is an exact membership test for listed values, not a substring search.
+
+[00:03:23.875] Professional reasoning · avoid common mistakes · continued
+BETWEEN includes both endpoints; for timestamp ranges, half-open date intervals are often clearer because they avoid assuming what the last instant of a day is.

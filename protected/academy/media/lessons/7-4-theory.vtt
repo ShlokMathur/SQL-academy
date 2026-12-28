@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.361
+In this lesson, LAG, LEAD and period comparisons.
+
+2
+00:00:03.361 --> 00:00:07.085
+Our learning objectives are: Compare current and previous rows.
+
+3
+00:00:07.085 --> 00:00:09.551
+Handle missing first/last values.
+
+4
+00:00:09.551 --> 00:00:12.433
+Calculate time between consecutive orders.
+
+5
+00:00:12.500 --> 00:00:16.373
+LAG returns a value from a previous row within a window.
+
+6
+00:00:16.373 --> 00:00:17.964
+LEAD looks ahead instead.
+
+7
+00:00:17.964 --> 00:00:28.963
+Imagine a chronological activity diary where each row is an order; LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date,order_id)
+
+8
+00:00:28.963 --> 00:00:31.577
+retrieves each customer’s prior order date.
+
+9
+00:00:31.577 --> 00:00:35.003
+If there is no previous row, the default result is NULL.
+
+10
+00:00:35.003 --> 00:00:40.317
+These functions avoid joining a table to itself just to compare neighboring records.
+
+11
+00:00:40.375 --> 00:00:44.483
+LAG reads a value from a preceding row in an ordered window.
+
+12
+00:00:44.483 --> 00:00:46.266
+LEAD reads a following row.
+
+13
+00:00:46.266 --> 00:00:51.026
+These functions make purchase histories and revenue comparisons much easier.
+
+14
+00:00:51.125 --> 00:01:00.438
+To report daily revenue growth, aggregate successful payments by date, attach the preceding revenue via LAG, and then subtract that value.
+
+15
+00:01:00.438 --> 00:01:07.448
+For percent change use (current - previous) * 100.0 / NULLIF(previous,0).
+
+16
+00:01:07.448 --> 00:01:15.225
+Multiplying by 100.0 encourages real-number division and NULLIF avoids dividing by zero.
+
+17
+00:01:15.225 --> 00:01:21.030
+NULL means no meaningful comparison when the previous value does not exist or is zero.
+
+18
+00:01:21.125 --> 00:01:27.229
+It is better to communicate uncertainty than to replace it with a fabricated zero-percent change.
+
+19
+00:01:27.250 --> 00:01:30.633
+Partition by customer to separate customer histories.
+
+20
+00:01:30.633 --> 00:01:35.338
+Order by date and order identifier to make same-date ties deterministic.
+
+21
+00:01:35.338 --> 00:01:39.565
+Offsets count rows, and a missing neighbor returns NULL by default.
+
+22
+00:01:39.625 --> 00:01:45.312
+SQLite stores dates as text in this dataset (YYYY-MM-DD), which sorts naturally.
+
+23
+00:01:45.312 --> 00:01:50.038
+JULIANDAY(order_date) - JULIANDAY(previous_date) returns elapsed days.
+
+24
+00:01:50.038 --> 00:01:57.709
+LAG(expression, offset, default) lets you move back multiple records and choose a default for nonexistent neighbors.
+
+25
+00:01:57.709 --> 00:02:01.497
+An offset of 7 refers to seven rows, not seven days.
+
+26
+00:02:01.497 --> 00:02:10.021
+For daily or monthly calendar comparisons with missing days or months, first construct a complete calendar spine; otherwise you compare
+
+27
+00:02:10.021 --> 00:02:13.458
+consecutive observations, not consecutive dates.
+
+28
+00:02:13.500 --> 00:02:21.427
+When comparing customer purchase gaps, keep PARTITION BY customer_id or the previous row might belong to another customer.
+
+29
+00:02:21.427 --> 00:02:24.980
+Add order_id to make same-date orders deterministic.
+
+30
+00:02:24.980 --> 00:02:33.355
+LAG and LEAD in SQLite ignore explicit frame specifications; they depend on partition, order and requested offset.
+
+31
+00:02:33.355 --> 00:02:37.261
+By contrast FIRST_VALUE and LAST_VALUE respect a frame.
+
+32
+00:02:37.375 --> 00:02:46.411
+In particular, LAST_VALUE with a current-row frame often returns the current value rather than the final partition value; use a frame ending with
+
+33
+00:02:46.411 --> 00:02:49.059
+UNBOUNDED FOLLOWING if that is what you want.
+
+34
+00:02:49.125 --> 00:02:55.537
+Subtract the previous amount for absolute change, or divide by the previous amount for percentage change.
+
+35
+00:02:55.537 --> 00:03:02.025
+NULLIF prevents division by zero; missing comparisons should remain unknown rather than fabricated.
+
+36
+00:03:02.125 --> 00:03:08.004
+LAG and LEAD return values at a previous or next position within a defined window.
+
+37
+00:03:08.004 --> 00:03:11.258
+Partition by the entity whose history you are comparing.
+
+38
+00:03:11.258 --> 00:03:18.054
+Stable ordering matters when events share a date, and the first row in a partition naturally has no previous row.
+
+39
+00:03:18.054 --> 00:03:23.976
+Compare the intended elapsed period, not simply the previous recorded row when dates have gaps.
+
+40
+00:03:23.976 --> 00:03:28.373
+A percent-change denominator of zero must be handled explicitly.

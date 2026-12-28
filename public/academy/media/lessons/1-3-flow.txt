@@ -1,0 +1,47 @@
+Customer to order to item
+Unit 1 · 1-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Customer layer
+Read the relationship diagram from customer to orders. One customer may have several orders or none at all. The customer identifier occurs in each record that belongs to that customer.
+
+[00:00:11.750] Item layer
+Order two hundred one may contain two product lines. Order items stores order identifiers and product identifiers alongside each quantity, connecting orders and products without repeating every product's details.
+
+[00:00:26.000] Check the counts
+The diagram distinguishes one person, two orders and potentially several lines. These are different business metrics, so select the appropriate table and identifier before attempting to count customer purchases.
+
+[00:00:39.125] Trace the transformation
+The customer table is the parent, the orders table is the child. One parent may link to several children, while each valid child belongs to one parent. Add order items between orders and products. This is a junction representing sale lines. Trace one product sold in two orders: the product appears once in the catalog and multiple times in the link table.
+
+[00:01:01.125] Trace the transformation · continued
+The model prevents duplication of descriptive product metadata while preserving actual sales history.
+
+[00:01:07.500] Try a changed business requirement
+How many item lines belong to each order? Read the new requirement and predict how the query must change. Count rows only within each order, not product quantity or customer count.
+
+[00:01:18.375] Solve the new requirement
+Count rows only within each order, not product quantity or customer count. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT order_id, COUNT(*) AS line_count FROM order_items GROUP BY order_id ORDER BY order_id;
+
+[00:01:35.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:02.625] Run the new query · visible fixture
+The practice engine returned 20 rows across 2 columns. In one returned row, order id is 101, and line count is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'line_count']
+101 | 2
+102 | 1
+103 | 2
+104 | 1
+105 | 2
+
+[00:02:20.375] Check robustness · alternate fixture
+The practice engine returned 21 rows across 2 columns. In one returned row, order id is 101, and line count is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['order_id', 'line_count']
+101 | 2
+102 | 1
+103 | 2
+104 | 1
+105 | 2

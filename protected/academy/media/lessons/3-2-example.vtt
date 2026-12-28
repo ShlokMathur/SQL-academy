@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.983
+Arjun wants a support report replacing technical states with friendly labels.
+
+2
+00:00:04.983 --> 00:00:13.135
+Completed becomes Closed, cancelled becomes Dropped, and any remaining state appears as Other without removing rows from the result.
+
+3
+00:00:13.250 --> 00:00:19.235
+Maya uses simple CASE because the same status expression is compared with exact values.
+
+4
+00:00:19.235 --> 00:00:25.830
+The matching WHEN supplies its output label, and ELSE covers every remaining status including missing values.
+
+5
+00:00:25.875 --> 00:00:30.026
+The fictional sample yields Closed, Dropped and Other for the three orders.
+
+6
+00:00:30.026 --> 00:00:37.644
+These labels are computed output values rather than updates to the database, and each rule is explicitly documented.
+
+7
+00:00:37.750 --> 00:00:43.479
+The price-band example illustrates a threshold policy rather than a mathematical operation.
+
+8
+00:00:43.479 --> 00:00:47.075
+Check values just below and exactly at each threshold.
+
+9
+00:00:47.075 --> 00:00:51.887
+The payment-status example maps machine-friendly states into readable labels.
+
+10
+00:00:51.887 --> 00:00:56.315
+The output preserves every input row; CASE by itself does not filter.
+
+11
+00:00:56.315 --> 00:01:04.787
+Consider an unexpected new status before publishing the dashboard and decide whether Other, Unknown, or manual review is appropriate.
+
+12
+00:01:04.875 --> 00:01:09.538
+The missing-value check comes first and every numeric price falls in one band.
+
+13
+00:01:09.538 --> 00:01:11.214
+Read the query on the board.
+
+14
+00:01:11.214 --> 00:01:18.000
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:18.125 --> 00:01:23.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:23.620 --> 00:01:27.813
+Evaluate the branches in written order, taking the first matching result.
+
+17
+00:01:27.813 --> 00:01:30.214
+Choose output expressions and their order.
+
+18
+00:01:30.214 --> 00:01:33.042
+Aliases clarify what each expression means.
+
+19
+00:01:33.042 --> 00:01:37.248
+Name the relation or prior query stage supplying input rows.
+
+20
+00:01:37.250 --> 00:01:40.739
+The practice engine returned 10 rows across 3 columns.
+
+21
+00:01:40.739 --> 00:01:46.981
+In one returned row, product id is 1, and price is 120, and price band is Budget.
+
+22
+00:01:46.981 --> 00:01:50.598
+This panel shows a preview, not necessarily the full result.
+
+23
+00:01:50.598 --> 00:01:56.275
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+24
+00:01:56.375 --> 00:02:00.504
+This simple CASE translates exact stored states to report labels.
+
+25
+00:02:00.504 --> 00:02:02.180
+Read the query on the board.
+
+26
+00:02:02.180 --> 00:02:08.967
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+27
+00:02:09.000 --> 00:02:14.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+28
+00:02:14.495 --> 00:02:18.688
+Evaluate the branches in written order, taking the first matching result.
+
+29
+00:02:18.688 --> 00:02:21.089
+Choose output expressions and their order.
+
+30
+00:02:21.089 --> 00:02:23.917
+Aliases clarify what each expression means.
+
+31
+00:02:23.917 --> 00:02:28.123
+Name the relation or prior query stage supplying input rows.
+
+32
+00:02:28.125 --> 00:02:31.977
+The practice engine returned 21 rows across 3 columns.
+
+33
+00:02:31.977 --> 00:02:37.856
+In one returned row, payment id is 1, and status is failed, and payment label is Unpaid.
+
+34
+00:02:37.856 --> 00:02:41.473
+This panel shows a preview, not necessarily the full result.
+
+35
+00:02:41.473 --> 00:02:47.150
+If the query has no outer ordering clause, the displayed first row is not a promised order.

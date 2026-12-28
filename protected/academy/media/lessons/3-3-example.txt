@@ -1,0 +1,60 @@
+Build product name prefixes
+Unit 3 · 3-3 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Short name request
+Arjun asks for each product name's first three characters in uppercase. Maya plans to extract the prefix and normalize its case while preserving the original name for easy human verification.
+Preview rows: ['name']
+Phone
+Bag
+Mouse
+
+[00:00:12.125] Nest functions
+Maya nests SUBSTR inside UPPER. The inner function extracts three characters beginning with position one, and then the outer function converts those characters to uppercase for a consistent label.
+SQL:
+SELECT name, UPPER(SUBSTR(name,1,3)) AS
+name_prefix FROM products;
+
+[00:00:24.125] Sample labels
+The fictional result shows PHO for Phone, BAG for Bag and MOU for Mouse. These generated labels are for display; stable product identifiers should remain the keys linking records together.
+Preview rows: ['name', 'name_prefix']
+Phone | PHO
+Bag | BAG
+Mouse | MOU
+
+[00:00:37.125] Analyst walkthrough
+Maya selects both raw city and normalized city so a reviewer can see what changed. Compare the normalized casing and preserve NULL rather than silently inventing a location. Construct customer labels from stable identifiers and names; the label helps readability but the identifier remains the actual key. Test an empty string, a missing field and strings with outer spaces separately. Only update stored data through a separately reviewed correction process.
+
+[00:01:05.750] Worked query 1 · Normalize city labels
+The original value stays visible beside the transformed version; NULL remains NULL. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, city, UPPER(TRIM(city)) AS normalized_city FROM customers;
+
+[00:01:19.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:34.375] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and city is Delhi, and normalized city is DELHI. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'city', 'normalized_city']
+1 | Delhi | DELHI
+2 | Mumbai | MUMBAI
+3 | Bangalore | BANGALORE
+4 | Delhi | DELHI
+5 | Pune | PUNE
+
+[00:01:53.125] Worked query 2 · Build customer display labels
+The separator is literal text and COALESCE handles missing city values. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT customer_id, name || ' | ' || COALESCE(city, 'Unknown city') AS customer_label FROM customers;
+
+[00:02:06.000] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:21.000] Worked query 2 · actual practice output
+The practice engine returned 10 rows across 2 columns. In one returned row, customer id is 1, and customer label is Aarav | Delhi. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'customer_label']
+1 | Aarav | Delhi
+2 | Diya | Mumbai
+3 | Kabir | Bangalore
+4 | Meera | Delhi
+5 | Riya | Pune

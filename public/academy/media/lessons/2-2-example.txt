@@ -1,0 +1,57 @@
+Filter recent support orders
+Unit 2 · 2-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] The support queue
+Arjun wants pending and cancelled orders dated on or after January first, twenty twenty six. Both statuses are allowed, but older orders must be excluded even when their status is pending.
+
+[00:00:11.875] The query
+Maya uses IN for the two permitted status values and AND for the date condition. A row must satisfy both predicates, so a matching status alone is not enough.
+SQL:
+SELECT order_id,status,order_date FROM
+orders WHERE status IN
+('pending','cancelled') AND order_date >=
+'2026-01-01';
+
+[00:00:21.875] Examine sample results
+Illustrative pending and cancelled records dated January second and third pass the filter. An older pending order would be excluded, as would a January completed order, regardless of the matching date.
+Preview rows: ['order_id', 'status', 'order_date']
+202 | pending | 2026-01-02
+203 | cancelled | 2026-01-03
+
+[00:00:34.500] Analyst walkthrough
+Start with the allowed status population, then add the date or price constraint. Test these filters individually before combining them. A common bug allows all completed orders to bypass the date restriction when an OR branch is not grouped. A pair of parentheses around the status alternatives resolves that interpretation. An analyst should test a completed old order, a pending recent order, and an excluded status on the same date.
+
+[00:01:01.625] Worked query 1 · Two acceptable statuses
+Each row matches at least one listed status. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT order_id, status FROM orders WHERE status IN ('pending', 'cancelled');
+
+[00:01:12.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:34.500] Worked query 1 · actual practice output
+The practice engine returned 5 rows across 2 columns. In one returned row, order id is 104, and status is pending. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'status']
+104 | pending
+105 | cancelled
+112 | pending
+115 | cancelled
+120 | pending
+
+[00:01:52.125] Worked query 2 · A price band plus an extra condition
+The band includes 100 and 1000, while the additional rule excludes exactly 500. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT product_id, name, price FROM products WHERE price BETWEEN 100 AND 1000 AND price <> 500;
+
+[00:02:06.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:28.375] Worked query 2 · actual practice output
+The practice engine returned 7 rows across 3 columns. In one returned row, product id is 1, and name is Notebook, and price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['product_id', 'name', 'price']
+1 | Notebook | 120
+2 | SQL Handbook | 550
+5 | T-shirt | 650
+6 | Coffee | 450
+7 | Water Bottle | 300

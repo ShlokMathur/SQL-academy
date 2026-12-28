@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.553
+Arjun often asks for a customer’s orders in date order.
+
+2
+00:00:03.553 --> 00:00:08.472
+Zara proposes a customer-first composite index to support such retrieval.
+
+3
+00:00:08.472 --> 00:00:13.360
+She will demonstrate on a temporary copy, not the original production dataset.
+
+4
+00:00:13.375 --> 00:00:18.656
+Zara creates a temporary orders copy and a composite index on customer and date.
+
+5
+00:00:18.656 --> 00:00:26.232
+EXPLAIN QUERY PLAN reveals how SQLite would retrieve matching orders for the customer in chronological order.
+
+6
+00:00:26.250 --> 00:00:30.443
+A SEARCH line may appear when the optimizer chooses the suitable index.
+
+7
+00:00:30.443 --> 00:00:34.189
+Exact plan text depends on data and SQLite version.
+
+8
+00:00:34.189 --> 00:00:38.693
+Measure the actual workload before deciding whether this index improves it.
+
+9
+00:00:38.750 --> 00:00:42.666
+Inspect the plan for a customer query under the original schema.
+
+10
+00:00:42.666 --> 00:00:48.289
+Then make a temporary copy and add a composite index on customer ID and order date.
+
+11
+00:00:48.289 --> 00:00:52.695
+Inspect the new plan against a query using the leading key and date sort.
+
+12
+00:00:52.695 --> 00:00:57.251
+Observe whether the plan says scan, search using an index or temporary sort.
+
+13
+00:00:57.251 --> 00:01:05.361
+The miniature fixture does not establish production speed; compare real representative reads and writes before selecting indexes.
+
+14
+00:01:05.375 --> 00:01:13.088
+Look for SCAN or SEARCH and any temporary sorting step; exact plan depends on the schema and SQLite optimizer.
+
+15
+00:01:13.088 --> 00:01:14.764
+Read the query on the board.
+
+16
+00:01:14.764 --> 00:01:21.551
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:21.625 --> 00:01:27.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:27.120 --> 00:01:33.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+19
+00:01:33.766 --> 00:01:39.581
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+20
+00:01:39.581 --> 00:01:41.982
+Choose output expressions and their order.
+
+21
+00:01:41.982 --> 00:01:44.810
+Aliases clarify what each expression means.
+
+22
+00:01:44.810 --> 00:01:49.016
+Name the relation or prior query stage supplying input rows.
+
+23
+00:01:49.125 --> 00:01:52.657
+The practice engine returned 2 rows across 4 columns.
+
+24
+00:01:52.657 --> 00:02:00.498
+In one returned row, id is 3, and parent is 0, and notused is 216, and detail is SCAN orders.
+
+25
+00:02:00.498 --> 00:02:04.116
+This panel shows a preview, not necessarily the full result.
+
+26
+00:02:04.116 --> 00:02:09.793
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:09.875 --> 00:02:15.903
+The index is suitable for the equality filter on customer_id followed by order_date ordering.
+
+28
+00:02:15.903 --> 00:02:17.579
+Read the query on the board.
+
+29
+00:02:17.579 --> 00:02:24.366
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:24.375 --> 00:02:29.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:29.870 --> 00:02:35.322
+Create a structure in the practice connection; this does not modify the shared lesson tables.
+
+32
+00:02:35.322 --> 00:02:38.171
+Add a lookup structure on the temporary relation.
+
+33
+00:02:38.171 --> 00:02:42.578
+Check the execution plan, not performance claims from a miniature dataset.
+
+34
+00:02:42.578 --> 00:02:49.224
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+35
+00:02:49.224 --> 00:02:55.179
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+36
+00:02:55.250 --> 00:02:58.782
+The practice engine returned 1 row across 4 columns.
+
+37
+00:02:58.782 --> 00:03:10.475
+In one returned row, id is 4, and parent is 0, and notused is 62, and detail is SEARCH lab_order_copy USING INDEX lab_customer_date_idx (custo….

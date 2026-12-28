@@ -1,0 +1,38 @@
+Text cleaning and extraction
+Unit 3 · 3-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Text cleaning and string functions. Our learning objectives are: Use LENGTH, TRIM, LOWER and UPPER. Extract pieces of strings. Combine labels safely.
+
+[00:00:10.500] Why text quality matters
+Suppose your source includes the city labels Delhi, DELHI and Delhi followed by a space. A report grouping raw text may treat those as different values depending on collation. Text functions allow you to normalize values when appropriate. TRIM removes leading and trailing spaces by default; LOWER and UPPER change case.
+
+[00:00:30.375] Why text quality matters · continued
+This does not fix every data quality issue, such as spelling variants or outdated names, and can alter meaningful case differences in certain datasets. Always inspect raw data before deciding a cleaning rule.
+
+[00:00:44.000] Normalize cautiously
+City text like Delhi and Delhi with a trailing blank may create inconsistent reports. TRIM removes outer spaces by default, while UPPER and LOWER normalize letter case when the business permits.
+
+[00:00:55.625] Measure and inspect strings
+SQLite LENGTH returns the number of characters in a text string and is useful for detecting unexpectedly long codes or names. SUBSTR(text, start, length) extracts a part of the string. SQLite uses one-based positions for positive substring starting offsets, so SUBSTR('ABCDE', 2, 3) is BCD. Not all SQL dialects write substring operations identically. REPLACE(text, old, new) can replace exact occurrences, but be careful not to accidentally replace pieces of unrelated words.
+
+[00:01:28.750] Extract part of text
+SQLite SUBSTR accepts a source string, starting position, and optional length. Positive positions start at one, so starting at two with length three extracts BCD from the illustrative string ABCDE.
+SQL:
+SELECT SUBSTR('ABCDE',2,3);
+
+[00:01:41.375] Concatenate with ||
+SQLite uses || to concatenate text. For example, name || ' - ' || city creates a display label. The operator can produce NULL if one operand is NULL. To retain a readable label for missing locations, use COALESCE(city, 'Unknown city') to explicitly choose a display text. Concatenated labels are useful for human readability but should not replace stable IDs as join keys or identifiers.
+
+[00:02:09.375] Concatenate with || · continued
+Also choose clear separators so the output is not ambiguous.
+
+[00:02:13.500] Cleaning versus changing stored values
+When you write SELECT UPPER(TRIM(city)), you see a transformed output; the underlying data does not change. A data correction project might later use UPDATE, but that is a distinct operation requiring careful validation. You may want to preserve both original and cleaned fields while testing whether your cleaning rules work. Doing this helps distinguish actual missing values from text such as blank strings. Keep transformations transparent and reproducible.
+
+[00:02:41.500] Join text safely
+The double pipe operator joins strings together. If one input is NULL, ordinary concatenation can return NULL. Use a justified display default with COALESCE to explain missing labels when needed.
+
+[00:02:54.000] Professional reasoning · avoid common mistakes
+Data quality often includes inconsistent whitespace, casing and formatting. TRIM removes outer spaces under the usual SQLite behavior, not every possible whitespace character. UPPER and LOWER can normalize simple text but language and collation rules matter. SUBSTR starts at position one for positive indexes in SQLite. Concatenating a NULL may produce NULL. Cleaned display names are not stable keys; two different people can share the same label.

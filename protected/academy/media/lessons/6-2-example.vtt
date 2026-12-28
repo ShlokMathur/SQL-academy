@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.401
+Arjun sees three illustrative orders.
+
+2
+00:00:02.401 --> 00:00:09.368
+Order one has a successful payment, order two has only a failed attempt, and order three has no payment records.
+
+3
+00:00:09.368 --> 00:00:11.419
+He wants all unpaid orders.
+
+4
+00:00:11.500 --> 00:00:18.083
+Maya writes not exists with a correlated inner query matching order ID and successful payment status.
+
+5
+00:00:18.083 --> 00:00:22.928
+This checks whether each order has any evidence of a successful payment record.
+
+6
+00:00:23.000 --> 00:00:25.593
+The illustration returns orders two and three.
+
+7
+00:00:25.593 --> 00:00:33.617
+Order one is excluded because it is paid; a failed attempt does not establish payment, and the absence of attempts does not either.
+
+8
+00:00:33.625 --> 00:00:39.802
+For a department-average comparison, compute the eligible salary benchmark for the current department.
+
+9
+00:00:39.802 --> 00:00:43.932
+An employee in a different department belongs to a different population.
+
+10
+00:00:43.932 --> 00:00:51.645
+To determine customers with completed orders, EXISTS gives a yes-or-no answer regardless of how many matching orders occur.
+
+11
+00:00:51.645 --> 00:00:55.433
+Test a customer with several completed orders and one with none.
+
+12
+00:00:55.433 --> 00:01:01.110
+A correlated subquery may be optimized by a capable engine; correctness comes first.
+
+13
+00:01:01.125 --> 00:01:08.284
+The inner department predicate refers to the outer employee, so every employee is compared with its own group benchmark.
+
+14
+00:01:08.284 --> 00:01:09.960
+Read the query on the board.
+
+15
+00:01:09.960 --> 00:01:16.746
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:16.750 --> 00:01:22.245
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:22.245 --> 00:01:28.891
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+18
+00:01:28.891 --> 00:01:31.293
+Choose output expressions and their order.
+
+19
+00:01:31.293 --> 00:01:34.121
+Aliases clarify what each expression means.
+
+20
+00:01:34.121 --> 00:01:38.326
+Name the relation or prior query stage supplying input rows.
+
+21
+00:01:38.375 --> 00:01:41.928
+The practice engine returned 3 rows across 4 columns.
+
+22
+00:01:41.928 --> 00:01:50.026
+In one returned row, employee id is 2, and name is Rohan, and department is Sales, and salary is 85000.
+
+23
+00:01:50.026 --> 00:01:53.643
+This panel shows a preview, not necessarily the full result.
+
+24
+00:01:53.643 --> 00:01:59.320
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+25
+00:01:59.375 --> 00:02:04.400
+The EXISTS filter keeps a customer once when at least one completed order exists.
+
+26
+00:02:04.400 --> 00:02:06.076
+Read the query on the board.
+
+27
+00:02:06.076 --> 00:02:12.863
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+28
+00:02:12.875 --> 00:02:18.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+29
+00:02:18.370 --> 00:02:25.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+30
+00:02:25.016 --> 00:02:30.255
+Check whether any nested row meets the matching predicate, regardless of how many there are.
+
+31
+00:02:30.255 --> 00:02:32.656
+Choose output expressions and their order.
+
+32
+00:02:32.656 --> 00:02:35.484
+Aliases clarify what each expression means.
+
+33
+00:02:35.484 --> 00:02:39.690
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:39.750 --> 00:02:43.282
+The practice engine returned 6 rows across 2 columns.
+
+35
+00:02:43.282 --> 00:02:47.369
+In one returned row, customer id is 1, and name is Aarav.
+
+36
+00:02:47.369 --> 00:02:50.986
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:50.986 --> 00:02:56.663
+If the query has no outer ordering clause, the displayed first row is not a promised order.

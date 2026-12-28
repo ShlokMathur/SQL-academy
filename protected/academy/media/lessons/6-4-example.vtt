@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.353
+Arjun has an illustrative set of completed orders for customer one twice, customer two once, and a pending order for customer two.
+
+2
+00:00:08.353 --> 00:00:11.428
+He wants buyers with at least two completed orders.
+
+3
+00:00:11.500 --> 00:00:17.869
+Maya names the filtered completed orders first, then names buyer totals computed from that filtered result.
+
+4
+00:00:17.869 --> 00:00:23.141
+The final select uses the total count column as a straightforward row predicate.
+
+5
+00:00:23.250 --> 00:00:25.779
+Only customer one qualifies, with two.
+
+6
+00:00:25.779 --> 00:00:31.530
+Customer two has one completed order because the pending row was removed in the first stage.
+
+7
+00:00:31.530 --> 00:00:34.946
+Each stage can be inspected independently for errors.
+
+8
+00:00:35.000 --> 00:00:37.785
+Filter the order population in the first stage.
+
+9
+00:00:37.785 --> 00:00:41.829
+Then aggregate by the required business entity in a second stage.
+
+10
+00:00:41.829 --> 00:00:48.540
+A later SELECT reads the summarized result and applies remaining presentation or comparison logic.
+
+11
+00:00:48.540 --> 00:00:56.573
+In the benchmark example, confirm the order-level total stage contains unique order IDs before joining or comparing.
+
+12
+00:00:56.573 --> 00:01:02.400
+A well-named CTE makes it clear which numbers are eligible and at what level they exist.
+
+13
+00:01:02.500 --> 00:01:10.320
+The first CTE defines the qualifying rows; the second gives one row per buyer; the last stage filters the totals.
+
+14
+00:01:10.320 --> 00:01:11.996
+Read the query on the board.
+
+15
+00:01:11.996 --> 00:01:18.783
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:18.875 --> 00:01:24.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:24.370 --> 00:01:31.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+18
+00:01:31.016 --> 00:01:33.439
+Create one summary row per grouping key.
+
+19
+00:01:33.439 --> 00:01:37.206
+Check that the metric uses the intended input population.
+
+20
+00:01:37.206 --> 00:01:42.743
+A common table expression names an intermediate stage for this SQL statement.
+
+21
+00:01:42.743 --> 00:01:45.059
+Check its grain before later references.
+
+22
+00:01:45.059 --> 00:01:47.460
+Choose output expressions and their order.
+
+23
+00:01:47.460 --> 00:01:50.428
+Aliases clarify what each expression means.
+
+24
+00:01:50.500 --> 00:01:54.032
+The practice engine returned 6 rows across 2 columns.
+
+25
+00:01:54.032 --> 00:01:57.756
+In one returned row, customer id is 1, and n is 4.
+
+26
+00:01:57.756 --> 00:02:01.373
+This panel shows a preview, not necessarily the full result.
+
+27
+00:02:01.373 --> 00:02:07.051
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+28
+00:02:07.125 --> 00:02:11.126
+The average is calculated at order grain rather than item grain.
+
+29
+00:02:11.126 --> 00:02:13.933
+The final query finds above-average orders.
+
+30
+00:02:13.933 --> 00:02:15.609
+Read the query on the board.
+
+31
+00:02:15.609 --> 00:02:22.396
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+32
+00:02:22.500 --> 00:02:27.995
+These cards isolate selected clauses for readability, not a physical execution order.
+
+33
+00:02:27.995 --> 00:02:34.641
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+34
+00:02:34.641 --> 00:02:37.064
+Create one summary row per grouping key.
+
+35
+00:02:37.064 --> 00:02:40.831
+Check that the metric uses the intended input population.
+
+36
+00:02:40.831 --> 00:02:46.368
+A common table expression names an intermediate stage for this SQL statement.
+
+37
+00:02:46.368 --> 00:02:48.684
+Check its grain before later references.
+
+38
+00:02:48.684 --> 00:02:51.085
+Choose output expressions and their order.
+
+39
+00:02:51.085 --> 00:02:54.053
+Aliases clarify what each expression means.
+
+40
+00:02:54.125 --> 00:02:57.806
+The practice engine returned 11 rows across 2 columns.
+
+41
+00:02:57.806 --> 00:03:04.346
+In one returned row, order id is 101, and line value is 2320.
+
+42
+00:03:04.346 --> 00:03:07.964
+This panel shows a preview, not necessarily the full result.
+
+43
+00:03:07.964 --> 00:03:13.641
+If the query has no outer ordering clause, the displayed first row is not a promised order.

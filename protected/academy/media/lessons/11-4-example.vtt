@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.972
+Zara sees orders linked to customers one and two, plus a third order referencing customer nine, who does not appear in the tiny customer table.
+
+2
+00:00:08.972 --> 00:00:10.809
+She wants a diagnostic.
+
+3
+00:00:10.875 --> 00:00:19.314
+The query joins orders to customers and keeps orders whose customer key is not null but whose matching customer row is absent.
+
+4
+00:00:19.314 --> 00:00:22.282
+Null source keys are investigated separately.
+
+5
+00:00:22.375 --> 00:00:25.011
+The count equals one in our illustration.
+
+6
+00:00:25.011 --> 00:00:28.415
+The result flags order one hundred three for further review.
+
+7
+00:00:28.415 --> 00:00:32.386
+It does not establish which customer should replace the invalid key.
+
+8
+00:00:32.500 --> 00:00:37.845
+Check orders whose non-null customer IDs have no matching customer parent.
+
+9
+00:00:37.845 --> 00:00:40.524
+Note why the explicit non-null check matters.
+
+10
+00:00:40.524 --> 00:00:46.253
+Then count orders without any matching item lines using a left join and a right-key count.
+
+11
+00:00:46.253 --> 00:00:51.556
+Inspect records that fail each diagnostic rather than reporting only a total.
+
+12
+00:00:51.556 --> 00:00:55.941
+Run on the alternate fixture because it intentionally alters the data.
+
+13
+00:00:55.941 --> 00:01:01.960
+A correct diagnostic may return zero on clean data and nonzero on imperfect data.
+
+14
+00:01:02.000 --> 00:01:09.777
+The count measures non-null order customer IDs with no matching customer; zero indicates no such records.
+
+15
+00:01:09.777 --> 00:01:11.453
+Read the query on the board.
+
+16
+00:01:11.453 --> 00:01:18.240
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+17
+00:01:18.250 --> 00:01:23.745
+These cards isolate selected clauses for readability, not a physical execution order.
+
+18
+00:01:23.745 --> 00:01:29.303
+Match qualifying records while retaining each left row even when the right side has no match.
+
+19
+00:01:29.303 --> 00:01:35.950
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+20
+00:01:35.950 --> 00:01:38.351
+Choose output expressions and their order.
+
+21
+00:01:38.351 --> 00:01:41.179
+Aliases clarify what each expression means.
+
+22
+00:01:41.179 --> 00:01:45.385
+Name the relation or prior query stage supplying input rows.
+
+23
+00:01:45.500 --> 00:01:48.947
+The practice engine returned 1 row across 1 column.
+
+24
+00:01:48.947 --> 00:01:51.936
+In one returned row, orphan orders is 0.
+
+25
+00:01:52.000 --> 00:01:58.220
+COUNT(i.order_id) ignores the NULL produced by a failed child match, unlike COUNT(*).
+
+26
+00:01:58.220 --> 00:02:01.496
+The outer COUNT returns zero if no issue is found.
+
+27
+00:02:01.496 --> 00:02:03.172
+Read the query on the board.
+
+28
+00:02:03.172 --> 00:02:09.959
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:10.000 --> 00:02:15.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:15.495 --> 00:02:21.053
+Match qualifying records while retaining each left row even when the right side has no match.
+
+31
+00:02:21.053 --> 00:02:27.700
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+32
+00:02:27.700 --> 00:02:30.123
+Create one summary row per grouping key.
+
+33
+00:02:30.123 --> 00:02:33.889
+Check that the metric uses the intended input population.
+
+34
+00:02:33.889 --> 00:02:39.427
+A common table expression names an intermediate stage for this SQL statement.
+
+35
+00:02:39.427 --> 00:02:41.883
+Check its grain before later references.
+
+36
+00:02:42.000 --> 00:02:45.447
+The practice engine returned 1 row across 1 column.
+
+37
+00:02:45.447 --> 00:02:48.756
+In one returned row, orders without lines is 0.

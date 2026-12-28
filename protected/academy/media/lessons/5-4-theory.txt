@@ -1,0 +1,30 @@
+Fanout and double counting
+Unit 5 · 5-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Joining without double counting. Our learning objectives are: Spot fanout. Aggregate before joining. Use reconciliation tests.
+
+[00:00:09.250] The most expensive counting mistake
+Imagine order 10 has two item lines and three payment records. Joining all three tables by order_id yields six rows: each item pairs with each payment for that order. Summing item quantity repeats items three times; summing payment amounts repeats payments twice. This is called fanout. The joins can be syntactically valid and still produce wildly wrong revenue, making fanout a dangerous business analytics mistake.
+
+[00:00:36.250] Every combination counts
+An order with two item records and three payment attempts can become six rows when both children are joined directly. Each item pairs with each payment, multiplying both measures.
+
+[00:00:47.375] Keep the intended grain
+Decide whether you need one row per order, customer or product before joining. If a key is unique on one side and repeated on the other, matching rows multiply at the repeated side. When both child tables repeat the key, a many-to-many output may appear. COUNT(DISTINCT o.order_id) may fix an order count, but SUM(DISTINCT p.amount) is not a general correction; two legitimately equal payments would collapse into one amount.
+
+[00:01:14.875] Distinct is not a fix
+Count distinct order ID may repair one order count. But sum distinct on payment amounts could incorrectly drop two independent payments of equal value, undercounting legitimate collected revenue.
+
+[00:01:27.500] Pre-aggregate child metrics
+A safe solution is to first compute each metric at the desired join grain. For item value per order: SELECT order_id,SUM(quantity*unit_price) AS line_value FROM order_items GROUP BY order_id. For successful payment amount per order: SELECT order_id,SUM(amount) AS paid_value FROM payments WHERE status='success' GROUP BY order_id. Join these unique-order summary tables to orders. The one-to-one summary joins no longer multiply the metrics.
+
+[00:02:00.000] Validate the final result
+Check that grouped summary keys are unique. Compare the total of item_value in your joined report with the independent sum from order_items under the same filters; do the analogous check for payment amount. Use COALESCE(amount,0) when an unmatched summary genuinely represents zero recorded amounts. Note that revenue based on items and money collected are different business measures, even if both are denominated in currency.
+
+[00:02:26.750] Aggregate first
+Summarize items at order ID grain and payments at order ID grain independently. Then join both unique order summaries to the orders table. This prevents unwanted combinations of details.
+
+[00:02:39.250] Professional reasoning · avoid common mistakes
+A fanout occurs when independently repeating child relations are joined at a shared parent key. If an order has two lines and three payment attempts, the combination has six rows; summing line values now repeats each line three times. DISTINCT monetary amounts is not a general repair because legitimate rows may share the same number. Aggregate each child to the intended grain before joining independent summaries.

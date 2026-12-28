@@ -1,0 +1,65 @@
+Attach a name to each order
+Unit 5 · 5-1 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Order IDs need context
+Arjun sees two orders linked to customer seven and one order linked to customer nine. His customer directory names seven as Anaya and nine as Sana. He needs an enriched report.
+Preview rows: ['Order', 'Customer']
+111 | 7
+112 | 7
+113 | 9
+
+[00:00:11.250] Join through customer ID
+Maya joins orders with customers using customer ID on each side, then selects order ID and name. Each order receives its buyer name without copying the directory manually.
+SQL:
+SELECT o.order_id,c.name
+FROM orders o
+JOIN customers c
+ ON o.customer_id=c.customer_id;
+
+[00:00:22.500] Readable matching rows
+The illustrative report shows Anaya on orders one hundred eleven and one hundred twelve, and Sana on one hundred thirteen. It still contains three order rows, not two buyer rows.
+Preview rows: ['Order', 'Name']
+111 | Anaya
+112 | Anaya
+113 | Sana
+
+[00:00:33.500] Analyst walkthrough
+Attach a buyer name by matching orders customer ID to customers customer ID. Confirm that the same buyer can appear with multiple orders. Attach catalog details by matching each order item to products. The result is at item-line grain: multiple lines per order are legitimate.
+
+[00:00:51.625] Analyst walkthrough · continued
+An unmatched non-null child key could be an integrity issue in data without enforcement; measure unmatched separately if required rather than relying on an inner join to expose them.
+
+[00:01:02.875] Worked query 1 · Attach buyer names to orders
+The query returns one matched row per order if the referenced customer key exists and is unique. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT o.order_id, o.order_date, c.name AS customer_name FROM orders o JOIN customers c ON c.customer_id=o.customer_id;
+
+[00:01:17.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:38.625] Worked query 1 · actual practice output
+The practice engine returned 20 rows across 3 columns. In one returned row, order id is 101, and order date is 2026-01-03, and customer name is Aarav. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'order_date', 'customer_name']
+101 | 2026-01-03 | Aarav
+102 | 2026-01-03 | Diya
+103 | 2026-01-05 | Aarav
+104 | 2026-01-09 | Kabir
+105 | 2026-01-15 | Meera
+
+[00:02:01.750] Worked query 2 · Attach product details to item lines
+The join enriches each item line with the corresponding catalog name, retaining the historical unit_price from the line. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT i.order_id, p.name AS product_name, i.quantity, i.unit_price FROM order_items i JOIN products p ON p.product_id=i.product_id;
+
+[00:02:17.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match row combinations by the indicated relationship. Test for unexpected row multiplication. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:39.000] Worked query 2 · actual practice output
+The practice engine returned 30 rows across 4 columns. In one returned row, order id is 101, and product name is Notebook, and quantity is 1, and unit price is 120. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'product_name', 'quantity', 'unit_price']
+101 | Notebook | 1 | 120
+101 | Keyboard | 1 | 2200
+102 | SQL Handbook | 2 | 530
+103 | Headphones | 3 | 1600
+103 | Coffee | 1 | 450

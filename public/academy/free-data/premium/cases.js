@@ -1,0 +1,1 @@
+globalThis.PREMIUM_CASES=[];globalThis.PREMIUM_MOCKS=[];globalThis.PREMIUM_ASSESSMENT_CASES=[];globalThis.PREMIUM_EXTRA_MOCKS=[];globalThis.seedCaseDatabase=()=>{throw Error("Pro membership required")};

@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.468
+In this lesson, Views, ALTER TABLE and database safety.
+
+2
+00:00:03.468 --> 00:00:07.427
+Our learning objectives are: Create views for reusable results.
+
+3
+00:00:07.427 --> 00:00:10.489
+Understand schema changes versus row changes.
+
+4
+00:00:10.489 --> 00:00:13.991
+Explain why parameters, permissions and backups matter.
+
+5
+00:00:14.000 --> 00:00:16.721
+A view is like a saved reporting definition.
+
+6
+00:00:16.721 --> 00:00:24.349
+CREATE VIEW completed_orders AS SELECT ... stores the query rather than the resulting rows in an ordinary SQLite view.
+
+7
+00:00:24.349 --> 00:00:29.588
+A view makes lengthy reports easier to reuse and can centralize a shared definition.
+
+8
+00:00:29.588 --> 00:00:33.483
+A SELECT from that view normally evaluates the underlying query.
+
+9
+00:00:33.483 --> 00:00:41.357
+SQLite views are read-only unless appropriate INSTEAD OF triggers are defined; do not assume you can directly update them.
+
+10
+00:00:41.375 --> 00:00:43.072
+A view is a named query.
+
+11
+00:00:43.072 --> 00:00:48.354
+For example, a successful payments view stores the common status filter for reports.
+
+12
+00:00:48.354 --> 00:00:53.946
+An ordinary SQLite view stores the query definition, not duplicated rows.
+
+13
+00:00:54.000 --> 00:01:02.524
+A finance team might define a single successful-payment view, so analysts do not accidentally include failed payment attempts in revenue.
+
+14
+00:01:02.524 --> 00:01:06.013
+A view can perform filtering, joins or aggregation.
+
+15
+00:01:06.013 --> 00:01:10.463
+But it cannot magically prevent double-counting or make every report correct.
+
+16
+00:01:10.463 --> 00:01:18.743
+Define whether the view has one record per payment, order or customer, include IDs where relevant, and document assumptions.
+
+17
+00:01:18.750 --> 00:01:28.746
+In other database systems, permissions on views may offer security controls; SQLite file access itself is not equivalent to enterprise user-level
+
+18
+00:01:28.746 --> 00:01:30.071
+authorization.
+
+19
+00:01:30.125 --> 00:01:33.806
+ALTER TABLE modifies the schema, perhaps adding a column.
+
+20
+00:01:33.806 --> 00:01:37.253
+DELETE removes records but preserves table structure.
+
+21
+00:01:37.253 --> 00:01:42.760
+DROP TABLE removes the structure and data, so always test schema changes on backups.
+
+22
+00:01:42.875 --> 00:01:51.719
+ALTER TABLE in SQLite supports adding or renaming columns, renaming tables, and newer versions support dropping certain columns with
+
+23
+00:01:51.719 --> 00:01:52.862
+restrictions.
+
+24
+00:01:52.862 --> 00:01:59.487
+Changing constraints and more complex transformations may require rebuilding tables via a migration.
+
+25
+00:01:59.487 --> 00:02:04.534
+DROP TABLE removes structure and data; DELETE removes rows but leaves structure.
+
+26
+00:02:04.534 --> 00:02:11.543
+Always preserve a validated backup, test migrations on a copy and coordinate compatibility with applications.
+
+27
+00:02:11.543 --> 00:02:14.532
+For this site only mutate a temporary table.
+
+28
+00:02:14.625 --> 00:02:22.402
+Never create a SQL statement by concatenating untrusted text from users into executable query text.
+
+29
+00:02:22.402 --> 00:02:28.750
+Instead, bind a value through the database driver with parameters such as WHERE customer_id = ?.
+
+30
+00:02:28.750 --> 00:02:35.120
+A parameter is data, not SQL syntax; dynamic table names require a separate allowlist.
+
+31
+00:02:35.120 --> 00:02:41.842
+Production analysts should have read-only access by default and run exploratory reports on approved data.
+
+32
+00:02:41.875 --> 00:02:48.384
+Limit result sizes, protect personal data, and use transactions and review for authorized writes.
+
+33
+00:02:48.500 --> 00:02:58.005
+Applications should bind user-supplied values through parameters rather than concatenating raw input into executable SQL statements.
+
+34
+00:02:58.005 --> 00:03:00.983
+Use least privilege, reviewed writes, and backups.
+
+35
+00:03:00.983 --> 00:03:04.249
+Views alone do not establish enterprise security.
+
+36
+00:03:04.250 --> 00:03:12.347
+A view is a named query exposing a consistent result definition; a normal view is not generally stored result data.
+
+37
+00:03:12.347 --> 00:03:17.373
+Its rows reflect the underlying source when queried, subject to engine behavior.
+
+38
+00:03:17.373 --> 00:03:21.609
+ALTER TABLE changes schema and has dialect-specific restrictions.
+
+39
+00:03:21.609 --> 00:03:29.365
+Before production changes, review dependency impact, migration safety, defaults, backfill, rollback and data retention.
+
+40
+00:03:29.365 --> 00:03:35.213
+Use temporary view and table examples so course practice cannot destroy shared records.

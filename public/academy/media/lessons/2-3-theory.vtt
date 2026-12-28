@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.105
+In this lesson, NULL-aware filtering and LIKE patterns.
+
+2
+00:00:03.105 --> 00:00:06.744
+Our learning objectives are: Find missing values with IS NULL.
+
+3
+00:00:06.744 --> 00:00:08.911
+Understand three-valued logic.
+
+4
+00:00:08.911 --> 00:00:11.004
+Match text patterns using LIKE.
+
+5
+00:00:11.125 --> 00:00:18.049
+A regular comparison such as city = 'Delhi' is true when the value matches and false when a known value differs.
+
+6
+00:00:18.049 --> 00:00:21.560
+If city is NULL, SQL cannot know whether it matches.
+
+7
+00:00:21.560 --> 00:00:25.177
+The comparison evaluates unknown, represented by NULL.
+
+8
+00:00:25.177 --> 00:00:28.752
+WHERE keeps only true; both false and unknown are excluded.
+
+9
+00:00:28.752 --> 00:00:32.914
+Therefore WHERE city &lt;&gt; 'Delhi' does not return missing-city customers.
+
+10
+00:00:33.000 --> 00:00:38.869
+That is not a bug; it prevents you from pretending an unknown value is a known different city.
+
+11
+00:00:38.875 --> 00:00:41.852
+A known city either matches Delhi or differs from it.
+
+12
+00:00:41.852 --> 00:00:48.691
+An unknown city cannot be compared with certainty, so SQL treats that ordinary comparison as unknown.
+
+13
+00:00:48.691 --> 00:00:50.635
+WHERE keeps true results only.
+
+14
+00:00:50.750 --> 00:00:53.727
+Missingness is tested with IS NULL and IS NOT NULL.
+
+15
+00:00:53.727 --> 00:01:02.379
+Writing city = NULL or city &lt;&gt; NULL compares an unknown value and cannot produce the straightforward missing-value test you intended.
+
+16
+00:01:02.379 --> 00:01:08.813
+Compare a missing-city report with a known-city report, and remember that an empty string is a different value.
+
+17
+00:01:08.813 --> 00:01:15.727
+If the business uses blank strings as well as NULL for missing data, the condition needs to explicitly cover both.
+
+18
+00:01:15.750 --> 00:01:21.257
+Do not silently standardize data during reporting unless the definition specifies it.
+
+19
+00:01:21.375 --> 00:01:25.974
+Use IS NULL to locate missing values and IS NOT NULL to find known ones.
+
+20
+00:01:25.974 --> 00:01:31.032
+Comparing with equals NULL does not serve as the special test for missing data.
+
+21
+00:01:31.125 --> 00:01:33.932
+LIKE tests whether a text value matches a pattern.
+
+22
+00:01:33.932 --> 00:01:40.600
+The percent sign % matches zero or more characters, and the underscore _ matches exactly one character.
+
+23
+00:01:40.600 --> 00:01:48.548
+For instance, name LIKE 'A%' finds names starting with A, and name LIKE '_a%' finds names with a as the second character.
+
+24
+00:01:48.548 --> 00:01:57.254
+SQLite LIKE is ASCII-case-insensitive by default, but this can differ for non-ASCII text and by configuration or database.
+
+25
+00:01:57.375 --> 00:02:00.535
+For exact equality, use = instead of LIKE.
+
+26
+00:02:00.625 --> 00:02:07.912
+If you want customers with Delhi as a known city or with no city recorded, use city = 'Delhi' OR city IS NULL.
+
+27
+00:02:07.912 --> 00:02:14.516
+If you want all customers whose known city begins with D, use city LIKE 'D%'; NULL will not match.
+
+28
+00:02:14.516 --> 00:02:22.668
+To search for literal percent or underscore characters, use an ESCAPE clause where supported, rather than treating them as wildcards.
+
+29
+00:02:22.750 --> 00:02:28.897
+A precise filter states whether unknown records are retained, excluded or presented separately.
+
+30
+00:02:29.000 --> 00:02:35.028
+LIKE uses the percent sign for zero or more characters and the underscore for exactly one character.
+
+31
+00:02:35.028 --> 00:02:41.409
+Case matching can vary by database configuration, especially when handling non ASCII text.
+
+32
+00:02:41.500 --> 00:02:44.264
+SQL uses true, false and unknown.
+
+33
+00:02:44.264 --> 00:02:48.585
+A comparison with NULL generally returns unknown, not true or false.
+
+34
+00:02:48.585 --> 00:02:53.312
+Use IS NULL to find missing values and IS NOT NULL to find known values.
+
+35
+00:02:53.312 --> 00:03:02.604
+LIKE uses percent as any sequence and underscore as one character; matching behavior can depend on database collation, case sensitivity and
+
+36
+00:03:02.604 --> 00:03:03.597
+dialect.
+
+37
+00:03:03.597 --> 00:03:06.937
+Do not assume a missing city is an unmatched LIKE pattern.
+
+38
+00:03:06.937 --> 00:03:09.969
+Explain the rule separately for unknown values.

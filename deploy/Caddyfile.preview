@@ -1,0 +1,4 @@
+# Temporary IP preview; never enable live billing or send credentials over plain HTTP.
+:80 {
+  reverse_proxy 127.0.0.1:8080
+}

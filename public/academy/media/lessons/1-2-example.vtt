@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.508
+Maya wants to multiply product prices.
+
+2
+00:00:02.508 --> 00:00:11.480
+Zara asks her to inspect the table structure first, because a reliable calculation depends on using the correct names and understanding the
+
+3
+00:00:11.480 --> 00:00:12.827
+declared types.
+
+4
+00:00:12.875 --> 00:00:18.220
+The SQLite command PRAGMA table info returns metadata for the products table.
+
+5
+00:00:18.220 --> 00:00:22.904
+The output includes column names, declared types and primary key indicators.
+
+6
+00:00:22.904 --> 00:00:25.531
+This command does not change stored products.
+
+7
+00:00:25.625 --> 00:00:27.941
+Maya then calls typeof on each price.
+
+8
+00:00:27.941 --> 00:00:35.666
+A decimal value may return real, while a missing value returns null even when the column is declared REAL in the schema.
+
+9
+00:00:35.750 --> 00:00:39.815
+The table description and stored data answer two different questions.
+
+10
+00:00:39.815 --> 00:00:43.347
+Check the declared types first, then sample runtime types.
+
+11
+00:00:43.347 --> 00:00:51.573
+In the product price example, expect numeric storage for actual valid prices, but do not infer this from the declaration alone.
+
+12
+00:00:51.573 --> 00:00:58.231
+A product with an accidentally stored text price requires investigation before financial reporting.
+
+13
+00:00:58.250 --> 00:01:06.445
+A missing city remains missing when read; displaying Unknown creates a report label, not a correction of the underlying record.
+
+14
+00:01:06.500 --> 00:01:08.880
+Each row describes a column of products.
+
+15
+00:01:08.880 --> 00:01:14.567
+Notice that pk is set for product_id and the declared types match the intended meaning.
+
+16
+00:01:14.567 --> 00:01:16.243
+Read the query on the board.
+
+17
+00:01:16.243 --> 00:01:23.029
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+18
+00:01:23.125 --> 00:01:28.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+19
+00:01:28.620 --> 00:01:30.957
+Ask SQLite for table metadata.
+
+20
+00:01:30.957 --> 00:01:35.120
+The result contains schema information, not business transactions.
+
+21
+00:01:35.125 --> 00:01:38.636
+The practice engine returned 4 rows across 6 columns.
+
+22
+00:01:38.636 --> 00:01:48.184
+In one returned row, cid is 0, and name is product_id, and type is INTEGER, and notnull is 0, and dflt value is NULL, and pk
+
+23
+00:01:48.184 --> 00:01:49.113
+is 1.
+
+24
+00:01:49.113 --> 00:01:52.730
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:52.730 --> 00:01:58.408
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:01:58.500 --> 00:02:03.355
+The function typeof reports actual SQLite storage class for each price.
+
+27
+00:02:03.355 --> 00:02:06.481
+The AS alias gives the expression a readable header.
+
+28
+00:02:06.481 --> 00:02:08.157
+Read the query on the board.
+
+29
+00:02:08.157 --> 00:02:14.944
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:15.000 --> 00:02:20.495
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:20.495 --> 00:02:22.896
+Choose output expressions and their order.
+
+32
+00:02:22.896 --> 00:02:25.724
+Aliases clarify what each expression means.
+
+33
+00:02:25.724 --> 00:02:29.929
+Name the relation or prior query stage supplying input rows.
+
+34
+00:02:30.000 --> 00:02:33.489
+The practice engine returned 10 rows across 4 columns.
+
+35
+00:02:33.489 --> 00:02:41.267
+In one returned row, product id is 1, and name is Notebook, and price is 120, and price storage is real.
+
+36
+00:02:41.267 --> 00:02:44.884
+This panel shows a preview, not necessarily the full result.
+
+37
+00:02:44.884 --> 00:02:50.561
+If the query has no outer ordering clause, the displayed first row is not a promised order.

@@ -1,0 +1,52 @@
+Rows into partitions
+Unit 7 · 7-1 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Preserve rows
+Start with three fictional payroll rows. Each employee has a department and salary. The target report must preserve all three employees, not just the two department names.
+Preview rows: ['Name', 'Dept', 'Salary']
+A | Sales | 40
+B | Sales | 60
+C | Support | 30
+
+[00:00:10.250] Calculate windows
+Partition by department creates one Sales window containing two salaries, and one Support window containing a single salary. Calculate each average separately while remembering each original record.
+
+[00:00:23.000] Attach the result
+Return every employee with their department average attached. There are still three rows in the result, illustrating the main difference between this calculation and a grouped report.
+Preview rows: ['Name', 'Avg']
+A | 50
+B | 50
+C | 30
+
+[00:00:33.500] Trace the transformation
+Employees remain individual cards while the window collects a selected set around each card. With no partition, every employee receives the same company benchmark. With department partitions, cards move into separate groups and receive their respective benchmarks. Unlike GROUP BY, the cards remain visible. The output now has an additional average column, but the row grain remains employee.
+
+[00:00:57.500] Try a changed business requirement
+Compare salary with the minimum in the same department. Read the new requirement and predict how the query must change. Window aggregates preserve individual employees rather than returning one row per department.
+
+[00:01:10.125] Solve the new requirement
+Window aggregates preserve individual employees rather than returning one row per department. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT employee_id,department,salary,MIN(salary) OVER(PARTITION BY department) AS department_minimum FROM employees ORDER BY department,employee_id;
+
+[00:01:28.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:56.500] Run the new query · visible fixture
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and department minimum is 75000. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'department', 'salary', 'department_minimum']
+3 | Engineering | 95000 | 75000
+5 | Engineering | 75000 | 75000
+7 | Engineering | 75000 | 75000
+8 | Finance | 65000 | 55000
+9 | Finance | 55000 | 55000
+
+[00:02:19.750] Check robustness · alternate fixture
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and department minimum is 75000. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['employee_id', 'department', 'salary', 'department_minimum']
+3 | Engineering | 95000 | 75000
+5 | Engineering | 79000 | 75000
+7 | Engineering | 75000 | 75000
+8 | Finance | 65000 | 55000
+9 | Finance | 55000 | 55000

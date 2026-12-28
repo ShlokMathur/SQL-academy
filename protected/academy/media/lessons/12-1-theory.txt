@@ -1,0 +1,30 @@
+Commerce performance portfolio
+Unit 12 · 12-1 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Portfolio project: commerce performance. Our learning objectives are: Translate a vague business problem into measurable outputs. Develop a reliable customer-level dataset. Deliver a concise stakeholder report.
+
+[00:00:14.375] Write the business brief
+Your portfolio case: an online store needs to compare customers' engagement and revenue, identify high-value groups, and understand underperforming customers. Define registered customers as rows in customers, buyers as customers with completed orders, and sales value as quantity × line unit_price for completed orders. Payments are a separate subject. Write these definitions in a README before querying.
+
+[00:00:41.500] Frame the problem
+Arjun wants to identify loyal customers and compare sales by city. Maya writes agreed definitions for registered customers, completed orders and gross sales before calculating anything in SQL.
+
+[00:00:54.750] Build a customer-level fact table
+At the intended output grain of one row per customer, left join independent aggregates: completed order count per customer, completed sales value per customer, and distinct active dates per customer. Each aggregate should itself have one row per customer, otherwise the combined analysis will inflate a customer's values. Use COALESCE for count or amount of missing activity. Keep city and name as attributes from customers.
+
+[00:01:21.375] Make a customer fact table
+Aggregate orders to one row per customer, and independently summarize distinct active days. Left join both summaries to all customers so inactive customers are still represented in the analysis.
+
+[00:01:34.250] Choose a useful segmentation
+With a customer summary, define mutually exclusive categories such as no purchase, one completed purchase, and repeat customer. Compute a city-level rollup of segments or average revenue by segment. Avoid judging lifetime customer performance solely from total sales unless customers have comparable observation periods. Consider signup month and data cutoffs. The example is descriptive, not predictive.
+
+[00:02:00.625] Publish a reproducible case
+A strong portfolio deliverable contains the question, source schema, grain, SQL, result interpretation, assumptions and quality checks. Validate that the sum of customer order counts equals the completed-order count, that the customer fact table has no duplicate IDs, and that all registered customers appear. A polished dashboard without reproducible checks is less convincing than a simple audited table.
+
+[00:02:27.000] Deliver evidence
+A credible portfolio includes the problem, schema, query, resulting table, interpretation and quality checks. Document assumptions about time windows and currency rather than making claims your sample cannot support.
+
+[00:02:41.250] Professional reasoning · avoid common mistakes
+A portfolio project must connect a business question to reproducible data transformation and an actionable, carefully qualified conclusion. Define customer grain, eligible orders, revenue measure, activity and observation period. Document missingness and edge cases. Construct customer-level summaries before applying segment categories. Save the SQL and assumptions so another analyst can reproduce your result and verify it against the source.

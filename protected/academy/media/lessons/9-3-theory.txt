@@ -1,0 +1,36 @@
+Indexes and query plans
+Unit 9 · 9-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Indexes and EXPLAIN QUERY PLAN. Our learning objectives are: Understand the purpose and cost of indexes. Use composite index ordering. Read common EXPLAIN QUERY PLAN signals.
+
+[00:00:12.375] An index is a lookup structure
+Imagine finding a chapter by title in a textbook. You could examine every page, or consult an index that points toward the correct page. SQLite usually uses B-tree indexes to look up key values efficiently. Filtering by an indexed column or joining via an indexed foreign key can reduce the work required when only a small portion of a large table is relevant.
+
+[00:00:36.375] An index is a lookup structure · continued
+An index does not change query semantics or guarantee the database will choose it.
+
+[00:00:41.625] A lookup shortcut
+An index resembles the index at the back of a book. Instead of examining every page, find a search key and access matches. SQLite commonly uses B-tree indexes to organize keys.
+
+[00:00:53.375] Composite indexes and tradeoffs
+A composite index on (customer_id,order_date) is sorted firstly by customer_id and secondly by order_date. It can help a query for a specific customer with a date range or ordering. It is generally more suitable for filters beginning with customer_id than those using order_date alone, although the optimizer has exceptions such as skip-scan. Indexes occupy storage, add write overhead and require maintenance. Avoid indexing every column; use measurements and workload requirements.
+
+[00:01:24.750] Composite keys
+An index on customer identifier and order date arranges keys first by customer, then date. It suits searches beginning with customer. Indexes consume storage and add maintenance overhead to writes.
+
+[00:01:37.500] Inspect the plan
+SQLite supports EXPLAIN QUERY PLAN followed by a query. The result often contains SCAN (iterating through a table or index), SEARCH (using a subset lookup), or USE TEMP B-TREE (e.g. to sort or group). SCAN is not always bad, especially for small datasets or queries needing most rows. SEARCH often indicates a selective index lookup.
+
+[00:02:00.125] Inspect the plan · continued
+Output detail text can change across SQLite versions and is intended for human diagnosis, not a stable programmatic API.
+
+[00:02:09.000] Measure a realistic workload
+Do not conclude a query is faster from a tiny example or plan alone. Test representative row counts, selectivity, repeated execution and write implications. In a temporary table, create an index to explore planner behavior without touching original tables. Compare plan and correct results before and after indexing. Other engines support different physical index structures and commands; SQL Server, PostgreSQL and distributed cloud warehouses have different optimization approaches.
+
+[00:02:41.000] Inspect and measure
+EXPLAIN QUERY PLAN displays the chosen access strategy. SEARCH often indicates an index lookup, while SCAN may traverse a table or index. Neither alone proves performance. Use representative workloads to measure.
+
+[00:02:54.375] Professional reasoning · avoid common mistakes
+An index is an auxiliary data structure that can make some reads faster by narrowing a search or satisfying sort order. It can consume storage and make writes more expensive. Composite indexes depend on column order and predicate patterns; their usefulness is workload dependent. EXPLAIN QUERY PLAN reports SQLite's chosen strategy, not a universal performance promise. Measure realistic workloads rather than relying solely on toy dataset timings.

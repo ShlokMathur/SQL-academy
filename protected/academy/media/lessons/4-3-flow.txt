@@ -1,0 +1,44 @@
+Two filters, two stages
+Unit 4 · 4-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Raw order stream
+Consider the five example orders: customer one has two completed orders and one cancelled order, and customer two has one completed and one cancelled order. We apply two independent rules.
+Preview rows: ['Buyer', 'Status']
+1 | completed
+1 | cancelled
+1 | completed
+2 | completed
+2 | cancelled
+
+[00:00:12.500] Remove cancelled first
+Where removes cancelled orders before grouping. Customer one now has two rows; customer two has one. Having then sees each calculated count and keeps only groups satisfying the threshold.
+
+[00:00:24.000] Explain the difference
+The final output contains customer one with a count of two. If you omit where, customer two would incorrectly qualify because cancelled orders would count toward the purchase threshold.
+
+[00:00:35.000] Trace the transformation
+Input rows enter WHERE, which removes ineligible states. Surviving rows enter grouping baskets by customer. Each basket counts orders. The resulting group summaries enter HAVING, which drops a whole basket if its count is below threshold. Inspect each intermediate count before combining the stages. The final output contains qualifying groups and their computed measures.
+
+[00:00:58.375] Try a changed business requirement
+Among products priced at least 500, retain categories with at least two products. Read the new requirement and predict how the query must change. Filter individual prices before grouping, then filter groups based on size.
+
+[00:01:12.000] Solve the new requirement
+Filter individual prices before grouping, then filter groups based on size. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT category,COUNT(*) AS products FROM products WHERE price>=500 GROUP BY category HAVING COUNT(*)>=2 ORDER BY category;
+
+[00:01:29.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Create one summary row per grouping key. Check that the metric uses the intended input population. Filter the grouped result using a condition applied after aggregation. Define ordering at this point; a window order and an outer result order serve different purposes.
+
+[00:01:58.250] Run the new query · visible fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, category is Clothing, and products is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'products']
+Clothing | 2
+Electronics | 3
+
+[00:02:14.750] Check robustness · alternate fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, category is Clothing, and products is 2. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['category', 'products']
+Clothing | 2
+Electronics | 3

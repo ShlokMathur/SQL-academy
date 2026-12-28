@@ -1,0 +1,57 @@
+Include zero-order customers
+Unit 5 · 5-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Who has not bought?
+Arjun’s example directory has three customers: Ada, Ben, and Chi. Ada made two purchases, Ben made one, and Chi made none. All three names belong on his dashboard.
+
+[00:00:11.125] Count actual orders
+Maya uses left join from customers to orders, groups by each buyer, and counts order ID. Counting the right key matters because unmatched Chi still produces a placeholder row.
+SQL:
+SELECT c.name,COUNT(o.order_id) AS n
+FROM customers c LEFT JOIN orders o
+ ON c.customer_id=o.customer_id
+GROUP BY c.customer_id,c.name;
+
+[00:00:22.375] No buyer disappears
+The illustration returns Ada with two, Ben with one, and Chi with zero. Arjun can identify the inactive buyer and still reconcile the sum of counts to three orders.
+Preview rows: ['Name', 'Orders']
+Ada | 2
+Ben | 1
+Chi | 0
+
+[00:00:32.750] Analyst walkthrough
+Start with all customers and attach orders through a left join. A customer with no orders still has one output row, but the joined order identifier is NULL. COUNT order identifier then correctly reports zero. To find no completed orders, define the completed-status predicate inside ON or use NOT EXISTS with the correct status condition. Review customers with only pending or canceled records, since they are not completed buyers.
+
+[00:01:00.000] Worked query 1 · Every customer and the number of orders
+Count the non-null child key, so customers without orders receive zero. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.customer_id, c.name, COUNT(o.order_id) AS orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id GROUP BY c.customer_id,c.name;
+
+[00:01:13.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Create one summary row per grouping key. Check that the metric uses the intended input population. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:39.875] Worked query 1 · actual practice output
+The practice engine returned 10 rows across 3 columns. In one returned row, customer id is 1, and name is Aarav, and orders is 4. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name', 'orders']
+1 | Aarav | 4
+2 | Diya | 3
+3 | Kabir | 3
+4 | Meera | 1
+5 | Riya | 2
+
+[00:01:58.000] Worked query 2 · Customers without completed orders
+The join seeks completed orders only. A NULL order ID then indicates no completed order, even if pending orders exist. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+SELECT c.customer_id,c.name FROM customers c LEFT JOIN orders o ON c.customer_id=o.customer_id AND o.status='completed' WHERE o.order_id IS NULL;
+
+[00:02:14.375] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Match qualifying records while retaining each left row even when the right side has no match. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:41.625] Worked query 2 · actual practice output
+The practice engine returned 4 rows across 2 columns. In one returned row, customer id is 4, and name is Meera. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['customer_id', 'name']
+4 | Meera
+8 | Vihaan
+9 | Sana
+10 | Dev

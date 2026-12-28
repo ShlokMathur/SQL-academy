@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.892
+The diagram first asks whether a price is missing.
+
+2
+00:00:02.892 --> 00:00:05.293
+If yes, it yields Unknown and stops.
+
+3
+00:00:05.293 --> 00:00:12.080
+Otherwise the known price moves to numeric conditions, preventing an unknown price being labeled Premium.
+
+4
+00:00:12.125 --> 00:00:15.060
+A known price under five hundred becomes Budget.
+
+5
+00:00:15.060 --> 00:00:18.570
+If false, a known price under two thousand becomes Standard.
+
+6
+00:00:18.570 --> 00:00:20.438
+Otherwise ELSE yields Premium.
+
+7
+00:00:20.438 --> 00:00:23.044
+The first true branch determines the result.
+
+8
+00:00:23.125 --> 00:00:31.521
+The fictional examples show four hundred ninety nine as Budget, exactly five hundred as Standard, and exactly two thousand as Premium.
+
+9
+00:00:31.521 --> 00:00:36.366
+Testing boundary values helps confirm your categories have clear definitions.
+
+10
+00:00:36.375 --> 00:00:38.222
+Make a ladder of ordered tests.
+
+11
+00:00:38.222 --> 00:00:40.858
+Missing price is routed to Unknown first.
+
+12
+00:00:40.858 --> 00:00:45.584
+Known low prices match the first numeric branch and never reach the second.
+
+13
+00:00:45.584 --> 00:00:49.266
+A known middle price fails the first branch but matches the next.
+
+14
+00:00:49.266 --> 00:00:50.942
+Everything else reaches ELSE.
+
+15
+00:00:50.942 --> 00:00:57.119
+Verify with values on the boundary: the direction of each comparison determines the destination.
+
+16
+00:00:57.119 --> 00:00:59.511
+No value should silently disappear.
+
+17
+00:00:59.625 --> 00:01:02.496
+Classify products under a new price-band rule.
+
+18
+00:01:02.496 --> 00:01:06.028
+Read the new requirement and predict how the query must change.
+
+19
+00:01:06.028 --> 00:01:08.898
+Exact threshold 1000 belongs in High.
+
+20
+00:01:08.898 --> 00:01:10.928
+NULL is explicitly Unknown.
+
+21
+00:01:11.000 --> 00:01:13.871
+Exact threshold 1000 belongs in High.
+
+22
+00:01:13.871 --> 00:01:15.760
+NULL is explicitly Unknown.
+
+23
+00:01:15.760 --> 00:01:21.639
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+24
+00:01:21.639 --> 00:01:28.297
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+25
+00:01:28.375 --> 00:01:33.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+26
+00:01:33.870 --> 00:01:38.063
+Evaluate the branches in written order, taking the first matching result.
+
+27
+00:01:38.063 --> 00:01:43.878
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+28
+00:01:43.878 --> 00:01:46.279
+Choose output expressions and their order.
+
+29
+00:01:46.279 --> 00:01:49.107
+Aliases clarify what each expression means.
+
+30
+00:01:49.107 --> 00:01:53.312
+Name the relation or prior query stage supplying input rows.
+
+31
+00:01:53.375 --> 00:01:56.864
+The practice engine returned 10 rows across 3 columns.
+
+32
+00:01:56.864 --> 00:02:02.551
+In one returned row, product id is 1, and price is 120, and band is Low.
+
+33
+00:02:02.551 --> 00:02:06.168
+This panel shows a preview, not necessarily the full result.
+
+34
+00:02:06.168 --> 00:02:11.846
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+35
+00:02:11.875 --> 00:02:15.364
+The practice engine returned 10 rows across 3 columns.
+
+36
+00:02:15.364 --> 00:02:21.051
+In one returned row, product id is 1, and price is 120, and band is Low.
+
+37
+00:02:21.051 --> 00:02:24.668
+This panel shows a preview, not necessarily the full result.
+
+38
+00:02:24.668 --> 00:02:30.206
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+39
+00:02:30.206 --> 00:02:34.186
+This is the same SQL against a second fictional dataset.
+
+40
+00:02:34.186 --> 00:02:41.527
+Changing the input data may change values and row counts without changing the intended definition of the metric.

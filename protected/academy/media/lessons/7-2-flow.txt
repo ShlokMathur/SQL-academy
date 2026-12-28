@@ -1,0 +1,54 @@
+The tie transformation
+Unit 7 · 7-2 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Sort the scores
+Imagine four scores: one hundred, ninety, ninety and eighty. Sort them descending. The middle two are equal, so different ranking functions can produce different sequences of positions.
+Preview rows: ['Score']
+100
+90
+90
+80
+
+[00:00:10.875] Assign ranks
+ROW_NUMBER gives one through four. RANK gives one, two, two, four. DENSE_RANK gives one, two, two, three. Only the first function assigns unique positions to every row.
+Preview rows: ['Score', 'Row', 'Rank', 'Dense']
+100 | 1 | 1 | 1
+90 | 2 | 2 | 2
+90 | 3 | 2 | 2
+80 | 4 | 4 | 3
+
+[00:00:21.250] Filter the positions
+Keeping positions up to two returns two rows with ROW_NUMBER, but three rows with either rank function. Select the tie behavior that matches the business requirement before coding.
+
+[00:00:32.000] Trace the transformation
+Sort the rows inside each partition. Unique positions follow one, two, three regardless of tie. Rank with ties instead follows one, two, two, four. Dense rank follows one, two, two, three. For an exactly-N goal, filter row number in a later stage. For an include-ties goal, filter rank according to the precise business definition. Finish with a stable display order if needed.
+
+[00:00:55.125] Try a changed business requirement
+Rank distinct salary levels within departments. Read the new requirement and predict how the query must change. Tied employees receive the same dense rank; the outer sort still uses employee ID to display them.
+
+[00:01:07.875] Solve the new requirement
+Tied employees receive the same dense rank; the outer sort still uses employee ID to display them. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT employee_id,department,salary,DENSE_RANK() OVER(PARTITION BY department ORDER BY salary DESC) AS salary_rank FROM employees ORDER BY department,salary DESC,employee_id;
+
+[00:01:26.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:01:54.625] Run the new query · visible fixture
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and salary rank is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['employee_id', 'department', 'salary', 'salary_rank']
+3 | Engineering | 95000 | 1
+5 | Engineering | 75000 | 2
+7 | Engineering | 75000 | 2
+8 | Finance | 65000 | 1
+9 | Finance | 55000 | 2
+
+[00:02:16.500] Check robustness · alternate fixture
+The practice engine returned 10 rows across 4 columns. In one returned row, employee id is 3, and department is Engineering, and salary is 95000, and salary rank is 1. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['employee_id', 'department', 'salary', 'salary_rank']
+3 | Engineering | 95000 | 1
+5 | Engineering | 79000 | 2
+7 | Engineering | 75000 | 3
+8 | Finance | 65000 | 1
+9 | Finance | 55000 | 2

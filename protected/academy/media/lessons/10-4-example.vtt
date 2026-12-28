@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.508
+Arjun wants cash receipts for February.
+
+2
+00:00:02.508 --> 00:00:10.745
+The payment table contains a failed attempt of two hundred rupees, two February successes, and one success from the previous month.
+
+3
+00:00:10.750 --> 00:00:15.775
+Maya filters to successful records and derives the year and month from paid date.
+
+4
+00:00:15.775 --> 00:00:20.727
+She sums amounts within each reporting month, not the month when the order was entered.
+
+5
+00:00:20.750 --> 00:00:25.007
+January shows five hundred rupees and February shows seven hundred.
+
+6
+00:00:25.007 --> 00:00:32.839
+The failed two-hundred rupee attempt contributes nothing, because recording an attempt does not guarantee that money was collected.
+
+7
+00:00:32.875 --> 00:00:35.234
+Group successful payments by paid month.
+
+8
+00:00:35.234 --> 00:00:39.640
+Confirm that failed payment attempts do not contribute to collected amount.
+
+9
+00:00:39.640 --> 00:00:47.247
+Then compute gross line value and collected cash independently per order, join them to all orders and calculate the difference.
+
+10
+00:00:47.247 --> 00:00:53.958
+An unpaid order may have positive gross line value and zero collected under the example's convention.
+
+11
+00:00:53.958 --> 00:01:01.320
+A real reconciliation would investigate cancellations, pending transactions, refunds and timing differences.
+
+12
+00:01:01.375 --> 00:01:04.630
+This deliberately reports payment date, not order date.
+
+13
+00:01:04.630 --> 00:01:06.306
+Read the query on the board.
+
+14
+00:01:06.306 --> 00:01:13.092
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+15
+00:01:13.125 --> 00:01:18.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+16
+00:01:18.620 --> 00:01:25.266
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+17
+00:01:25.266 --> 00:01:27.689
+Create one summary row per grouping key.
+
+18
+00:01:27.689 --> 00:01:31.456
+Check that the metric uses the intended input population.
+
+19
+00:01:31.456 --> 00:01:37.270
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+20
+00:01:37.270 --> 00:01:39.672
+Choose output expressions and their order.
+
+21
+00:01:39.672 --> 00:01:42.640
+Aliases clarify what each expression means.
+
+22
+00:01:42.750 --> 00:01:46.239
+The practice engine returned 3 rows across 2 columns.
+
+23
+00:01:46.239 --> 00:01:53.697
+In one returned row, paid month is 2026-01, and collected is 16200.
+
+24
+00:01:53.697 --> 00:01:57.314
+This panel shows a preview, not necessarily the full result.
+
+25
+00:01:57.314 --> 00:02:02.991
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+26
+00:02:03.000 --> 00:02:07.577
+The independently aggregated sources join at order grain without fanout.
+
+27
+00:02:07.577 --> 00:02:09.253
+Read the query on the board.
+
+28
+00:02:09.253 --> 00:02:16.040
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+29
+00:02:16.125 --> 00:02:21.620
+These cards isolate selected clauses for readability, not a physical execution order.
+
+30
+00:02:21.620 --> 00:02:27.178
+Match qualifying records while retaining each left row even when the right side has no match.
+
+31
+00:02:27.178 --> 00:02:33.825
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+32
+00:02:33.825 --> 00:02:36.248
+Create one summary row per grouping key.
+
+33
+00:02:36.248 --> 00:02:40.014
+Check that the metric uses the intended input population.
+
+34
+00:02:40.014 --> 00:02:45.552
+A common table expression names an intermediate stage for this SQL statement.
+
+35
+00:02:45.552 --> 00:02:48.008
+Check its grain before later references.
+
+36
+00:02:48.125 --> 00:02:51.764
+The practice engine returned 20 rows across 4 columns.
+
+37
+00:02:51.764 --> 00:03:02.400
+In one returned row, order id is 101, and gross is 2320, and collected is 2320, and difference is 0.
+
+38
+00:03:02.400 --> 00:03:06.017
+This panel shows a preview, not necessarily the full result.
+
+39
+00:03:06.017 --> 00:03:11.694
+If the query has no outer ordering clause, the displayed first row is not a promised order.

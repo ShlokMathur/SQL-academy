@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.711
+Arjun has event records on January first twice, January second, January third, and January fifth.
+
+2
+00:00:06.711 --> 00:00:12.388
+Maya removes the duplicate first because streaks count calendar days rather than raw events.
+
+3
+00:00:12.500 --> 00:00:15.691
+Use distinct customer and day pairs in a first step.
+
+4
+00:00:15.691 --> 00:00:22.029
+Then assign increasing row numbers by date within each customer, and subtract them from the Julian day.
+
+5
+00:00:22.125 --> 00:00:25.358
+Represent January first as relative day one.
+
+6
+00:00:25.358 --> 00:00:28.570
+The differences for days one, two and three are all zero.
+
+7
+00:00:28.570 --> 00:00:31.645
+Day five is row four, so its difference is one.
+
+8
+00:00:31.750 --> 00:00:34.642
+Isolate one row per customer and event date.
+
+9
+00:00:34.642 --> 00:00:38.281
+Calculate the day number minus row number within each customer.
+
+10
+00:00:38.281 --> 00:00:42.026
+Group equal differences and compute first day, last day and length.
+
+11
+00:00:42.026 --> 00:00:50.913
+In a separate query, use LAG on unique order dates to calculate missing days between them, subtracting one because endpoints were observed.
+
+12
+00:00:50.913 --> 00:00:54.969
+Check a two-day gap: dates one and three have one missing date between.
+
+13
+00:00:55.000 --> 00:01:00.836
+Deduplication makes the difference stable; partitioning prevents different customers' dates from mixing.
+
+14
+00:01:00.836 --> 00:01:02.512
+Read the query on the board.
+
+15
+00:01:02.512 --> 00:01:09.299
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+16
+00:01:09.375 --> 00:01:14.870
+These cards isolate selected clauses for readability, not a physical execution order.
+
+17
+00:01:14.870 --> 00:01:21.516
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+18
+00:01:21.516 --> 00:01:23.939
+Create one summary row per grouping key.
+
+19
+00:01:23.939 --> 00:01:27.706
+Check that the metric uses the intended input population.
+
+20
+00:01:27.706 --> 00:01:31.771
+A separate logical window is maintained for each partition key.
+
+21
+00:01:31.771 --> 00:01:34.812
+The input rows remain individual output rows.
+
+22
+00:01:34.812 --> 00:01:41.492
+Retain one copy of each selected combination, not automatically one record per customer or entity.
+
+23
+00:01:41.500 --> 00:01:44.989
+The practice engine returned 10 rows across 4 columns.
+
+24
+00:01:44.989 --> 00:01:58.932
+In one returned row, customer id is 1, and first day is 2026-01-01, and last day is 2026-01-06, and streak days is 6.
+
+25
+00:01:58.932 --> 00:02:02.549
+This panel shows a preview, not necessarily the full result.
+
+26
+00:02:02.549 --> 00:02:08.227
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+27
+00:02:08.250 --> 00:02:14.043
+LAG exposes the previous eligible order date and the missing days between observations.
+
+28
+00:02:14.043 --> 00:02:15.719
+Read the query on the board.
+
+29
+00:02:15.719 --> 00:02:22.506
+Before running it, identify the requested columns and the population or temporary state that supplies them.
+
+30
+00:02:22.625 --> 00:02:28.120
+These cards isolate selected clauses for readability, not a physical execution order.
+
+31
+00:02:28.120 --> 00:02:34.766
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+32
+00:02:34.766 --> 00:02:38.832
+A separate logical window is maintained for each partition key.
+
+33
+00:02:38.832 --> 00:02:41.873
+The input rows remain individual output rows.
+
+34
+00:02:41.873 --> 00:02:48.413
+Retain one copy of each selected combination, not automatically one record per customer or entity.
+
+35
+00:02:48.413 --> 00:02:54.368
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+36
+00:02:54.375 --> 00:02:58.142
+The practice engine returned 11 rows across 4 columns.
+
+37
+00:02:58.142 --> 00:03:12.298
+In one returned row, customer id is 1, and previous day is 2026-01-03, and order date is 2026-01-05, and missing days is 1.
+
+38
+00:03:12.298 --> 00:03:15.915
+This panel shows a preview, not necessarily the full result.
+
+39
+00:03:15.915 --> 00:03:21.592
+If the query has no outer ordering clause, the displayed first row is not a promised order.

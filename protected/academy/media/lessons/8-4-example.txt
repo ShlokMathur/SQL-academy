@@ -1,0 +1,56 @@
+Successful payment view
+Unit 8 · 8-4 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Choose a shared rule
+Arjun’s fictional payment records contain successful amounts fifty and twenty, and a failed amount thirty. Different analysts need the same rule for which records count in successful payment revenue.
+Preview rows: ['ID', 'Amount', 'Status']
+1 | 50 | success
+2 | 30 | failed
+3 | 20 | success
+
+[00:00:12.125] Name the filter
+Maya creates a temporary view selecting identifiers and amounts for successful payments. Querying the sum from that view reuses the status filter without changing or duplicating the original payment records.
+SQL:
+CREATE TEMP VIEW lab_success AS
+SELECT payment_id,amount FROM payments
+WHERE status='success';
+SELECT SUM(amount) AS revenue FROM lab_success;
+
+[00:00:25.625] Report the amount
+The successful amount is seventy because the failed payment is excluded. The view represents a named filter over current data, so later changes to base records can affect subsequent results.
+Preview rows: ['Revenue']
+70
+
+[00:00:37.625] Analyst walkthrough
+Create a temporary view that standardizes successful payment selection. Query its payment IDs and amounts, verifying only the intended states are visible. Then create a temporary table and add a new required active column with a default, checking how the existing row receives that default. The original dataset remains untouched. A view can make a definition reusable, but it does not eliminate the need to document assumptions.
+
+[00:01:04.500] Worked query 1 · A reusable temporary successful-payments view
+The view wraps the shared success condition; the base payment table is unchanged. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+CREATE TEMP VIEW lab_success AS SELECT payment_id,order_id,amount,paid_date FROM payments WHERE status='success'; SELECT payment_id,amount FROM lab_success ORDER BY payment_id;
+
+[00:01:17.750] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Define a reusable temporary view in this connection, not permanently copied records. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:01:46.500] Worked query 1 · actual practice output
+The practice engine returned 15 rows across 2 columns. In one returned row, payment id is 2, and amount is 2320. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['payment_id', 'amount']
+2 | 2320
+3 | 1060
+4 | 5250
+6 | 1290
+7 | 420
+
+[00:02:05.000] Worked query 2 · Add a column without replacing rows
+The existing row obtains the default active value when the column is added. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+CREATE TEMP TABLE lab_status(id INTEGER PRIMARY KEY,name TEXT); INSERT INTO lab_status VALUES(1,'Asha'); ALTER TABLE lab_status ADD COLUMN active INTEGER NOT NULL DEFAULT 1; SELECT id,name,active FROM lab_status;
+
+[00:02:18.125] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Change the temporary table structure and verify both schema and existing values. Choose output expressions and their order. Aliases clarify what each expression means.
+
+[00:02:46.500] Worked query 2 · actual practice output
+The practice engine returned 1 row across 3 columns. In one returned row, id is 1, and name is Asha, and active is 1.
+Preview rows: ['id', 'name', 'active']
+1 | Asha | 1

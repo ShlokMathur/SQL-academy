@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.724
+The pattern percent a percent searches for text containing a.
+
+2
+00:00:03.724 --> 00:00:12.089
+The first wildcard allows any leading characters and the second allows any trailing characters, including no characters on either side.
+
+3
+00:00:12.125 --> 00:00:21.545
+In these fictional names, Maya and Arjun match the pattern because each contains that letter, using SQLite's ordinary ASCII case insensitive LIKE
+
+4
+00:00:21.545 --> 00:00:22.560
+behavior.
+
+5
+00:00:22.560 --> 00:00:24.653
+Dev has no letter a and fails.
+
+6
+00:00:24.750 --> 00:00:28.069
+The final filter keeps names matching the text pattern.
+
+7
+00:00:28.069 --> 00:00:31.174
+Unlike exact equality it allows partial text.
+
+8
+00:00:31.174 --> 00:00:35.379
+A NULL name would yield unknown and would not qualify for the result.
+
+9
+00:00:35.500 --> 00:00:37.816
+A row enters a missingness gate first.
+
+10
+00:00:37.816 --> 00:00:42.180
+NULL is routed to the unknown path; known text enters the pattern check.
+
+11
+00:00:42.180 --> 00:00:47.611
+Percent symbols around a literal allow characters on both sides, so it expresses contains.
+
+12
+00:00:47.611 --> 00:00:52.359
+An underscore restricts the match to exactly one character for each underscore.
+
+13
+00:00:52.359 --> 00:00:58.953
+The path terminates with either true or false for known text, whereas unknown remains a third possibility.
+
+14
+00:00:59.000 --> 00:01:02.255
+Locate missing cities and known cities beginning with D.
+
+15
+00:01:02.255 --> 00:01:05.787
+Read the new requirement and predict how the query must change.
+
+16
+00:01:05.787 --> 00:01:10.120
+Handle unknown values and prefix matching as distinct branches.
+
+17
+00:01:10.125 --> 00:01:14.318
+Handle unknown values and prefix matching as distinct branches.
+
+18
+00:01:14.318 --> 00:01:20.197
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+19
+00:01:20.197 --> 00:01:26.856
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+20
+00:01:26.875 --> 00:01:32.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+21
+00:01:32.370 --> 00:01:39.016
+Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained.
+
+22
+00:01:39.016 --> 00:01:44.831
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+23
+00:01:44.831 --> 00:01:47.232
+Choose output expressions and their order.
+
+24
+00:01:47.232 --> 00:01:50.060
+Aliases clarify what each expression means.
+
+25
+00:01:50.060 --> 00:01:54.266
+Name the relation or prior query stage supplying input rows.
+
+26
+00:01:54.375 --> 00:01:57.971
+The practice engine returned 4 rows across 2 columns.
+
+27
+00:01:57.971 --> 00:02:01.951
+In one returned row, customer id is 1, and city is Delhi.
+
+28
+00:02:01.951 --> 00:02:05.568
+This panel shows a preview, not necessarily the full result.
+
+29
+00:02:05.568 --> 00:02:11.246
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+30
+00:02:11.250 --> 00:02:14.782
+The practice engine returned 5 rows across 2 columns.
+
+31
+00:02:14.782 --> 00:02:18.805
+In one returned row, customer id is 3, and city is Delhi.
+
+32
+00:02:18.805 --> 00:02:22.422
+This panel shows a preview, not necessarily the full result.
+
+33
+00:02:22.422 --> 00:02:27.959
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+34
+00:02:27.959 --> 00:02:31.939
+This is the same SQL against a second fictional dataset.
+
+35
+00:02:31.939 --> 00:02:39.281
+Changing the input data may change values and row counts without changing the intended definition of the metric.

@@ -1,0 +1,40 @@
+Translate a date calculation
+Unit 12 · 12-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] One business definition
+Maya needs elapsed calendar days between January first and January fifth. The business definition says count days separating the two dates, not the inclusive number of calendar labels.
+
+[00:00:11.500] Use engine-specific syntax
+In SQLite subtract Julian day numbers. SQL Server counts day boundaries with DATEDIFF. MySQL subtracts the dates through DATEDIFF using end date first. These forms are not interchangeable.
+
+[00:00:24.000] Validate against sample
+For the start and end dates in our example, elapsed days equals four. Check the same known dates in your target database, especially if actual columns contain timestamps instead.
+Preview rows: ['start', 'end', 'days']
+Jan 1 | Jan 5 | 4
+
+[00:00:35.125] Trace the transformation
+A business metric enters a dialect-independent definition stage first. Next choose the engine-specific expression nodes: month formatting, calendar-day difference, limiting or casting. The logical operations remain similar even if spellings differ. Execute on the target engine and compare fixtures, boundary dates and numeric precision. The SQLite playground demonstrates the local implementation, not certification that alternate SQL dialects were executed.
+
+[00:01:05.000] Try a changed business requirement
+Practice broadly portable aggregate syntax for payment attempts. Read the new requirement and predict how the query must change. AVG ignores NULL amounts; the metric describes attempts not necessarily received cash.
+
+[00:01:18.500] Solve the new requirement
+AVG ignores NULL amounts; the metric describes attempts not necessarily received cash. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+SELECT status,COUNT(*) AS attempts,ROUND(AVG(amount),2) AS average_attempt FROM payments GROUP BY status ORDER BY status;
+
+[00:01:36.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create one summary row per grouping key. Check that the metric uses the intended input population. Define ordering at this point; a window order and an outer result order serve different purposes. Choose output expressions and their order. Aliases clarify what each expression means. Name the relation or prior query stage supplying input rows.
+
+[00:02:03.875] Run the new query · visible fixture
+The practice engine returned 2 rows across 3 columns. In one returned row, status is failed, and attempts is 6, and average attempt is 2611.67. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['status', 'attempts', 'average_attempt']
+failed | 6 | 2611.67
+success | 15 | 1946.67
+
+[00:02:25.125] Check robustness · alternate fixture
+The practice engine returned 2 rows across 3 columns. In one returned row, status is failed, and attempts is 6, and average attempt is 1880. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['status', 'attempts', 'average_attempt']
+failed | 6 | 1880
+success | 16 | 1936.88

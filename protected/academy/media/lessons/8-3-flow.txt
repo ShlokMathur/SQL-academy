@@ -1,0 +1,42 @@
+Rollback a mistake
+Unit 8 · 8-3 · flow
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Original quantity
+A fictional temporary inventory record stores quantity ten. Zara starts a transaction before trying an adjustment. This creates a separate transaction boundary around the change from the previously stored value.
+
+[00:00:12.500] Inside the transaction
+The update changes quantity from ten to six. The changed value is visible on the current connection. Zara discovers the adjustment must not be kept, so she explicitly rolls back.
+SQL:
+BEGIN;
+UPDATE lab_stock SET qty=6 WHERE id=1;
+ROLLBACK;
+
+[00:00:23.250] Restored state
+The original quantity ten returns. A selection confirms the value. Ordinary statements outside an explicit transaction may commit automatically, so choose transaction boundaries before making related changes to data.
+
+[00:00:38.125] Trace the transformation
+Imagine a holding area for proposed changes. BEGIN opens the unit of work. Both debit and credit enter the transaction; validation checks required constraints and the conservation rule. COMMIT makes the transaction's accepted changes permanent within that database. ROLLBACK restores the state preceding the transaction. The verification reads balance totals and individual balances; no actual money moves in this fictional sandbox.
+
+[00:01:05.625] Try a changed business requirement
+Commit a delivery affecting two temporary stock records. Read the new requirement and predict how the query must change. Both updates are committed together. Verify final inventory, then contrast this with the earlier rollback example.
+
+[00:01:20.000] Solve the new requirement
+Both updates are committed together. Verify final inventory, then contrast this with the earlier rollback example. The complete SQL shown here was executed on both bundled SQLite practice fixtures. Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+SQL:
+CREATE TEMP TABLE sample_stock(id INTEGER PRIMARY KEY,qty INTEGER); INSERT INTO sample_stock VALUES(1,5),(2,7); BEGIN; UPDATE sample_stock SET qty=qty+3 WHERE id=1; UPDATE sample_stock SET qty=qty+2 WHERE id=2; COMMIT; SELECT * FROM sample_stock ORDER BY id;
+
+[00:01:39.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Create a structure in the practice connection; this does not modify the shared lesson tables. Insert the demonstration values into the temporary structure. Inspect the target column order and constraints. Check the update predicate before changing the intended rows in the temporary sandbox. Open a transaction around the intended sequence of writes.
+
+[00:02:06.250] Run the new query · visible fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, id is 1, and qty is 8. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['id', 'qty']
+1 | 8
+2 | 9
+
+[00:02:22.625] Check robustness · alternate fixture
+The practice engine returned 2 rows across 2 columns. In one returned row, id is 1, and qty is 8. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order. This is the same SQL against a second fictional dataset. Changing the input data may change values and row counts without changing the intended definition of the metric.
+Preview rows: ['id', 'qty']
+1 | 8
+2 | 9

@@ -1,0 +1,63 @@
+Two highest-paid employees
+Unit 11 · 11-2 · example
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Compensation question
+A fictional department has three employees. Two earn the same highest salary and the third earns less. The manager requests only the two highest-salaried employees with deterministic ordering.
+Preview rows: ['employee', 'dept', 'salary']
+4 | Sales | 85000
+2 | Sales | 85000
+7 | Sales | 65000
+
+[00:00:11.500] Build the ranking
+Maya partitions by department and sorts salary descending. Employee identifier ascending resolves equal salaries. She places the resulting row numbers in a common table expression before filtering them.
+SQL:
+WITH r AS (SELECT *, ROW_NUMBER()
+ OVER(PARTITION BY department
+ ORDER BY salary DESC,employee_id) rn
+ FROM employees)
+SELECT employee_id,department,salary
+FROM r WHERE rn<=2;
+
+[00:00:24.750] Check the result
+For Sales, employees two and four get positions one and two respectively. Employee seven is excluded. The same logic runs independently for any other departments in the table.
+Preview rows: ['employee', 'department', 'salary']
+2 | Sales | 85000
+4 | Sales | 85000
+
+[00:00:35.875] Analyst walkthrough
+The product query ranks within each category ordered by price and stable product ID. Verify that categories with one product return one row and categories with enough products return two. The payment query selects the most recent attempt per order, breaking same-date ties by payment ID according to the demo's convention. If payment ID is not chronological in production, use a meaningful timestamp and stable secondary key instead.
+
+[00:01:04.125] Worked query 1 · Top two most expensive products by category
+Each category is ranked separately and product_id makes ties deterministic. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH ranked AS (SELECT product_id,name,category,price,ROW_NUMBER() OVER(PARTITION BY category ORDER BY price DESC,product_id) AS rn FROM products) SELECT category,product_id,name,price FROM ranked WHERE rn<=2 ORDER BY category,rn;
+
+[00:01:17.625] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:01:50.750] Worked query 1 · actual practice output
+The practice engine returned 9 rows across 4 columns. In one returned row, category is Books, and product id is 2, and name is SQL Handbook, and price is 550. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['category', 'product_id', 'name', 'price']
+Books | 2 | SQL Handbook | 550
+Clothing | 10 | Backpack | 1500
+Clothing | 5 | T-shirt | 650
+Electronics | 4 | Keyboard | 2200
+Electronics | 3 | Headphones | 1600
+
+[00:02:12.000] Worked query 2 · Latest payment attempt per order
+The ordering uses a unique tie-breaker, giving one latest record per order with payments. Read the query on the board. Before running it, identify the requested columns and the population or temporary state that supplies them.
+SQL:
+WITH ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY order_id ORDER BY paid_date DESC,payment_id DESC) AS rn FROM payments) SELECT order_id,payment_id,amount,status FROM ranked WHERE rn=1;
+
+[00:02:25.875] Inspect the important query clauses
+These cards isolate selected clauses for readability, not a physical execution order. Keep input rows or prior-stage rows satisfying this predicate; unknown and false are not retained. A separate logical window is maintained for each partition key. The input rows remain individual output rows. Define ordering at this point; a window order and an outer result order serve different purposes. A common table expression names an intermediate stage for this SQL statement. Check its grain before later references.
+
+[00:02:59.000] Worked query 2 · actual practice output
+The practice engine returned 17 rows across 4 columns. In one returned row, order id is 101, and payment id is 2, and amount is 2320, and status is success. This panel shows a preview, not necessarily the full result. If the query has no outer ordering clause, the displayed first row is not a promised order.
+Preview rows: ['order_id', 'payment_id', 'amount', 'status']
+101 | 2 | 2320 | success
+102 | 3 | 1060 | success
+103 | 4 | 5250 | success
+105 | 5 | 2250 | failed
+106 | 6 | 1290 | success

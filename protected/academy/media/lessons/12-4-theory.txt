@@ -1,0 +1,30 @@
+Interview problem-solving habits
+Unit 12 · 12-4 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Preparing for live SQL interviews. Our learning objectives are: Clarify requirements before typing. Solve with progressive CTEs and narrate tradeoffs. Test tricky cases under interview pressure.
+
+[00:00:13.500] Understand the prompt first
+For example, ‘find the top spenders’ can mean top gross sales, most successful payment dollars, or number of orders; it may include or exclude pending orders. Ask about timeframe, ties, currency and output grain. Repeat the expected columns and rules in your own words before writing the solution. If no rule is given, state a reasonable assumption and proceed.
+
+[00:00:36.625] Clarify before typing
+An interviewer says find top spenders. Maya asks whether spending means successful cash payments or completed-order sales, which timeframe applies, and whether ties should produce additional output rows.
+
+[00:00:49.125] Build in small verifiable steps
+For a customer revenue ranking, derive completed-order item value, aggregate to customer grain, optionally join registered customers to include nonbuyers, then rank by revenue with a deterministic tie-breaker. At each stage check the grain and sample the result. Explain why the order of transformations matters; doing the join before aggregating can inflate revenue in unexpected ways.
+
+[00:01:14.375] Build a clean sequence
+Create one intermediate dataset at the appropriate grain before ranking. Check the counts after the first join and explain how the final ordering chooses results. Avoid unnecessary nested queries.
+
+[00:01:26.500] Explain complexity and production considerations
+SQL optimizers choose the physical plan, so avoid promising a particular join algorithm without evidence. Describe how indexes on filter and join keys may help, how a high-selectivity condition differs from a broad scan, and how an extra sort for a window ranking can cost time. Mention that preaggregating facts both fixes logic and can reduce intermediate rows. SQL correctness comes first, then measure performance.
+
+[00:01:54.125] Use a final answer checklist
+Check NULL behavior, rows with no match, tie handling, duplicate records, date window, rounding and column aliases. Consider what an empty input means and how a zero denominator is shown. Test with two customers sharing identical revenue. If using CTEs, ensure every CTE is necessary, readable and correctly named. If asked for a single result, don't return multiple SELECT statements with unrelated rows.
+
+[00:02:20.875] Final checklist
+Test inactive customers, duplicate facts, null values, date endpoints and ties. If asked about optimization, explain indexes and sorting tradeoffs while acknowledging that the actual optimizer chooses the physical execution plan.
+
+[00:02:36.500] Professional reasoning · avoid common mistakes
+A strong interview answer begins with understanding the requested output grain, tie policy, time window, denominator and missing values. Build in testable stages, narrate assumptions clearly and inspect edge cases. If exact schema or engine is unspecified, ask rather than guessing. Explain complexity and optimization only after establishing correctness. A timed answer should still include a quick independent check of final counts and output ordering.

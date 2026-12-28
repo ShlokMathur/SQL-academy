@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.492
+Zara receives four illustrative employees with department and salary.
+
+2
+00:00:04.492 --> 00:00:07.149
+Three are in sales and one is in engineering.
+
+3
+00:00:07.149 --> 00:00:11.205
+She wants salary averages per department, not a company average.
+
+4
+00:00:11.250 --> 00:00:15.315
+Group by department partitions salaries into independent buckets.
+
+5
+00:00:15.315 --> 00:00:20.042
+Sales contains forty, fifty and sixty; engineering contains ninety.
+
+6
+00:00:20.042 --> 00:00:24.205
+Average calculates a separate mean for every department that appears.
+
+7
+00:00:24.250 --> 00:00:28.422
+Sales has an illustrative average of fifty, and engineering ninety.
+
+8
+00:00:28.422 --> 00:00:32.466
+The final result contains two rows because two departments exist.
+
+9
+00:00:32.466 --> 00:00:35.093
+It is not one row per employee anymore.
+
+10
+00:00:35.125 --> 00:00:38.380
+Sort slips into baskets labeled by the grouping key.
+
+11
+00:00:38.380 --> 00:00:41.293
+Rows with the same status enter the same basket.
+
+12
+00:00:41.293 --> 00:00:47.534
+Each basket independently counts or adds its values, resulting in one row for each existing key.
+
+13
+00:00:47.534 --> 00:00:49.765
+A missing key may form its own basket.
+
+14
+00:00:49.765 --> 00:00:53.937
+Adding another column to GROUP BY splits baskets into finer groups.
+
+15
+00:00:53.937 --> 00:00:57.950
+This is a grain change; it modifies what a result row means.
+
+16
+00:00:58.000 --> 00:01:01.447
+Report catalog size and minimum price per category.
+
+17
+00:01:01.447 --> 00:01:04.979
+Read the new requirement and predict how the query must change.
+
+18
+00:01:04.979 --> 00:01:09.184
+One row per category; price summaries refer to the product grain.
+
+19
+00:01:09.250 --> 00:01:13.315
+One row per category; price summaries refer to the product grain.
+
+20
+00:01:13.315 --> 00:01:19.194
+The complete SQL shown here was executed on both bundled SQLite practice fixtures.
+
+21
+00:01:19.194 --> 00:01:25.853
+Notice which operators, predicates, grouping keys or ordering changed compared with the earlier requirement.
+
+22
+00:01:25.875 --> 00:01:31.370
+These cards isolate selected clauses for readability, not a physical execution order.
+
+23
+00:01:31.370 --> 00:01:33.792
+Create one summary row per grouping key.
+
+24
+00:01:33.792 --> 00:01:37.559
+Check that the metric uses the intended input population.
+
+25
+00:01:37.559 --> 00:01:43.374
+Define ordering at this point; a window order and an outer result order serve different purposes.
+
+26
+00:01:43.374 --> 00:01:45.775
+Choose output expressions and their order.
+
+27
+00:01:45.775 --> 00:01:48.603
+Aliases clarify what each expression means.
+
+28
+00:01:48.603 --> 00:01:52.808
+Name the relation or prior query stage supplying input rows.
+
+29
+00:01:52.875 --> 00:01:56.450
+The practice engine returned 6 rows across 3 columns.
+
+30
+00:01:56.450 --> 00:02:02.542
+In one returned row, category is Books, and product count is 1, and lowest is 550.
+
+31
+00:02:02.542 --> 00:02:06.159
+This panel shows a preview, not necessarily the full result.
+
+32
+00:02:06.159 --> 00:02:11.836
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+33
+00:02:11.875 --> 00:02:15.450
+The practice engine returned 6 rows across 3 columns.
+
+34
+00:02:15.450 --> 00:02:21.542
+In one returned row, category is Books, and product count is 1, and lowest is 550.
+
+35
+00:02:21.542 --> 00:02:25.159
+This panel shows a preview, not necessarily the full result.
+
+36
+00:02:25.159 --> 00:02:30.696
+If the query has no outer ordering clause, the displayed first row is not a promised order.
+
+37
+00:02:30.696 --> 00:02:34.676
+This is the same SQL against a second fictional dataset.
+
+38
+00:02:34.676 --> 00:02:42.018
+Changing the input data may change values and row counts without changing the intended definition of the metric.

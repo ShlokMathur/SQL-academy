@@ -1,0 +1,34 @@
+Self joins and chains
+Unit 5 · 5-3 · theory
+Original instruction. Sample data is fictional. Actual SQL results were validated on both bundled SQLite fixtures.
+
+[00:00:00.000] Learning objectives
+In this lesson, Self joins and multi-table joins. Our learning objectives are: Join a table to itself. Follow a chain of keys. Explain many-to-many output.
+
+[00:00:10.375] A table can refer to itself
+The employees table has employee_id for the individual and manager_id pointing to another employee. To display employee names beside manager names, use employees twice with aliases e and m. These aliases represent distinct roles, even though both refer to the same physical table. Join e.manager_id to m.employee_id. A LEFT JOIN is appropriate because the CEO or another top-level person may have no manager.
+
+[00:00:39.250] One employee table, two roles
+The employees table contains each person and their manager identifier. To display both names, query it twice using different aliases. Each alias represents a separate role in the query.
+
+[00:00:51.375] Name every role clearly
+If you write SELECT name FROM employees e JOIN employees m, the database cannot know which name you mean. Qualify fields: e.name AS employee_name and m.name AS manager_name. A self join can also compare coworkers, but be careful not to match an individual to themselves or generate mirrored pairs. For example, e1.employee_id < e2.employee_id avoids counting the same pair twice in reversed order.
+
+[00:01:19.250] Follow the relationships
+To retrieve a buyer and purchased product, follow customers to orders, orders to order items, and order items to products. Each link must use its own valid key condition.
+
+[00:01:30.000] Walking between several tables
+To show order owner, products and quantities, follow customers → orders → order_items → products. Every arrow has a relationship condition. Select customer or order fields from their respective aliases and line attributes from order_items. Do not connect an order directly to products using unrelated IDs; the bridge is necessary because one order can have many products and a product can appear in many orders.
+
+[00:01:57.375] Reason about intermediate row sets
+Imagine building the result one link at a time. Joining orders to customers yields matched orders, joining item lines can multiply them, then joining products supplies the catalog fields. An INNER JOIN later in a chain can discard rows from a previous LEFT JOIN. If it is essential to retain an unmatched parent through a chain, consider LEFT JOIN for the relevant later links and carefully define the metric.
+
+[00:02:22.250] Choose optional links carefully
+A chain of inner joins may lose records when any required link is missing. To preserve a person without a manager, use left join for the optional manager relationship.
+SQL:
+SELECT e.name,m.name AS manager
+FROM employees e LEFT JOIN employees m
+ ON e.manager_id=m.employee_id;
+
+[00:02:32.750] Professional reasoning · avoid common mistakes
+A self join uses the same table in separate logical roles, such as an employee and that employee's manager. Aliases identify those roles and avoid ambiguity. A hierarchy may have employees with no manager, so a left join can retain senior or unassigned employees. Multi-table joins trace a chain of keys; check each hop and establish grain before adding another relationship.
